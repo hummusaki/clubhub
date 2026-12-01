@@ -1,5 +1,7 @@
 import { useState, useEffect, useId, useRef } from 'react'
 import { X, Check, Search, ChevronDown, MoreHorizontal, LoaderCircle, Users } from 'lucide-react'
+import { useMenuHitTarget } from './useMenuHitTarget'
+import { getClubCategoryMeta } from '../utils/clubCategories'
 
 /**
  * Google Material Design 3 (M3) & Google Workspace UI Primitives for ClubHub.
@@ -172,6 +174,7 @@ export function Button({
       title={title}
       aria-label={ariaLabel}
       aria-busy={pending || undefined}
+      data-button-variant={variant}
       data-button-padding={labelSpinner && size !== 'sm' && !variant.startsWith('text') ? 'wide' : undefined}
       aria-disabled={pending || undefined}
       className={`ui-touch md-state-layer inline-flex items-center justify-center rounded-full font-medium tracking-[0.01em] select-none shrink-0 transition-[box-shadow,border-color,background-color,color] duration-150 ${
@@ -430,6 +433,7 @@ export function ActionDisclosure({
   const [open, setOpen] = useState(false)
   const root = useRef(null)
   const id = useId()
+  const menuHitTarget = useMenuHitTarget()
 
   function close({ restoreFocus = true } = {}) {
     setOpen(false)
@@ -457,11 +461,11 @@ export function ActionDisclosure({
       }}
     >
       {iconOnly ? (
-        <IconButton variant="outlined" size="sm" selected={Boolean(count)} ariaLabel={label} title={label} aria-controls={id} aria-expanded={open} onClick={() => setOpen(value => !value)}>
+        <IconButton variant="outlined" size="sm" className="menu-trigger" selected={Boolean(count)} ariaLabel={label} title={label} aria-controls={id} aria-expanded={open} onClick={() => setOpen(value => !value)}>
           {icon || <MoreHorizontal size={18} />}
         </IconButton>
       ) : (
-        <Button variant="outlined-neutral" size="sm"
+        <Button variant="outlined-neutral" size="sm" className="menu-trigger"
           icon={pending ? <LoaderCircle size={14} className="motion-safe:animate-spin" /> : icon}
           trailingIcon={<ChevronDown size={14} />}
           reserveLabels={pendingLabel ? [label, pendingLabel] : undefined}
@@ -475,7 +479,8 @@ export function ActionDisclosure({
           )}
         </Button>
       )}
-      <div id={id} hidden={!open} className={`action-disclosure absolute right-0 top-full z-30 mt-1 min-w-44 rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-1 shadow-[var(--shadow-md)] ${panelClassName}`}>
+      <div id={id} hidden={!open} {...menuHitTarget}
+        className={`menu-surface menu-list action-disclosure absolute right-0 top-full z-30 mt-1 min-w-44 border border-[var(--border)] bg-[var(--bg-card)] shadow-[var(--shadow-md)] ${panelClassName}`}>
         {open && children(close)}
       </div>
     </div>
@@ -486,7 +491,7 @@ export function ActionItem({ children, icon, onClick, disabled, pending, pending
   return (
     <button
       type="button"
-      className={`ui-touch flex min-h-9 w-full items-center gap-2 rounded-lg px-3 py-1.5 text-left text-sm hover:bg-[var(--bg-subtle)] disabled:opacity-45 ${danger ? 'text-[var(--red-ink)]' : 'text-[var(--text)]'}`}
+      className={`menu-item flex w-full items-center gap-2 py-1.5 text-left text-sm hover:bg-[var(--bg-subtle)] disabled:opacity-45 ${danger ? 'text-[var(--red-ink)]' : 'text-[var(--text)]'}`}
       onClick={event => {
         if (!pending) onClick?.(event)
       }}
@@ -659,9 +664,15 @@ export function IconBadge({
 }
 
 // ── Official Club Logo Avatar (Clean Flat Fallback — Zero Glossy Bevels) ──
+export function ClubCategoryChip({ club }) {
+  const category = getClubCategoryMeta(club?.category || club)
+  return <span className="club-category-chip" data-tone={category.color}>{category.label}</span>
+}
+
 export function ClubAvatar({ club, size = 40, className = '' }) {
-  const bg = club?.avatarBg || '#1A73E8'
-  const iconSize = Math.round(size * 0.54)
+  const category = getClubCategoryMeta(club?.category || club)
+  const words = cleanText(club?.name || '').split(/\s+/).filter(Boolean)
+  const initials = words.slice(0, 2).map(word => Array.from(word)[0]).join('').toLocaleUpperCase()
   const rawUrl =
     club?.discordIconUrl ||
     club?.logoUrl ||
@@ -682,24 +693,22 @@ export function ClubAvatar({ club, size = 40, className = '' }) {
 
   return (
     <div
-      className={`rounded-xl overflow-hidden flex items-center justify-center text-white shrink-0 select-none border border-[var(--border)] ${className}`}
-      style={{
-        width: size,
-        height: size,
-        background: bg,
-      }}
+      className={`club-avatar rounded-xl overflow-hidden flex items-center justify-center shrink-0 select-none border border-[var(--border)] ${className}`}
+      data-tone={category.color}
+      aria-hidden="true"
+      style={{ width: size, height: size, fontSize: Math.round(size * 0.31) }}
     >
       {effectiveSrc ? (
         <img
           src={effectiveSrc}
-          alt={cleanText(club?.name || 'Club logo')}
+          alt=""
           referrerPolicy="no-referrer"
           loading="lazy"
           onError={() => setImgStage(prev => prev + 1)}
           className="w-full h-full object-cover rounded-[inherit]"
         />
       ) : (
-        <Users size={iconSize} aria-hidden="true" />
+        initials || <Users size={Math.round(size * 0.5)} />
       )}
     </div>
   )
