@@ -678,7 +678,7 @@ describe('Frontend JSX/ESM AST Validation, Import Resolution & Client Shortcut D
     assert.equal(deduped[0].permalink, 'https://www.instagram.com/p/flyer/');
   });
 
-  it('exposes Original Post links on Upcoming Schedule (compact CalendarView) and validates exported snapshot events', () => {
+  it('exposes source links on Upcoming Schedule and validates exported snapshot events', () => {
     // URL normalization & platform-aware link metadata
     assert.equal(
       normalizeExternalPostUrl(
@@ -718,7 +718,13 @@ describe('Frontend JSX/ESM AST Validation, Import Resolution & Client Shortcut D
     });
     assert.equal(fallbackClubLink?.label, 'Club Page');
 
-    // Verify CalendarView renders Original Post in BOTH compact (Upcoming Schedule) and full Calendar modes
+    const clubCalendar = resolveSchedulePostLink({
+      permalink: 'https://calendar.google.com/calendar/u/0?cid=club',
+      source: 'google_calendar',
+    });
+    assert.equal(clubCalendar?.label, 'Club calendar');
+
+    // Verify the schedule preview and full Calendar share the source-link resolver.
     const calCode = fs.readFileSync(path.join(SRC_DIR, 'components/CalendarView.jsx'), 'utf8');
     const appCode = fs.readFileSync(path.join(SRC_DIR, 'App.jsx'), 'utf8');
 
@@ -726,7 +732,7 @@ describe('Frontend JSX/ESM AST Validation, Import Resolution & Client Shortcut D
     assert.equal(
       calCode.includes('!compact && item.permalink'),
       false,
-      'Upcoming Schedule (compact CalendarView) must not hide original post links behind !compact'
+      'Upcoming Schedule must expose event source links'
     );
     assert.match(appCode, /formatScheduleItem\(e,\s*i,\s*hub\)/);
 

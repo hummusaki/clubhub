@@ -10,7 +10,7 @@ const EXAMPLES = ['Cars', 'Hiking', 'Beginner coding']
 const EXCERPT_LIMIT = 170
 
 export function FindClubsButton({ onClick }) {
-  return <Button variant="tonal" size="sm" icon={<Search size={15} />} aria-haspopup="dialog" onClick={onClick}>Find clubs</Button>
+  return <Button variant="tonal" size="sm" icon={<Search size={15} />} aria-haspopup="dialog" onClick={onClick}>Find by interest</Button>
 }
 
 export default function ClubDiscoveryDialog({ open, onClose, clubs, events, userMajor, onViewClub, onViewEvent }) {

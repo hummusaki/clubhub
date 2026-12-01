@@ -1,6 +1,6 @@
 import Select from './Select'
 import SearchDestination from './SearchDestination'
-import { useState, useMemo, useEffect, useId, useRef } from 'react'
+import { useState, useMemo, useEffect, useId, useLayoutEffect, useRef } from 'react'
 import {
   MapPin,
   Clock,
@@ -34,22 +34,100 @@ import { isPersonalCalendarEvent } from '../utils/clubSubscriptions'
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 const dateHeading = new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric' })
 const dateAccessible = new Intl.DateTimeFormat('en-US', { dateStyle: 'full' })
+const monthAgendaDate = new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric' })
+const monthSheetQuery = '(width < 1024px)'
+
+function scheduleLocation(item) {
+  const location = cleanText(item.location || '')
+  if (/(?:^online\b|zoom|meet\.google\.com|teams\.microsoft\.com|^virtual$)/i.test(location)) return 'Online'
+  if (!location || /^(?:tbd|campus \/ (?:see post|tbd)|location pending)$/i.test(location)) return 'Location pending'
+  return location
+}
+
+export function DashboardNextEvent({
+  meeting, use24h, loading, expanded, onToggle, isGoing, onRsvp, onOpenEvent,
+}) {
+  const detailsId = useId()
+  if (loading && !meeting) return <p role="status" className="text-sm text-[var(--text-muted)]">Loading next meeting…</p>
+  if (!meeting) return <p className="text-sm text-[var(--text-muted)]">No upcoming meeting.</p>
+
+  const title = cleanText(meeting.event || meeting.title)
+  const location = scheduleLocation(meeting)
+  const source = resolveSchedulePostLink(meeting)
+  const date = parseYmdLocal(calendarEventDate(meeting))
+  return (
+    <div className="dashboard-meeting">
+      <h2 className="text-sm font-medium text-[var(--blue-ink)]">Next meeting</h2>
+      <p className="font-display text-lg font-semibold leading-tight wrap-anywhere">{title}</p>
+      <div className="dashboard-meeting-meta text-sm text-[var(--text-muted)]">
+        <span className="wrap-anywhere">{cleanText(meeting.club || meeting.clubName)}</span>
+        <span className="tabular-nums">{dateHeading.format(date)} · {calendarEventRange(meeting, use24h)}</span>
+      </div>
+      <p className="flex items-start gap-1.5 text-sm text-[var(--text-muted)] wrap-anywhere">
+        <MapPin aria-hidden="true" size={15} className="mt-0.5 shrink-0" />{location}
+      </p>
+      <div className="dashboard-inline-actions">
+        <Button variant="tonal" size="sm" aria-expanded={expanded} aria-controls={detailsId}
+          onClick={onToggle}>{expanded ? 'Hide details' : 'Details'}</Button>
+        {source && <a className="dashboard-context-link" href={source.url} target="_blank" rel="noreferrer">
+          {source.label}<ExternalLink aria-hidden="true" size={13} />
+        </a>}
+      </div>
+      <div id={detailsId} hidden={!expanded} className="dashboard-meeting-details">
+        {meeting.duration && <p className="text-sm text-[var(--text-muted)]">{meeting.duration}</p>}
+        <div className="dashboard-inline-actions">
+          <Button variant={isGoing ? 'tonal' : 'outlined-neutral'} size="sm" aria-pressed={isGoing}
+            onClick={() => onRsvp(meeting.id, !isGoing)}>{isGoing ? 'Going' : 'RSVP'}</Button>
+          <Button variant="text" size="sm" onClick={() => onOpenEvent(meeting)}>View event in calendar</Button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export function DashboardSchedule({
+  events, featured, use24h, hasJoinedClubs, hasFeaturedMeeting, loading, inAppRsvpOnly, onOpenCalendar, onOpenEvent, onBrowseClubs,
+}) {
+  const groups = new Map()
+  for (const event of events.slice(0, 3)) {
+    const date = calendarEventDate(event)
+    if (!groups.has(date)) groups.set(date, [])
+    groups.get(date).push(event)
+  }
+
+  return <Card className="section-pad dashboard-panel">
+    <div className="dashboard-card-header">
+      <h2 className="font-display text-base font-medium">Upcoming schedule</h2>
+      <Button variant="text" size="sm" trailingIcon={<ArrowRight aria-hidden="true" size={13} />}
+        onClick={onOpenCalendar}>View calendar</Button>
+    </div>
+    {featured && <div className="dashboard-schedule-featured">{featured}</div>}
+    {groups.size > 0 ? [...groups].map(([date, items]) => <div key={date}>
+      <h3 className="border-b border-[var(--border)] pb-1 text-xs font-semibold">{dateHeading.format(parseYmdLocal(date))}</h3>
+      <ScheduleRows events={items} use24h={use24h} onOpenEvent={onOpenEvent} />
+    </div>) : loading ? <p role="status" className="text-sm text-[var(--text-muted)]">Loading schedule…</p> :
+      !hasJoinedClubs ? <div className="dashboard-inline-actions">
+        <p className="text-sm text-[var(--text-muted)]">Join a club to see its schedule here.</p>
+        <Button variant="text" size="sm" onClick={onBrowseClubs}>Browse clubs</Button>
+      </div> : <p className="text-sm text-[var(--text-muted)]">
+        No {hasFeaturedMeeting ? 'other ' : ''}upcoming events{inAppRsvpOnly ? ' you’ve RSVP’d to' : ''}.
+      </p>}
+  </Card>
+}
 
 function ScheduleRows({ events, use24h, onOpenEvent }) {
   return <ul className="divide-y divide-[var(--border)]">
     {events.map(item => {
       const postLink = resolveSchedulePostLink(item)
-      const rawLocation = cleanText(item.location || '')
-      const online = /(?:^online\b|zoom|meet\.google\.com|teams\.microsoft\.com|^virtual$)/i.test(rawLocation)
-      const location = online ? 'Online' : !rawLocation || /^(?:tbd|campus \/ (?:see post|tbd)|location pending)$/i.test(rawLocation)
-        ? 'Location pending' : `Location: ${rawLocation}`
+      const location = scheduleLocation(item)
+      const locationLabel = location === 'Online' || location === 'Location pending' ? location : `Location: ${location}`
       return <li key={item.id} className="dashboard-event-row py-2">
         <span className="text-xs font-medium tabular-nums text-[var(--text-muted)]">{calendarEventRange(item, use24h)}</span>
         <div className="min-w-0 wrap-anywhere">
           <button type="button" className="text-left text-sm font-semibold hover:underline" onClick={() => onOpenEvent(item)}>
             {cleanText(item.event || item.title)}
           </button>
-          <p className="text-xs text-[var(--text-muted)]">{cleanText(item.club || item.clubName)} · {location}</p>
+          <p className="text-xs text-[var(--text-muted)]">{cleanText(item.club || item.clubName)} · {locationLabel}</p>
           {postLink && <a href={postLink.url} target="_blank" rel="noreferrer"
             className="text-xs text-[var(--blue-ink)] hover:underline">{postLink.label}</a>}
         </div>
@@ -113,7 +191,6 @@ export default function CalendarView({
   onDismissSearchTarget,
   compact = false,
   miniCalendar = false,
-  onOpenCalendar,
   onOpenDate,
   onOpenEvent,
   onBrowseClubs,
@@ -124,6 +201,7 @@ export default function CalendarView({
   onNotify,
 }) {
   const eventFieldId = useId()
+  const monthAgendaId = useId()
   const use24h = userSettings?.timeFormat === '24h'
   const weekStartsOn = userSettings?.weekStartsOn === 'monday' ? 'monday' : 'sunday'
   const isCompactDensity = Boolean(userSettings?.compactCards)
@@ -177,6 +255,45 @@ export default function CalendarView({
     month: nowRef.getMonth(),
   }))
   const [selectedDate, setSelectedDate] = useState(todayYmd)
+  const [monthSheetOpen, setMonthSheetOpen] = useState(false)
+  const monthSheet = useRef(null)
+  const monthDayTrigger = useRef(null)
+  const eventTitleInput = useRef(null)
+  const focusEventTitle = useRef(false)
+
+  useLayoutEffect(() => {
+    if (!monthSheetOpen) return
+    const dialog = monthSheet.current
+    const mobile = window.matchMedia(monthSheetQuery)
+    if (!visible || viewMode !== 'month' || !mobile.matches || !dialog) {
+      setMonthSheetOpen(false)
+      return
+    }
+    dialog.showModal()
+    const closeAtDesktop = () => {
+      if (!mobile.matches) setMonthSheetOpen(false)
+    }
+    mobile.addEventListener('change', closeAtDesktop)
+    return () => {
+      mobile.removeEventListener('change', closeAtDesktop)
+      if (dialog.open) dialog.close()
+    }
+  }, [monthSheetOpen, visible, viewMode])
+
+  function selectMonthDay(event, date) {
+    setSelectedDate(date)
+    if (window.matchMedia(monthSheetQuery).matches) {
+      monthDayTrigger.current = event.currentTarget
+      monthDayTrigger.current.focus({ preventScroll: true })
+      setMonthSheetOpen(true)
+    }
+  }
+
+  function closeMonthSheet() {
+    monthSheet.current?.close()
+    setMonthSheetOpen(false)
+    monthDayTrigger.current?.focus({ preventScroll: true })
+  }
 
   const weekStart = useMemo(
     () => getWeekStartOfDate(weekAnchor, weekStartsOn),
@@ -209,6 +326,13 @@ export default function CalendarView({
   const [eventDate, setEventDate] = useState(todayYmd)
   const [eventTime, setEventTime] = useState('17:00')
   const [eventLocation, setEventLocation] = useState('')
+
+  useLayoutEffect(() => {
+    if (showAddForm && focusEventTitle.current) {
+      focusEventTitle.current = false
+      eventTitleInput.current?.focus()
+    }
+  }, [showAddForm, monthSheetOpen])
 
   useEffect(() => {
     const fallbackId = memberClubs[0]?.id || ''
@@ -314,7 +438,13 @@ export default function CalendarView({
 
   const eventsByDate = useMemo(() => {
     const map = {}
-    for (const ev of scopedEvents) {
+    const dayEvents = viewMode === 'month' && !miniCalendar && !compact
+      ? [...scopedEvents].sort((a, b) => (
+        Number(Boolean(b.allDay)) - Number(Boolean(a.allDay)) ||
+        Date.parse(a.startIso || a.start) - Date.parse(b.startIso || b.start)
+      ))
+      : scopedEvents
+    for (const ev of dayEvents) {
       if (!ev.dateKey) continue
       const endValue = ev.endIso || ev.end
       const endDate = ev.allDayDates ? addDaysYmd(ev.allDayDates.end, -1)
@@ -327,7 +457,7 @@ export default function CalendarView({
       }
     }
     return map
-  }, [scopedEvents])
+  }, [scopedEvents, viewMode, miniCalendar, compact])
 
   const weekDates = useMemo(
     () => Array.from({ length: 7 }, (_, i) => addDaysYmd(weekStart, i)),
@@ -518,13 +648,94 @@ export default function CalendarView({
     }
   }
 
-  function renderEventRow(item, isLast = false) {
+  function renderEventRow(item, isLast = false, monthAgenda = false) {
     const c = item.color === 'muted' || !item.color ? 'blue' : item.color
     const clubName = cleanText(item.club)
-    const title = cleanText(item.event)
+    const title = cleanText(item.event || item.title)
     const canRemove = Boolean(item.isBookedCollab || item.isCustom) && Boolean(onDeleteEvent) &&
       (linkedBooking?.id !== item.id || items.some(event => event.id === item.id))
     const postLink = resolveSchedulePostLink(item)
+
+    const actions = (
+      <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+        {postLink && (
+          <a
+            href={postLink.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={postLink.tooltip}
+            aria-label={`${postLink.label} for ${title}`}
+            className={`ui-touch inline-flex items-center gap-1.5 ${
+              isCompactDensity ? 'h-7 px-2.5 text-xs' : 'h-8 px-3 text-xs'
+            } rounded-full bg-transparent text-[var(--blue)] border border-[var(--md-outline)] hover:border-[var(--blue)] font-medium no-underline transition-colors`}
+          >
+            <span>{postLink.label}</span>
+            <ExternalLink size={11} />
+          </a>
+        )}
+
+        {!compact && (
+          <a
+            href={buildGoogleCalendarTemplateUrl(item, {
+              titlePrefixClub: calSyncSettings.titlePrefixClub,
+            })}
+            target="_blank"
+            rel="noreferrer"
+            title="Add this event to Google Calendar"
+            aria-label="Add this event to Google Calendar"
+            className={`ui-touch inline-flex items-center justify-center ${
+              isCompactDensity ? 'w-7 h-7' : 'w-8 h-8'
+            } rounded-full bg-transparent text-[var(--text-muted)] hover:text-[var(--blue)] border border-[var(--md-outline-variant)] hover:border-[var(--blue)] no-underline transition-colors`}
+          >
+            <CalendarPlus size={13} />
+          </a>
+        )}
+
+        {onToggleRsvp && (
+          <Button
+            size={isCompactDensity ? 'sm' : 'sm'}
+            variant={item.isGoing ? 'tonal' : 'outlined'}
+            icon={item.isGoing ? <Check size={13} /> : undefined}
+            onClick={() => onToggleRsvp(item.id, !item.isGoing)}
+          >
+            {item.isGoing ? 'Going' : 'RSVP'}
+          </Button>
+        )}
+
+        {canRemove && (
+          <IconButton
+            size={isCompactDensity ? 'sm' : 'sm'}
+            variant="danger"
+            title="Remove event from calendar"
+            ariaLabel="Remove event from calendar"
+            onClick={() => onDeleteEvent(item.id)}
+          >
+            <Trash2 size={14} />
+          </IconButton>
+        )}
+      </div>
+    )
+
+    if (monthAgenda) {
+      const timeLabel = calendarEventRange(item, use24h)
+      return (
+        <li key={item.id} className="calendar-month-agenda-event">
+          <span className="calendar-month-agenda-time">{timeLabel}</span>
+          <div className="min-w-0">
+            <div className="calendar-month-agenda-title">
+              {postLink ? (
+                <a href={postLink.url} target="_blank" rel="noopener noreferrer" title={postLink.tooltip}>
+                  {title}
+                </a>
+              ) : title}
+            </div>
+            {clubName && <div className="calendar-month-agenda-club">{clubName}</div>}
+            <p className="calendar-month-agenda-location">{cleanText(item.location || 'Campus / See post')}</p>
+            {actions}
+          </div>
+        </li>
+      )
+    }
 
     return (
       <div key={item.id} className={`flex items-stretch ${isCompactDensity ? 'gap-2.5' : 'gap-3'}`}>
@@ -597,63 +808,7 @@ export default function CalendarView({
               )}
             </div>
 
-            <div className="flex flex-wrap items-center gap-1.5 shrink-0">
-              {postLink && (
-                <a
-                  href={postLink.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title={postLink.tooltip}
-                  aria-label={`${postLink.label} for ${title}`}
-                  className={`ui-touch inline-flex items-center gap-1.5 ${
-                    isCompactDensity ? 'h-7 px-2.5 text-xs' : 'h-8 px-3 text-xs'
-                  } rounded-full bg-transparent text-[var(--blue)] border border-[var(--md-outline)] hover:border-[var(--blue)] font-medium no-underline transition-colors`}
-                >
-                  <span>{postLink.label}</span>
-                  <ExternalLink size={11} />
-                </a>
-              )}
-
-              {!compact && (
-                <a
-                  href={buildGoogleCalendarTemplateUrl(item, {
-                    titlePrefixClub: calSyncSettings.titlePrefixClub,
-                  })}
-                  target="_blank"
-                  rel="noreferrer"
-                  title="Add this event to Google Calendar"
-                  aria-label="Add this event to Google Calendar"
-                  className={`ui-touch inline-flex items-center justify-center ${
-                    isCompactDensity ? 'w-7 h-7' : 'w-8 h-8'
-                  } rounded-full bg-transparent text-[var(--text-muted)] hover:text-[var(--blue)] border border-[var(--md-outline-variant)] hover:border-[var(--blue)] no-underline transition-colors`}
-                >
-                  <CalendarPlus size={13} />
-                </a>
-              )}
-
-              {onToggleRsvp && (
-                <Button
-                  size={isCompactDensity ? 'sm' : 'sm'}
-                  variant={item.isGoing ? 'tonal' : 'outlined'}
-                  icon={item.isGoing ? <Check size={13} /> : undefined}
-                  onClick={() => onToggleRsvp(item.id, !item.isGoing)}
-                >
-                  {item.isGoing ? 'Going' : 'RSVP'}
-                </Button>
-              )}
-
-              {canRemove && (
-                <IconButton
-                  size={isCompactDensity ? 'sm' : 'sm'}
-                  variant="danger"
-                  title="Remove event from calendar"
-                  ariaLabel="Remove event from calendar"
-                  onClick={() => onDeleteEvent(item.id)}
-                >
-                  <Trash2 size={14} />
-                </IconButton>
-              )}
-            </div>
+            {actions}
           </div>
         </div>
       </div>
@@ -742,34 +897,6 @@ export default function CalendarView({
     </Card>
   }
 
-  if (compact) {
-    const groups = new Map()
-    for (const event of filtered.slice(0, 3)) {
-      const date = event.dateKey
-      if (!date) continue
-      if (!groups.has(date)) groups.set(date, [])
-      groups.get(date).push(event)
-    }
-    return <Card className="section-pad space-y-3">
-      <div className="dashboard-card-header">
-        <div className="flex flex-wrap items-center gap-2">
-          <h2 className="font-display text-base font-medium">Upcoming schedule</h2>
-          <BubbleTag label={String(filtered.length)} color="blue" size="sm" />
-        </div>
-        <Button variant="text" size="sm" trailingIcon={<ArrowRight size={13} />} onClick={onOpenCalendar}>View calendar</Button>
-      </div>
-      {groups.size > 0 ? [...groups].map(([date, events]) => <div key={date}>
-        <h3 className="border-b border-[var(--border)] pb-1 text-xs font-semibold">{dateHeading.format(parseYmdLocal(date))}</h3>
-        <ScheduleRows events={events} use24h={use24h} onOpenEvent={onOpenEvent} />
-      </div>) : !hasJoinedClubs ? <div className="flex flex-wrap items-center gap-2">
-        <p className="text-sm text-[var(--text-muted)]">Join a club to see its schedule here.</p>
-        <Button variant="text" size="sm" onClick={handleBrowseClubs}>Browse clubs</Button>
-      </div> : <p className="text-sm text-[var(--text-muted)]">
-        {inAppRsvpOnly ? 'No upcoming events you’ve RSVP’d to.' : 'No upcoming events.'}
-      </p>}
-    </Card>
-  }
-
   // ── 2. FULL CALENDAR PAGE MODE ────────────────────────────────────
   const selectedDayEvents = eventsByDate[selectedDate] || []
   const selectedDateLabel = parseYmdLocal(selectedDate).toLocaleDateString('en-US', {
@@ -777,6 +904,99 @@ export default function CalendarView({
     month: 'short',
     day: 'numeric',
   })
+
+  function renderMonthAgenda(isSheet) {
+    const count = selectedDayEvents.length
+    return (
+      <div className="calendar-month-agenda">
+        <header className="calendar-month-agenda-header">
+          <div aria-live={isSheet ? undefined : 'polite'} aria-atomic="true">
+            <h3 id={isSheet ? `${monthAgendaId}-sheet-heading` : undefined} className="font-display">
+              {monthAgendaDate.format(parseYmdLocal(selectedDate))}
+            </h3>
+            <p>{count} {count === 1 ? 'event' : 'events'}{selectedDate === todayYmd && ' · Today'}</p>
+          </div>
+          {isSheet && (
+            <IconButton size="sm" ariaLabel="Close day agenda" className="calendar-month-sheet-close" onClick={closeMonthSheet}>
+              <X size={18} aria-hidden="true" />
+            </IconButton>
+          )}
+        </header>
+        <div className="calendar-month-agenda-body" key={selectedDate}>
+          {count > 0 ? (
+            <ul>{selectedDayEvents.map(event => renderEventRow(event, false, true))}</ul>
+          ) : (
+            <div className="calendar-month-empty">
+              <CalendarIcon size={20} aria-hidden="true" />
+              <div>
+                <p>{hasJoinedClubs && inAppRsvpOnly ? 'No RSVP’d events' : 'No events scheduled'}</p>
+                {!hasJoinedClubs ? <small>Join a club to see its events on your calendar.</small>
+                  : inAppRsvpOnly ? <small>Turn off RSVP’d only to see all events for this date.</small>
+                  : <small>For your joined clubs on this date.</small>}
+                {hasJoinedClubs && inAppRsvpOnly && onUpdateSettings && (
+                  <Button size="sm" variant="text" onClick={() => handleUpdateCalendarSync({ inAppRsvpOnly: false })}>
+                    Show all events
+                  </Button>
+                )}
+              </div>
+            </div>
+          )}
+          {hasJoinedClubs && onAddEvent && (
+            <Button size="sm" variant="text" icon={<Plus size={14} />} onClick={() => {
+              if (isSheet) closeMonthSheet()
+              focusEventTitle.current = true
+              setEventDate(selectedDate)
+              if (showAddForm) {
+                eventTitleInput.current?.focus()
+                focusEventTitle.current = false
+              }
+              setShowAddForm(true)
+            }}>
+              Add event on this date
+            </Button>
+          )}
+        </div>
+      </div>
+    )
+  }
+
+  function renderPeriodNavigation() {
+    return (
+      <div className="flex flex-wrap items-center gap-0.5">
+        <IconButton
+          size="sm"
+          ariaLabel="Previous period"
+          onClick={handlePrev}
+        >
+          <ChevronLeft size={16} />
+        </IconButton>
+        <button
+          type="button"
+          onClick={handleToday}
+          className="ui-touch px-2 h-9 rounded-full bg-[var(--md-surface-container)] text-[var(--text)] border border-[var(--md-outline-variant)] text-xs font-medium cursor-pointer hover:border-[var(--blue)]"
+        >
+          Today
+        </button>
+        <IconButton
+          size="sm"
+          ariaLabel="Next period"
+          onClick={handleNext}
+        >
+          <ChevronRight size={16} />
+        </IconButton>
+
+        {viewMode === 'month' && (
+          <input
+            type="month"
+            value={monthInputValue}
+            onChange={handleMonthPickerChange}
+            aria-label="Jump to month"
+            className="ui-touch calendar-month-picker h-9 px-1.5 rounded-lg bg-[var(--bg-surface)] text-base sm:text-xs font-medium text-[var(--text)] border border-[var(--md-outline-variant)] outline-none focus:border-[var(--blue)] cursor-pointer"
+          />
+        )}
+      </div>
+    )
+  }
 
   const selectedSearchEvent = searchTarget?.type === 'event'
     ? enrichedEvents.find(event => String(event.id) === searchTarget.id) || searchTarget.publicEvent : null
@@ -788,8 +1008,8 @@ export default function CalendarView({
   ]
 
   return (
-    <div className={`page-stack ${viewMode === 'week' ? 'calendar-week-page' : ''}`}>
-      <div className="flex flex-wrap items-center justify-end gap-2">
+    <div className={`page-stack ${viewMode === 'week' ? 'calendar-week-page' : ''}`} data-calendar-view={viewMode}>
+      <div className="calendar-primary-actions flex flex-wrap items-center justify-end gap-2">
         {syncStatus}
         {syncButton}
         {hasJoinedClubs && onAddEvent && (
@@ -808,7 +1028,7 @@ export default function CalendarView({
           {renderEventRow(selectedSearchEvent, true)}
         </SearchDestination>
       )}
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+      <div className="calendar-view-controls flex flex-wrap items-center gap-x-3 gap-y-2">
         {onSearchChange && <div className="w-full sm:w-56 min-w-0">
           <SearchBox placeholder="Filter this calendar" value={searchQuery} onChange={onSearchChange} />
         </div>}
@@ -843,52 +1063,11 @@ export default function CalendarView({
             />
           )}
         </div>
-        {viewMode !== 'agenda' && (
+        {viewMode === 'week' && (
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-          <div className="flex flex-wrap items-center gap-0.5">
-            <IconButton
-              size="sm"
-              ariaLabel="Previous period"
-              onClick={handlePrev}
-            >
-              <ChevronLeft size={16} />
-            </IconButton>
-            <button
-              type="button"
-              onClick={handleToday}
-              className="ui-touch px-2 h-9 rounded-full bg-[var(--md-surface-container)] text-[var(--text)] border border-[var(--md-outline-variant)] text-xs font-medium cursor-pointer hover:border-[var(--blue)]"
-            >
-              Today
-            </button>
-            <IconButton
-              size="sm"
-              ariaLabel="Next period"
-              onClick={handleNext}
-            >
-              <ChevronRight size={16} />
-            </IconButton>
+          {renderPeriodNavigation()}
 
-            {viewMode === 'month' && (
-              <input
-                type="month"
-                value={monthInputValue}
-                onChange={handleMonthPickerChange}
-                aria-label="Jump to month"
-                className="ui-touch calendar-month-picker h-9 px-1.5 rounded-lg bg-[var(--bg-surface)] text-base sm:text-xs font-medium text-[var(--text)] border border-[var(--md-outline-variant)] outline-none focus:border-[var(--blue)] cursor-pointer"
-              />
-            )}
-          </div>
-
-          <div className="flex items-center gap-2 flex-wrap">
-            <div className="font-display text-base font-medium text-[var(--text)]">
-              {periodLabel}
-            </div>
-            {viewMode === 'month' && (
-              <span className="hidden xl:inline text-xs text-[var(--text-muted)]">
-                {viewedMonthStats.total} {viewedMonthStats.total === 1 ? 'event' : 'events'} ({viewedMonthStats.pastCount} past · {viewedMonthStats.upcomingCount} upcoming)
-              </span>
-            )}
-          </div>
+          <div className="font-display text-base font-medium text-[var(--text)]">{periodLabel}</div>
         </div>
         )}
       </div>
@@ -931,6 +1110,7 @@ export default function CalendarView({
               </label>
               <input
                 id={`${eventFieldId}-title`}
+                ref={eventTitleInput}
                 type="text"
                 required
                 value={eventTitle}
@@ -1238,191 +1418,81 @@ export default function CalendarView({
         </div>
       )}
 
-      {/* ── VIEW 3: FULL CALENDAR MONTH VIEW (Past & Upcoming Events + Day Breakdown) ── */}
       {viewMode === 'month' && (
-        <div className="space-y-4">
-          <div>
-            <div className="grid grid-cols-7 gap-1 sm:gap-1.5 text-center text-[11px] font-semibold text-[var(--text-muted)] mb-1.5">
-              {(weekStartsOn === 'monday'
-                ? ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
-                : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
-              ).map(d => (
-                <div key={d} className="py-1">
-                  <span className="hidden sm:inline">{d}</span>
-                  <span className="sm:hidden">{d[0]}</span>
-                </div>
-              ))}
+        <section className="calendar-month" aria-label="Month calendar">
+          <div className="calendar-month-heading">
+            <div>
+              <h2 className="font-display">{periodLabel}</h2>
+              <p>
+                {viewedMonthStats.total} {viewedMonthStats.total === 1 ? 'event' : 'events'}
+                {' ('}{viewedMonthStats.pastCount} past · {viewedMonthStats.upcomingCount} upcoming)
+              </p>
             </div>
+            {renderPeriodNavigation()}
+          </div>
+          <div className="calendar-month-workspace">
+            <div className="calendar-month-grid">
+              <div className="calendar-month-weekdays" aria-hidden="true">
+                {(weekStartsOn === 'monday' ? [...WEEKDAYS.slice(1), WEEKDAYS[0]] : WEEKDAYS).map(day => (
+                  <span key={day}>{day}</span>
+                ))}
+              </div>
 
-            <div className="grid grid-cols-7 gap-1 sm:gap-1.5">
-              {monthCells.map(cell => {
-                const dayEvs = eventsByDate[cell.dateStr] || []
-                const isSelected = selectedDate === cell.dateStr
-                const isToday = cell.dateStr === todayYmd
-                const isPastDay = cell.dateStr < todayYmd
-
-                return (
-                  <button
-                    key={cell.dateStr}
-                    type="button"
-                    onClick={() => setSelectedDate(cell.dateStr)}
-                    aria-pressed={isSelected}
-                    aria-current={isToday ? 'date' : undefined}
-                    className={`min-h-[48px] sm:min-h-[108px] p-1.5 sm:p-2 rounded-xl border text-left flex flex-col justify-between cursor-pointer transition-all min-w-0 ${
-                      isSelected
-                        ? 'bg-[var(--accent-surface)] border-[var(--accent-line)] ring-1 ring-[var(--accent-line)]'
-                        : isToday
-                          ? 'bg-[var(--bg-surface)] border-[var(--accent-line)]'
-                          : cell.inMonth
-                            ? isPastDay
-                              ? 'bg-[var(--bg-surface)]/75 border-[var(--border-subtle)] hover:border-[var(--border-strong)]'
-                              : 'bg-[var(--bg-surface)] border-[var(--border)] hover:border-[var(--border-strong)]'
-                            : 'bg-[var(--bg-surface)]/35 opacity-45 border-[var(--border-subtle)]'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-1 w-full">
-                      <div className="flex items-center gap-1">
-                        <span
-                          className={`text-xs font-bold font-mono-num ${
-                            isSelected || isToday
-                              ? 'text-[var(--blue-ink)]'
-                              : isPastDay
-                                ? 'text-[var(--text-muted)]'
-                                : 'text-[var(--text)]'
-                          }`}
-                        >
-                          {cell.dayNum}
-                        </span>
-                        {isToday && (
-                          <span className="hidden md:inline-block px-1.5 py-0.5 rounded-full bg-[var(--secondary-container)] text-[var(--on-secondary-container)] text-[9px] font-medium">
-                            Today
-                          </span>
-                        )}
-                      </div>
-
-                      {/* Mobile dot indicator */}
-                      {dayEvs.length > 0 && (
-                        <span
-                          className={`sm:hidden w-2 h-2 rounded-full shrink-0 ${
-                            isPastDay ? 'bg-[var(--text-light)]' : 'bg-[var(--blue)]'
-                          }`}
-                        />
-                      )}
-                      {dayEvs.length > 0 && (
-                        <span className="hidden sm:inline-block text-[10px] font-mono-num font-semibold text-[var(--text-muted)]">
-                          {dayEvs.length}
+              <div className="calendar-month-days">
+                {monthCells.map(cell => {
+                  const events = eventsByDate[cell.dateStr] || []
+                  const count = events.length
+                  const isToday = cell.dateStr === todayYmd
+                  return (
+                    <button
+                      key={cell.dateStr}
+                      type="button"
+                      onClick={event => selectMonthDay(event, cell.dateStr)}
+                      aria-label={`${dateAccessible.format(parseYmdLocal(cell.dateStr))}, ${count} ${count === 1 ? 'event' : 'events'}`}
+                      aria-pressed={selectedDate === cell.dateStr}
+                      aria-current={isToday ? 'date' : undefined}
+                      aria-controls={`${monthAgendaId}-panel ${monthAgendaId}-sheet`}
+                      data-outside={!cell.inMonth || undefined}
+                      className="calendar-month-day"
+                    >
+                      <span className="calendar-month-day-number" aria-hidden="true">{cell.dayNum}</span>
+                      {count > 0 && (
+                        <span className="calendar-month-previews" aria-hidden="true">
+                          {events.slice(0, 2).map(event => {
+                            const title = cleanText(event.event || event.title)
+                            return <span key={event.id} className="calendar-month-event-preview" title={title}>{title}</span>
+                          })}
+                          {count > 2 && <span className="calendar-month-overflow calendar-month-overflow-desktop">+{count - 2} more</span>}
+                          {count > 1 && <span className="calendar-month-overflow calendar-month-overflow-mobile">+{count - 1} more</span>}
+                          <span className="calendar-month-count">{count}</span>
                         </span>
                       )}
-                    </div>
-
-                    {/* Desktop event pills (Past & Upcoming) */}
-                    <div className="hidden sm:flex flex-col gap-1 w-full mt-1.5 min-w-0">
-                      {dayEvs.slice(0, 3).map(ev => {
-                        const pillColor = ev.color === 'muted' || !ev.color ? 'blue' : ev.color
-                        return (
-                          <div
-                            key={ev.id}
-                            className={`px-1.5 py-0.5 rounded text-[10px] font-medium truncate flex items-center gap-1 border ${
-                              ev.isPast
-                                ? 'bg-[var(--bg-card)]/75 border-[var(--border-subtle)] text-[var(--text-muted)]'
-                                : 'bg-[var(--bg-tile)] border-[var(--border-tile)] text-[var(--text)] shadow-2xs'
-                            }`}
-                            title={`${cleanText(ev.club)}: ${cleanText(ev.event)}`}
-                          >
-                            {!ev.isPast && (
-                              <span
-                                className="w-1.5 h-1.5 rounded-full shrink-0"
-                                style={{ backgroundColor: `var(--${pillColor})` }}
-                              />
-                            )}
-                            <span className="truncate">{cleanText(ev.club ? `${ev.club} · ${ev.event}` : ev.event)}</span>
-                          </div>
-                        )
-                      })}
-                      {dayEvs.length > 3 && (
-                        <span className="text-[10px] font-medium text-[var(--blue-ink)] pl-0.5">
-                          +{dayEvs.length - 3} more
-                        </span>
-                      )}
-                    </div>
-                  </button>
-                )
-              })}
+                    </button>
+                  )
+                })}
+              </div>
             </div>
+            <aside className="calendar-month-rail" id={`${monthAgendaId}-panel`} aria-label="Selected day agenda">
+              {renderMonthAgenda(false)}
+            </aside>
           </div>
 
-          {/* Selected Day Event Details (works for any Past, Today, or Future day) */}
-          <div className="pt-4 border-t border-[var(--border)]">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-medium text-[var(--text)]">
-                  {selectedDateLabel}
-                </span>
-                <BubbleTag
-                  label={
-                    selectedDate === todayYmd
-                      ? 'Today'
-                      : selectedDate < todayYmd
-                        ? 'Past Date'
-                        : 'Upcoming'
-                  }
-                  color={
-                    selectedDate === todayYmd
-                      ? 'green'
-                      : selectedDate < todayYmd
-                        ? 'purple'
-                        : 'blue'
-                  }
-                  size="sm"
-                />
-                <span className="text-xs text-[var(--text-muted)]">
-                  · {selectedDayEvents.length} {selectedDayEvents.length === 1 ? 'event' : 'events'}
-                </span>
-              </div>
-
-              {hasJoinedClubs && (
-                <Button
-                  variant="text"
-                  size="sm"
-                  leadingIcon={<Plus size={13} />}
-                  onClick={() => {
-                    setEventDate(selectedDate)
-                    setShowAddForm(true)
-                  }}
-                >
-                  Add event on this date
-                </Button>
-              )}
-            </div>
-
-            {selectedDayEvents.length > 0 ? (
-              <div className="flex flex-col gap-3">
-                {selectedDayEvents.map((ev, idx) =>
-                  renderEventRow(ev, idx === selectedDayEvents.length - 1)
-                )}
-              </div>
-            ) : (
-              <div className="text-xs text-[var(--text-muted)] py-4 px-4 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-2">
-                <span>
-                  {!hasJoinedClubs
-                    ? 'Join a club to see upcoming meetings, workshops, and club events on your calendar.'
-                    : inAppRsvpOnly
-                      ? `No RSVP'd events on ${selectedDateLabel}. Toggle off "RSVP'd Only" to browse all club meetings and mark Going.`
-                      : `No club events scheduled across your joined clubs on ${selectedDateLabel}.`}
-                </span>
-                {hasJoinedClubs && inAppRsvpOnly && onUpdateSettings && (
-                  <Button
-                    variant="outlined-neutral"
-                    size="sm"
-                    onClick={() => handleUpdateCalendarSync({ inAppRsvpOnly: false })}
-                  >
-                    Show all events
-                  </Button>
-                )}
-              </div>
-            )}
-          </div>
-        </div>
+          <dialog
+            ref={monthSheet}
+            className="calendar-month-sheet"
+            id={`${monthAgendaId}-sheet`}
+            aria-labelledby={`${monthAgendaId}-sheet-heading`}
+            onCancel={event => {
+              event.preventDefault()
+              closeMonthSheet()
+            }}
+            onClick={event => {
+              if (event.target === event.currentTarget) closeMonthSheet()
+            }}
+          >
+            {monthSheetOpen && renderMonthAgenda(true)}
+          </dialog>
+        </section>
       )}
 
       {renderSyncModal}

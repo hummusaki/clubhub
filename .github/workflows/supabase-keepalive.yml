@@ -1,0 +1,36 @@
+name: ClubHub Supabase keepalive
+
+on:
+  schedule:
+    # Query the public club directory three times daily, off the hour.
+    - cron: '17 2,10,18 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Read the public club directory
+        env:
+          SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL || secrets.VITE_SUPABASE_URL || vars.SUPABASE_URL || secrets.SUPABASE_URL || vars.NEXT_PUBLIC_SUPABASE_URL || secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_PUBLIC_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY || secrets.VITE_SUPABASE_ANON_KEY || vars.SUPABASE_ANON_KEY || secrets.SUPABASE_ANON_KEY || vars.VITE_SUPABASE_PUBLISHABLE_KEY || secrets.VITE_SUPABASE_PUBLISHABLE_KEY || vars.NEXT_PUBLIC_SUPABASE_ANON_KEY || secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+        run: |
+          if [[ -z "$SUPABASE_URL" || -z "$SUPABASE_PUBLIC_KEY" ]]; then
+            echo "::error::Configure the Supabase project URL and public key used by ClubHub deployment."
+            exit 1
+          fi
+
+          status=$(curl --silent --show-error --fail \
+            --proto '=https' --connect-timeout 10 --max-time 25 \
+            --retry 2 --retry-max-time 75 \
+            --header "apikey: ${SUPABASE_PUBLIC_KEY}" \
+            --output /dev/null --write-out '%{http_code}' \
+            "${SUPABASE_URL%/}/rest/v1/clubs?select=id&limit=1")
+          if [[ "$status" != "200" ]]; then
+            echo "::error::Supabase returned unexpected HTTP status $status."
+            exit 1
+          fi
+          echo "Supabase database read succeeded."

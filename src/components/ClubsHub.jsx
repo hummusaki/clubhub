@@ -1,8 +1,8 @@
-import Select, { MenuSelect } from './Select'
+import Select from './Select'
 import SearchDestination from './SearchDestination'
 import Announcements from './Announcements'
 import { FindClubsButton } from './ClubDiscoveryDialog'
-import { useState, useMemo, useEffect, useRef, useCallback, memo } from 'react'
+import { useState, useMemo, useEffect, useId, useRef, useCallback, memo } from 'react'
 import {
   Calendar,
   Plus,
@@ -16,7 +16,6 @@ import {
   MapPin,
   RefreshCw,
   Settings,
-  SlidersHorizontal,
 } from 'lucide-react'
 import {
   clubs as defaultClubs,
@@ -51,6 +50,7 @@ import {
 import { filterAndRankBySearch, matchesSearchQuery, parseSearchQuery, rankClubSearch } from '../utils/search'
 import { ClubPageLink } from './ClubPage'
 import { isPublicRecord } from '../utils/publicRoster'
+import { normalizeClubKey } from '../utils/clubSubscriptions'
 
 const SOURCE_FILTERS = [
   { id: 'all',       label: 'All Channels', color: 'blue' },
@@ -726,7 +726,11 @@ export default function ClubsHub({
   personalAnnouncements = [],
   onOpenAnnouncement,
   onFindClubs,
+  onBrowseClubs,
   onViewJoined,
+  onManageStars,
+  onManageSubscriptions,
+  favoriteClubIds = [],
   compact = false,
   onRefresh,
   onOpenSettings,
@@ -764,12 +768,16 @@ export default function ClubsHub({
   const [section, setSection] = useState(
     () => initialSection || (joinedClubs.length === 0 ? 'discover' : 'myclubs')
   )
+  const [category, setCategory] = useState('All')
+  const [showAllStarred, setShowAllStarred] = useState(false)
+  const categoryLabelId = useId()
+  const starredListId = useId()
 
   useEffect(() => {
     if (initialSection) setSection(initialSection)
+    if (initialSection === 'discover') setCategory('All')
   }, [initialSection, sectionRevision])
 
-  const [category, setCategory] = useState('All')
   const [clubLayout, setClubLayout] = useState('grouped') // 'grouped' | 'grid'
   const [expandedCategories, setExpandedCategories] = useState({})
   const [selectedSource, setSelectedSource] = useState('all')
@@ -1118,55 +1126,60 @@ export default function ClubsHub({
   function renderClubCard(club) {
     const name = cleanText(club.name)
     const source = hubDict?.[club.id] || club
-    const description = compact ? '' : getClubSummary(
+    const description = getClubSummary(
       cleanMultilineText(source.description), cleanMultilineText(source.bio), cleanMultilineText(source.directoryDescription)
     )
     return (
       <ClubPageLink key={club.id} clubId={club.id} onOpen={onOpenClub} aria-label={`View ${name}`}
-        className={compact ? 'club-card club-card-preview' : 'club-card club-directory-card'}>
-        {compact ? (
-          <>
-            <ClubAvatar club={club} size={32} />
-            <span className="min-w-0 line-clamp-2 text-sm font-medium wrap-anywhere">{name}</span>
-            <ArrowRight aria-hidden="true" size={16} className="club-card-cue shrink-0 ml-auto" />
-          </>
-        ) : (
-          <>
-            <div className="club-card-meta">
-              <ClubAvatar club={club} size={42} />
-              <ClubCategoryChip club={club} />
-            </div>
-            <h3 className="club-card-name font-display">{name}</h3>
-            <div className="club-card-summary">
-              {description && <p>{description}</p>}
-            </div>
-            <span className="club-card-cue">View club <ArrowRight aria-hidden="true" size={15} /></span>
-          </>
-        )}
+        className="club-card club-directory-card">
+        <div className="club-card-meta">
+          <ClubAvatar club={club} size={42} />
+          <ClubCategoryChip club={club} />
+        </div>
+        <h3 className="club-card-name font-display">{name}</h3>
+        <div className="club-card-summary">
+          {description && <p>{description}</p>}
+        </div>
+        <span className="club-card-cue">View club <ArrowRight aria-hidden="true" size={15} /></span>
       </ClubPageLink>
     )
   }
 
   const clubGridClasses = `club-directory-grid${isCompactDensity ? ' club-directory-compact' : ''}`
 
-  // ── 1. COMPACT OVERVIEW MODE ──────────────────────────────────────
   if (compact) {
-    const previewLimit = isCompactDensity ? 4 : 3
-    const previewClubs = rankClubSearch(joinedClubs, searchQuery, { limit: previewLimit })
+    const byId = new Map(joinedClubs.map(club => [normalizeClubKey(club.id), club]))
+    const starred = favoriteClubIds.map(id => byId.get(id)).filter(Boolean)
+    const visibleStars = showAllStarred ? starred : starred.slice(0, 2)
     return (
-      <Card className="section-pad space-y-2">
+      <Card className="section-pad dashboard-panel">
         <div className="dashboard-card-header">
-          <h2 className="font-display text-base font-medium">My clubs</h2>
-          {joinedClubs.length > 0 && onViewJoined && <Button size="sm" variant="text" onClick={onViewJoined}>View all</Button>}
+          <h2 className="font-display text-base font-medium">Starred clubs</h2>
+          <Button variant="tonal" size="sm" trailingIcon={<ArrowRight aria-hidden="true" size={14} />}
+            onClick={onBrowseClubs}>All clubs</Button>
         </div>
-        {previewClubs.length > 0 ? (
-          <div className="club-preview-grid">{previewClubs.map(club => renderClubCard(club))}</div>
-        ) : (
-          <p className="text-sm text-[var(--text-muted)]">
-            {joinedClubs.length > 0 ? 'No joined clubs match your search.' : 'Your joined clubs will appear here.'}
-            {!joinedClubs.length && onFindClubs && <Button variant="text" size="sm" onClick={onFindClubs}>Browse clubs</Button>}
-          </p>
-        )}
+        {visibleStars.length > 0 ? (
+          <ul id={starredListId} className="dashboard-starred-list">
+            {visibleStars.map(club => <li key={club.id}>
+              <ClubPageLink clubId={club.id} onOpen={onOpenClub} className="club-card club-card-preview"
+                aria-label={`View ${cleanText(club.name)}, starred`}>
+                <ClubAvatar club={club} size={28} />
+                <span className="min-w-0 text-sm font-medium wrap-anywhere">{cleanText(club.name)}</span>
+                <ArrowRight aria-hidden="true" size={15} className="club-card-cue shrink-0 ml-auto" />
+              </ClubPageLink>
+            </li>)}
+          </ul>
+        ) : <p className="text-sm text-[var(--text-muted)]">
+          {joinedClubs.length ? 'Star a joined club to open it here.' : 'Join a club to start starring clubs.'}
+        </p>}
+        {joinedClubs.length > 0 && <div className="dashboard-inline-actions dashboard-club-actions">
+          <Button variant="text" size="sm" onClick={onManageStars}>Manage stars</Button>
+          <Button variant="text" size="sm" onClick={onViewJoined}>Joined clubs</Button>
+          {starred.length > 2 && <Button variant="text" size="sm" aria-expanded={showAllStarred}
+            aria-controls={starredListId} onClick={() => setShowAllStarred(open => !open)}>
+            {showAllStarred ? 'Show fewer' : `Show all ${starred.length}`}
+          </Button>}
+        </div>}
       </Card>
     )
   }
@@ -1223,39 +1236,27 @@ export default function ClubsHub({
 
       <div className="flex flex-wrap min-h-11 min-w-0 items-center gap-1.5 sm:gap-2">
         {onSearchChange && sectionFilterLabel && (
-          <div className="w-44 min-w-0 shrink">
+          <div className="w-36 min-w-0 shrink sm:w-44">
             <SearchBox className="community-filter-field" placeholder={sectionFilterLabel} value={searchQuery} onChange={onSearchChange} />
           </div>
         )}
-        {showClubFilters && (
-          <>
-            <div className="hidden sm:flex flex-wrap items-center gap-2">
-              {categoryOptions.length > 1 && (
-                <Select aria-label="Category" className="control-select [--select-width:12rem]" value={category}
-                  onValueChange={setCategory} options={categoryOptions} search="auto" />
-              )}
-              {showLayout && (
-                <Select aria-label="Layout" className="control-select [--select-width:8rem]" value={effectiveLayout}
-                  onValueChange={selectLayout} options={layoutOptions} />
-              )}
-            </div>
-            <ActionDisclosure label="Filters" iconOnly icon={<SlidersHorizontal size={15} />}
-              count={Number(category !== 'All')} className="sm:!hidden" panelClassName="filter-popover">
-              {() => (
-                <div className="grid gap-3">
-                  {categoryOptions.length > 1 && (
-                    <MenuSelect label="Category" value={category} onValueChange={setCategory} options={categoryOptions} search="auto" />
-                  )}
-                  {showLayout && (
-                    <MenuSelect label="Layout" value={effectiveLayout} onValueChange={selectLayout} options={layoutOptions} />
-                  )}
-                </div>
-              )}
-            </ActionDisclosure>
-          </>
+        {showClubFilters && categoryOptions.length > 1 && (
+          <div className="flex min-w-0 items-center gap-2">
+            <span id={categoryLabelId} className="text-xs text-[var(--text-muted)]">Category</span>
+            <Select aria-labelledby={categoryLabelId}
+              className="control-select [--select-width:8.5rem] sm:[--select-width:12rem]" value={category}
+              onValueChange={setCategory} options={categoryOptions} search="auto" />
+          </div>
+        )}
+        {showClubFilters && showLayout && (
+          <Select aria-label="Layout" className="control-select [--select-width:8rem]" value={effectiveLayout}
+            onValueChange={selectLayout} options={layoutOptions} />
         )}
         <>
           {section === 'discover' && onFindClubs && <FindClubsButton onClick={onFindClubs} />}
+          {section === 'myclubs' && joinedClubs.length > 0 && onManageSubscriptions && (
+            <Button variant="outlined-neutral" size="sm" onClick={onManageSubscriptions}>Manage subscriptions</Button>
+          )}
           {section === 'updates' &&
             (joinedClubs.length > 0 ? (
               <Button

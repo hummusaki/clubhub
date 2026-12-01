@@ -8,17 +8,49 @@ import { readDirectPersonalFeed } from '../src/api/supabaseDirectWorkspace.js'
 import { calendarEventDate, calendarEventRange } from '../src/utils/calendarDates.js'
 import { filterEventsForCalendarSync } from '../src/utils/calendarSync.js'
 import { pushEventsToGoogleCalendar } from '../src/utils/googleCalendarSync.js'
-import { DEFAULT_DASHBOARD_LAYOUT, dashboardColumnCounts, normalizeDashboardLayout, packDashboardWidgets } from '../src/utils/dashboardLayout.js'
+import { DEFAULT_DASHBOARD_LAYOUT, dashboardColumnCounts, normalizeDashboardLayout, packDashboardWidgets, positionDefaultDashboard, splitDashboardSchedule } from '../src/utils/dashboardLayout.js'
 import { moveFavoriteClub, readTaskBoardPrefs, writeTaskBoardPrefs } from '../src/utils/taskReminders.js'
 import { apiRequest, registerUser, startTestServer } from './helpers/testServer.js'
 
 test('dashboard layout migrates old settings and preserves a deliberately empty layout', () => {
+  const previousDefault = ['summary', 'schedule', 'announcements', 'clubs', 'resources']
   assert.deepEqual(normalizeDashboardLayout(), DEFAULT_DASHBOARD_LAYOUT)
   assert.deepEqual(normalizeDashboardLayout({ sections: ['resources'] }), DEFAULT_DASHBOARD_LAYOUT)
+  assert.deepEqual(normalizeDashboardLayout({ version: 1, sections: previousDefault }), DEFAULT_DASHBOARD_LAYOUT)
+  assert.deepEqual(normalizeDashboardLayout({
+    version: 2, sections: ['clubs', 'schedule', 'announcements', 'resources', 'summary'],
+  }), DEFAULT_DASHBOARD_LAYOUT)
+  assert.deepEqual(normalizeDashboardLayout({
+    version: 2, sections: ['resources', 'miniCalendar', 'schedule', 'summary'],
+  }).sections, ['resources', 'miniCalendar', 'schedule', 'summary'])
+  assert.deepEqual(normalizeDashboardLayout({ version: DEFAULT_DASHBOARD_LAYOUT.version, sections: previousDefault }).sections, previousDefault)
   assert.deepEqual(normalizeDashboardLayout({ version: 1, sections: [] }).sections, [])
   assert.deepEqual(normalizeDashboardLayout({
     version: 1, sections: ['miniCalendar', 'deleted', 'announcements', 'miniCalendar'],
   }).sections, ['miniCalendar', 'announcements'])
+})
+
+test('default dashboard columns place each lower section below its own column', () => {
+  const heights = { schedule: 370, clubs: 190, announcements: 190, resources: 210 }
+  assert.deepEqual(positionDefaultDashboard(heights, 20), {
+    positions: {
+      schedule: { column: 0, top: 0 }, clubs: { column: 1, top: 0 },
+      announcements: { column: 0, top: 390 }, resources: { column: 1, top: 210 },
+    },
+    height: 580,
+  })
+})
+
+test('dashboard features a meeting once and keeps other events in the schedule', () => {
+  const workshop = { id: 'first', kind: 'workshop', startIso: '2027-05-08T12:00:00' }
+  const meeting = { id: 'meeting', kind: 'meeting', startIso: '2027-05-08T13:00:00' }
+  const secondMeeting = { id: 'next', kind: 'meeting', startIso: '2027-05-09T12:00:00' }
+  assert.deepEqual(splitDashboardSchedule([workshop, meeting, secondMeeting]), {
+    meeting, upcoming: [workshop, secondMeeting],
+  })
+  assert.deepEqual(splitDashboardSchedule([workshop, { id: 'undated', kind: 'meeting' }]), {
+    meeting: undefined, upcoming: [workshop],
+  })
 })
 
 test('dashboard fills the space below My clubs even when Announcements is taller', () => {

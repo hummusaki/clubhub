@@ -1,21 +1,60 @@
+import { calendarEventDate } from './calendarDates.js'
+
 export const DASHBOARD_SECTIONS = {
   summary: 'Summary counts',
   schedule: 'Upcoming schedule',
   announcements: 'Announcements',
-  clubs: 'My clubs',
+  clubs: 'Starred clubs',
   resources: 'Resources',
   miniCalendar: 'Mini calendar',
 }
 
+const PREVIOUS_DEFAULT_SECTIONS = new Map([
+  [1, ['summary', 'schedule', 'announcements', 'clubs', 'resources']],
+  [2, ['clubs', 'schedule', 'announcements', 'resources', 'summary']],
+])
+
 export const DEFAULT_DASHBOARD_LAYOUT = {
-  version: 1, sections: ['summary', 'schedule', 'announcements', 'clubs', 'resources'],
+  version: 3, sections: ['schedule', 'clubs', 'announcements', 'resources'],
+}
+
+function sameOrder(sections, order) {
+  return sections.length === order.length && sections.every((id, index) => id === order[index])
+}
+
+export function isDefaultDashboardOrder(sections) {
+  return sameOrder(sections, DEFAULT_DASHBOARD_LAYOUT.sections)
 }
 
 export function normalizeDashboardLayout(saved) {
-  const sections = saved?.version === 1 && Array.isArray(saved.sections)
-    ? saved.sections
-    : DEFAULT_DASHBOARD_LAYOUT.sections
-  return { version: 1, sections: [...new Set(sections.filter(id => Object.hasOwn(DASHBOARD_SECTIONS, id)))] }
+  const { version, sections } = DEFAULT_DASHBOARD_LAYOUT
+  const priorDefault = PREVIOUS_DEFAULT_SECTIONS.get(saved?.version)
+  if (!Array.isArray(saved?.sections) || (!priorDefault && saved.version !== version)) {
+    return { version, sections: [...sections] }
+  }
+
+  const savedSections = [...new Set(saved.sections.filter(id => Object.hasOwn(DASHBOARD_SECTIONS, id)))]
+  const isPreviousDefault = priorDefault && sameOrder(savedSections, priorDefault)
+  return { version, sections: isPreviousDefault ? [...sections] : savedSections }
+}
+
+export function positionDefaultDashboard(heights, gap) {
+  const positions = {
+    schedule: { column: 0, top: 0 },
+    clubs: { column: 1, top: 0 },
+    announcements: { column: 0, top: heights.schedule + gap },
+    resources: { column: 1, top: heights.clubs + gap },
+  }
+  return {
+    positions,
+    height: Math.max(positions.announcements.top + heights.announcements, positions.resources.top + heights.resources),
+  }
+}
+
+export function splitDashboardSchedule(items) {
+  const datedItems = items.filter(item => item.id && calendarEventDate(item))
+  const meeting = datedItems.find(item => item.kind === 'meeting')
+  return { meeting, upcoming: datedItems.filter(item => item.id !== meeting?.id) }
 }
 
 export function dashboardColumnCounts(sections, maximum) {

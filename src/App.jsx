@@ -1,17 +1,18 @@
 import { useState, useEffect, useLayoutEffect, useCallback, useRef, useMemo } from 'react'
 import { useAuth, useUser, useClerk, AuthenticateWithRedirectCallback } from '@clerk/react'
+import { ArrowRight } from 'lucide-react'
 import Sidebar from './components/Sidebar'
 import Header from './components/Header'
 import StatCards from './components/StatCards'
 import DashboardEditor from './components/DashboardEditor'
 import DashboardGrid from './components/DashboardGrid'
-import { normalizeDashboardLayout } from './utils/dashboardLayout'
+import { isDefaultDashboardOrder, normalizeDashboardLayout, splitDashboardSchedule } from './utils/dashboardLayout'
 import { allDayEventDates, calendarEventDate, parseYmdLocal, toLocalYmd } from './utils/calendarDates'
-import ClubDiscoveryDialog, { FindClubsButton } from './components/ClubDiscoveryDialog'
+import ClubDiscoveryDialog from './components/ClubDiscoveryDialog'
 import { workspaceSearchDestination } from './utils/workspaceSearch'
 import { announcementKey } from './utils/announcementLinks'
 import { getPublicDirectoryPeople } from './utils/clubDirectory'
-import CalendarView from './components/CalendarView'
+import CalendarView, { DashboardNextEvent, DashboardSchedule } from './components/CalendarView'
 import AvailabilityView from './components/AvailabilityView'
 import Announcements from './components/Announcements'
 import ClubsHub from './components/ClubsHub'
@@ -96,7 +97,9 @@ import { isValidClerkPublishableKey } from './utils/authValidation'
 import { buildDashboardPageTitle } from './utils/pageTitle'
 import {
   clearTaskBoardPrefsForAccount,
+  readTaskBoardPrefs,
   SENT_TASK_REMINDERS_LEDGER_KEY,
+  writeTaskBoardPrefs,
 } from './utils/taskReminders'
 
 const AUTH_USER_SESSION_KEY = 'clubhub_auth_user_session_v1'
@@ -608,6 +611,7 @@ function MainDashboard({
   const demoUserModifiedClubsRef = useRef(false)
 
   const [editingDashboard, setEditingDashboard] = useState(false)
+  const [expandedMeetingId, setExpandedMeetingId] = useState(null)
   const [managingSubscriptions, setManagingSubscriptions] = useState(false)
   const [clubPage, setClubPage] = useState(() => readClubPage(window.location.hash))
   const [initialNavigation] = useState(() => readWorkspaceNavigation(window.location))
@@ -630,7 +634,7 @@ function MainDashboard({
   const [clubsInitialSection, setClubsInitialSection] = useState(clubPage ? 'discover' : null)
   const [clubsSectionRevision, setClubsSectionRevision] = useState(0)
   const [tasksInitialClubId, setTasksInitialClubId] = useState('')
-  const [demoFavoriteClubIds, setDemoFavoriteClubIds] = useState([])
+  const [favoriteClubIds, setFavoriteClubIds] = useState(() => readTaskBoardPrefs(accountKey).favoriteClubIds)
   const [settingsInitialSection, setSettingsInitialSection] = useState(null)
   const [workspaceFeed, setWorkspaceFeed] = useState(null)
   const [workspaceFeedError, setWorkspaceFeedError] = useState(false)
@@ -666,6 +670,14 @@ function MainDashboard({
   const joinedClubIdsRef = useRef(joinedClubIds)
   const [rsvpMap, setRsvpMap] = useState(() => isDemo ? {} : localData.read(RSVP_STORAGE_KEY, {}))
   const [resetGeneration, setResetGeneration] = useState(0)
+
+  useEffect(() => {
+    if (isDemo) return
+    const saved = readTaskBoardPrefs(accountKey).favoriteClubIds
+    if (saved.length !== favoriteClubIds.length || saved.some((id, index) => id !== favoriteClubIds[index])) {
+      writeTaskBoardPrefs(accountKey, { favoriteClubIds })
+    }
+  }, [accountKey, favoriteClubIds, isDemo])
 
   useLayoutEffect(() => {
     document.documentElement.classList.toggle('reduce-motion', Boolean(userSettings?.reduceMotion))
@@ -1076,6 +1088,8 @@ function MainDashboard({
 
   function applyNavigation(nav, navigationOptions = {}) {
     const { nav: nextNav, options } = normalizeWorkspaceNavigation(nav, navigationOptions)
+    if (nextNav !== 'clubs') setManagingSubscriptions(false)
+    if (nextNav !== 'overview') setExpandedMeetingId(null)
     if (nextNav === 'clubs') {
       setClubsVisited(true)
       if (options.section) {
@@ -1463,6 +1477,7 @@ function MainDashboard({
     setPageFilters({})
     setSearchTarget(null)
     setDiscoveryOpen(false)
+    setFavoriteClubIds([])
     if (isDemo) {
       const freshCount = randomDemoClubCount()
       demoTargetCountRef.current = freshCount
@@ -1480,7 +1495,6 @@ function MainDashboard({
       setLocalAddedLinks([])
       setPinnedLinkOverrides({})
       setLocalClubPosts([])
-      setDemoFavoriteClubIds([])
       setSubscriptions({})
       onUpdateSettings({ dashboardLayout: normalizeDashboardLayout() })
       bookedEventTargets.current.clear()
@@ -1529,10 +1543,6 @@ function MainDashboard({
     localResources: localAddedLinks,
     publicPeople,
   }), [effectiveClubs, memberScopedSchedule, liveLinks, localAddedLinks, publicPeople])
-
-  const greeting = userSettings?.displayName?.trim().split(/\s+/)[0] ||
-    effectiveUser?.firstName || effectiveUser?.fullName?.split(/\s+/)[0] ||
-    effectiveUser?.email?.split('@')[0] || (isDemo ? 'Guest' : 'Student')
 
   const userDisplayName =
     userSettings?.displayName?.trim() ||
@@ -1953,40 +1963,58 @@ function MainDashboard({
     ]
   )
 
-  const visibleOverviewUpcomingCount = useMemo(() => {
-    if (!calSyncSettings.inAppRsvpOnly) return personalizedSchedule.length
-    return personalizedSchedule.filter(ev =>
-      rsvpMap[ev.id] !== undefined ? Boolean(rsvpMap[ev.id]) : Boolean(ev.rsvp)
-    ).length
+  const overviewSchedule = useMemo(() => {
+    if (!calSyncSettings.inAppRsvpOnly) return personalizedSchedule
+    return personalizedSchedule.filter(ev => rsvpMap[ev.id] !== undefined ? rsvpMap[ev.id] : ev.rsvp)
   }, [calSyncSettings.inAppRsvpOnly, personalizedSchedule, rsvpMap])
+  const visibleOverviewUpcomingCount = overviewSchedule.length
 
   const dashboardLayout = normalizeDashboardLayout(userSettings?.dashboardLayout)
+  const useDefaultOrder = isDefaultDashboardOrder(dashboardLayout.sections)
+  const { meeting: nextMeeting, upcoming } = useMemo(() => splitDashboardSchedule(overviewSchedule), [overviewSchedule])
+  function openAllClubs() {
+    handleNavigate('clubs', { section: 'discover', searchQuery: '' })
+  }
   const subscriptionForClub = id => {
     const key = normalizeClubKey(id)
     return Object.hasOwn(subscriptions, key) ? subscriptions[key] : DEFAULT_CLUB_SUBSCRIPTION
   }
   const dashboardCalendarProps = {
     clubs: effectiveClubs, joinedCount, userSettings, rsvpMap,
-    onBrowseClubs: () => handleNavigate('clubs', { section: 'discover' }),
+    onBrowseClubs: openAllClubs,
     onOpenDate: date => handleNavigate('calendar', { view: 'month', date }),
     onOpenEvent: event => handleNavigate('calendar', {
-      view: 'month', date: event.dateKey,
+      view: 'month', date: event.dateKey || calendarEventDate(event),
       searchTarget: { type: 'event', id: String(event.id) },
     }),
+  }
+  const meetingCard = <DashboardNextEvent meeting={nextMeeting} loading={!catalogLoaded}
+    expanded={Boolean(nextMeeting && expandedMeetingId === nextMeeting.id)}
+    onToggle={() => setExpandedMeetingId(id => id === nextMeeting.id ? null : nextMeeting.id)}
+    isGoing={Boolean(nextMeeting && (rsvpMap[nextMeeting.id] ?? nextMeeting.rsvp))}
+    onRsvp={handleToggleRsvp} onOpenEvent={dashboardCalendarProps.onOpenEvent}
+    use24h={userSettings?.timeFormat === '24h'} />
+  const scheduleProps = {
+    events: upcoming, use24h: userSettings?.timeFormat === '24h',
+    hasJoinedClubs: joinedCount > 0, hasFeaturedMeeting: Boolean(nextMeeting), loading: !catalogLoaded,
+    inAppRsvpOnly: calSyncSettings.inAppRsvpOnly,
+    onOpenCalendar: () => handleNavigate('calendar'),
+    onOpenEvent: dashboardCalendarProps.onOpenEvent, onBrowseClubs: openAllClubs,
   }
   const dashboardWidgets = activeNav === 'overview' ? {
     summary: <StatCards items={effectiveStats?.map(item => item.label === 'Upcoming Events'
       ? { ...item, value: visibleOverviewUpcomingCount } : item)}
       joinedCount={joinedCount} eventsCount={visibleOverviewUpcomingCount} linksCount={totalLinksCount} pollsCount={activePollCount}
       onNav={(target, options) => handleNavigate(target, target === 'clubs' ? { section: 'myclubs' } : options)} />,
-    schedule: <CalendarView compact items={personalizedSchedule} {...dashboardCalendarProps}
-      onOpenCalendar={() => handleNavigate('calendar')} />,
+    schedule: <DashboardSchedule {...scheduleProps} featured={meetingCard} />,
     announcements: <Announcements items={personalizedAnnouncements} onOpenAnnouncement={openAnnouncement}
       joinedCount={joinedCount} userSettings={userSettings} onNav={handleNavigate}
       onBrowseClubs={() => handleNavigate('clubs', { section: 'discover' })} />,
     clubs: <ClubsHub compact user={effectiveUser} isDemo={isDemo} items={effectiveClubs} clubsData={clubsData}
       hubDict={hubDict} userSettings={userSettings} onOpenClub={openClubLink} onNotify={showToast}
-      onFindClubs={() => setDiscoveryOpen(true)} onViewJoined={() => handleNavigate('clubs', { section: 'myclubs' })} />,
+      favoriteClubIds={favoriteClubIds} onBrowseClubs={openAllClubs}
+      onManageStars={() => handleNavigate('tasks')}
+      onViewJoined={() => handleNavigate('clubs', { section: 'myclubs' })} />,
     resources: <LinksResources compact isDemo={isDemo} items={liveLinks} clubs={effectiveClubs} userSettings={userSettings}
       localAdded={localAddedLinks} pinnedOverrides={pinnedLinkOverrides} onTogglePinOverride={handleTogglePinOverride}
       onOpenResources={() => handleNavigate('links')} onNotify={showToast} />,
@@ -2158,16 +2186,19 @@ function MainDashboard({
           <div key={`${activeNav}_${resetGeneration}`} className={activeNav === 'overview' ? 'page-stack' : 'view-enter page-stack'}>
           {/* ── 1. OVERVIEW ── */}
           {activeNav === 'overview' && (
-            <div className="page-stack">
-              <PageToolbar title={`Welcome, ${greeting}`} actions={<>
-                <FindClubsButton onClick={() => setDiscoveryOpen(true)} />
-                <Button size="sm" variant="outlined-neutral" onClick={() => setManagingSubscriptions(true)}>Subscriptions</Button>
-                <Button size="sm" variant="outlined-neutral" onClick={() => setEditingDashboard(true)}>Customize dashboard</Button>
+            <div className="dashboard-overview">
+              <PageToolbar title="Overview" actions={<>
+                {!dashboardLayout.sections.includes('clubs') && (
+                  <Button variant="tonal" trailingIcon={<ArrowRight aria-hidden="true" size={15} />}
+                    onClick={openAllClubs}>All clubs</Button>
+                )}
+                <Button variant="outlined-neutral" onClick={() => setEditingDashboard(true)}>Customize</Button>
               </>} />
-              <DashboardGrid sections={dashboardLayout.sections} widgets={dashboardWidgets} />
-              {managingSubscriptions && !clubPage && <ClubSubscriptionManager clubs={joinedClubsList}
-                subscriptions={subscriptionForClub} ready={isDemo || feedReady} loadError={workspaceFeedError} browserOnly={workspaceFeed?.subscriptionsBrowserOnly}
-                onReload={reloadFeed} onSave={saveSubscription} onClose={() => setManagingSubscriptions(false)} />}
+              <DashboardGrid sections={dashboardLayout.sections} widgets={dashboardWidgets}
+                mobileSchedule={useDefaultOrder ? {
+                  meeting: <div className="dashboard-meeting-card">{meetingCard}</div>,
+                  upcoming: <DashboardSchedule {...scheduleProps} />,
+                } : null} />
               {editingDashboard && !clubPage && <DashboardEditor sections={dashboardLayout.sections}
                 onClose={() => setEditingDashboard(false)}
                 onSave={dashboardLayout => {
@@ -2190,8 +2221,8 @@ function MainDashboard({
               isDemo={isDemo}
               clubs={effectiveClubs}
               joinedClubIds={joinedClubIds}
-              demoFavoriteClubIds={demoFavoriteClubIds}
-              onDemoFavoritesChange={setDemoFavoriteClubIds}
+              favoriteClubIds={favoriteClubIds}
+              onFavoritesChange={setFavoriteClubIds}
               initialClubId={tasksInitialClubId}
               onClubJoined={loadWorkspaceState}
               onSyncMemberships={loadWorkspaceMemberships}
@@ -2319,6 +2350,7 @@ function MainDashboard({
               selectedAnnouncement={selectedAnnouncement}
               personalAnnouncements={personalizedAnnouncements} onOpenAnnouncement={openAnnouncement}
               onFindClubs={() => setDiscoveryOpen(true)}
+              onManageSubscriptions={() => setManagingSubscriptions(true)}
               onDismissSearchTarget={() => setSearchTarget(null)}
               onRefresh={loadBackendData}
               onOpenSettings={() => handleNavigate('settings', { section: 'integrations' })}
@@ -2327,6 +2359,9 @@ function MainDashboard({
               onPageContextChange={activeNav === 'clubs' && !clubPage ? handlePageContextChange : undefined}
               onNotify={showToast}
             />
+            {managingSubscriptions && activeNav === 'clubs' && !clubPage && <ClubSubscriptionManager clubs={joinedClubsList}
+              subscriptions={subscriptionForClub} ready={isDemo || feedReady} loadError={workspaceFeedError} browserOnly={workspaceFeed?.subscriptionsBrowserOnly}
+              onReload={reloadFeed} onSave={saveSubscription} onClose={() => setManagingSubscriptions(false)} />}
             </div>
           )}
 

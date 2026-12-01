@@ -531,8 +531,8 @@ function TaskBoard({
   isDemo = false,
   clubs = [],
   joinedClubIds = [],
-  demoFavoriteClubIds,
-  onDemoFavoritesChange,
+  favoriteClubIds = [],
+  onFavoritesChange,
   initialClubId = '',
   onClubJoined,
   onSyncMemberships,
@@ -555,21 +555,13 @@ function TaskBoard({
   )
   const savedClubPrefRef = useRef(initialPrefs.selectedClubId || '')
   const [hydratedAccount, setHydratedAccount] = useState(prefsAccountKey)
-  const [savedFavorites, setSavedFavorites] = useState(initialPrefs.favoriteClubIds)
-  const favoriteClubIds = isDemo ? demoFavoriteClubIds || [] : savedFavorites
-
-  function updateFavorites(update) {
-    if (isDemo) onDemoFavoritesChange?.(update)
-    else setSavedFavorites(update)
-  }
-
   function toggleFavorite(id) {
     const key = normalizeClubId(id)
-    updateFavorites(values => values.includes(key) ? values.filter(value => value !== key) : [...values, key])
+    onFavoritesChange?.(values => values.includes(key) ? values.filter(value => value !== key) : [...values, key])
   }
 
   function reorderFavorite(id, beforeId) {
-    updateFavorites(values => moveFavoriteClub(values, id, beforeId))
+    onFavoritesChange?.(values => moveFavoriteClub(values, id, beforeId))
   }
 
   // Strictly restrict selectable & visible clubs to clubs the user is actually a member of
@@ -638,7 +630,6 @@ function TaskBoard({
     setHydratedAccount(prefsAccountKey)
     const nextPrefs = readTaskBoardPrefs(prefsAccountKey)
     savedClubPrefRef.current = nextPrefs.selectedClubId || ''
-    setSavedFavorites(nextPrefs.favoriteClubIds)
     setViewTiersByClub(nextPrefs.viewTiersByClub || {})
     setFocusTab(nextPrefs.focusTab || 'all')
     setCollapsedSections(nextPrefs.collapsedSections || {})
@@ -686,7 +677,6 @@ function TaskBoard({
     if (isDemo || hydratedAccount !== prefsAccountKey) return
     writeTaskBoardPrefs(prefsAccountKey, {
       selectedClubId: selectedClubId || savedClubPrefRef.current || '',
-      favoriteClubIds,
       focusTab,
       viewTiersByClub,
       searchQuery,
@@ -704,7 +694,6 @@ function TaskBoard({
     isDemo,
     prefsAccountKey,
     hydratedAccount,
-    favoriteClubIds,
     selectedClubId,
     focusTab,
     viewTiersByClub,
