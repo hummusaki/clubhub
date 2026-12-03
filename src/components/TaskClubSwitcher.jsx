@@ -2,7 +2,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { Check, ChevronDown, Star, X } from 'lucide-react'
 import { normalizeClubKey } from '../utils/calendarSync'
 import { matchesSearchQuery, parseSearchQuery } from '../utils/search'
-import { Button, ClubAvatar, IconButton, cleanText } from './ui'
+import { ClubAvatar, IconButton, SegmentedControl, cleanText } from './ui'
 import FavoriteClubStrip from './FavoriteClubStrip'
 
 const clubNameCollator = new Intl.Collator(undefined, { sensitivity: 'base' })
@@ -17,7 +17,8 @@ function FavoriteButton({ club, favorite, onToggle, buttonRef }) {
   )
 }
 
-export default function TaskClubSwitcher({ clubs, selectedClub, favoriteClubIds, onSelect, onToggleFavorite, onReorderFavorite }) {
+export default function TaskClubSwitcher({ clubs, selectedClub, favoriteClubIds, onSelect, onToggleFavorite, onReorderFavorite,
+  stripMode, onStripModeChange, iconsOnly, onIconsOnlyChange, joinedClubOrder, onReorderJoined }) {
   const panelId = useId()
   const root = useRef(null)
   const trigger = useRef(null)
@@ -35,6 +36,9 @@ export default function TaskClubSwitcher({ clubs, selectedClub, favoriteClubIds,
   })).sort((a, b) => clubNameCollator.compare(a.name, b.name) || String(a.id).localeCompare(String(b.id)))
   const byId = new Map(clubs.map(club => [normalizeClubKey(club.id), club]))
   const starred = favoriteClubIds.map(id => byId.get(id)).filter(Boolean)
+  const mode = stripMode ?? (starred.length ? 'starred' : 'all')
+  const allIds = new Set([...joinedClubOrder, ...byId.keys()])
+  const switcherClubs = mode === 'starred' ? starred : [...allIds].map(id => byId.get(id)).filter(Boolean)
   const matchingIds = new Set(matches.map(club => normalizeClubKey(club.id)))
   const favoriteMatches = starred.filter(club => matchingIds.has(normalizeClubKey(club.id)))
   const otherMatches = matches.filter(club => !favorites.has(normalizeClubKey(club.id)))
@@ -83,7 +87,7 @@ export default function TaskClubSwitcher({ clubs, selectedClub, favoriteClubIds,
 
   useLayoutEffect(() => {
     if (open) positionMenu()
-  }, [open, starred.length])
+  }, [open, switcherClubs.length, iconsOnly])
 
   useEffect(() => {
     if (!open) return
@@ -151,10 +155,15 @@ export default function TaskClubSwitcher({ clubs, selectedClub, favoriteClubIds,
 
   return (
     <div className="task-switcher" ref={root}>
-      {starred.length > 0 && (
+      {clubs.length > 0 && (
         <div className="task-favorite-controls">
-          <FavoriteClubStrip clubs={starred} selectedId={selectedId} onSelect={onSelect} onReorder={onReorderFavorite} />
-          <IconButton size="sm" variant="outlined" title="All clubs" {...menuProps}>
+          {switcherClubs.length > 0 ? (
+            <FavoriteClubStrip key={`${mode}-${iconsOnly}`} clubs={switcherClubs} selectedId={selectedId} onSelect={onSelect}
+              iconsOnly={iconsOnly}
+              label={mode === 'starred' ? 'Starred clubs' : 'Joined clubs'}
+              onReorder={mode === 'starred' ? onReorderFavorite : onReorderJoined} />
+          ) : <span className="text-sm text-[var(--text-muted)]">Star a club to show it here.</span>}
+          <IconButton size="sm" variant="outlined" ariaLabel="Switch club or change strip view" title="Switch club or change strip view" {...menuProps}>
             <ChevronDown size={17} aria-hidden="true" />
           </IconButton>
         </div>
@@ -165,9 +174,6 @@ export default function TaskClubSwitcher({ clubs, selectedClub, favoriteClubIds,
           <h2 className="min-w-0 wrap-anywhere font-semibold">{cleanText(selectedClub.name)}</h2>
           <FavoriteButton club={selectedClub} favorite={favorites.has(selectedId)} onToggle={onToggleFavorite} />
         </>}
-        {starred.length === 0 && <Button size="sm" variant="outlined-neutral" className="shrink-0" {...menuProps}>
-          All clubs
-        </Button>}
       </div>
       <dialog id={panelId} ref={panel} className="task-switcher-panel" aria-label="Switch club"
         onCancel={event => { event.preventDefault(); close() }}
@@ -188,6 +194,20 @@ export default function TaskClubSwitcher({ clubs, selectedClub, favoriteClubIds,
               <X size={18} aria-hidden="true" />
             </button>
           </form>
+          <div className="task-switcher-display">
+            <div className="task-switcher-setting">
+              <span>Show in strip</span>
+              <SegmentedControl size="sm" ariaLabel="Show in club strip" showCheck={false} value={mode}
+                options={[{ value: 'all', label: 'All clubs' }, { value: 'starred', label: 'Starred only' }]}
+                onChange={onStripModeChange} />
+            </div>
+            <div className="task-switcher-setting">
+              <span>Club labels</span>
+              <SegmentedControl size="sm" ariaLabel="Club strip labels" showCheck={false} value={iconsOnly}
+                options={[{ value: false, label: 'Icons + names' }, { value: true, label: 'Icons only' }]}
+                onChange={onIconsOnlyChange} />
+            </div>
+          </div>
           {firstMatch ? (
             <ul className="task-club-list">
               {[...renderGroup('Favorites', favoriteMatches), ...renderGroup('Other clubs', otherMatches)]}

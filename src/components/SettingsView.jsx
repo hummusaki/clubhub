@@ -18,6 +18,7 @@ import {
 import { Card, Avatar, BubbleTag, ToggleSwitch, SectionHeader, Button, Tabs } from './ui'
 import CalendarSyncModal from './CalendarSyncModal'
 import IntegrationsPanel from './IntegrationsPanel'
+import HorizontalSwitcher from './HorizontalSwitcher'
 import {
   buildIcsCalendar,
   downloadIcsFile,
@@ -169,18 +170,20 @@ export default function SettingsView({
   return (
     <div className={`destination-accent max-w-4xl ${isCompact ? 'space-y-4' : 'space-y-5'}`} data-accent="settings">
       {/* ── Focused Settings Section Navigation Bar ── */}
-      <Card className={isCompact ? 'p-2 sm:p-2.5' : 'p-2 sm:p-3'} delay={0}>
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <Tabs
-            tabs={SETTINGS_TABS.map(tab => ({
-              id: tab.id,
-              label: tab.shortLabel,
-              icon: <tab.icon size={15} />,
-            }))}
-            activeId={activeSection}
-            onChange={setActiveSection}
-            className="flex-1"
-          />
+      <Card className="settings-section-nav" delay={0}>
+        <div className="flex min-w-0 items-center gap-3">
+          <HorizontalSwitcher label="Settings sections" selectedId={activeSection} customScrollbar>
+            <Tabs
+              tabs={SETTINGS_TABS.map(tab => ({
+                id: tab.id,
+                label: tab.shortLabel,
+                icon: <tab.icon size={15} />,
+              }))}
+              ariaLabel="Settings sections"
+              activeId={activeSection}
+              onChange={setActiveSection}
+            />
+          </HorizontalSwitcher>
 
           <div className="hidden md:flex items-center gap-2 shrink-0 pr-2">
             <Avatar initials={initials} bg={avatarBg} size={26} />

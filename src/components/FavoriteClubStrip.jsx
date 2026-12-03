@@ -5,7 +5,11 @@ import { normalizeClubKey } from '../utils/calendarSync'
 import HorizontalSwitcher from './HorizontalSwitcher'
 import { ClubAvatar, cleanText } from './ui'
 
-export default function FavoriteClubStrip({ clubs, selectedId, onSelect, onReorder }) {
+const DROP_INLINE_MARGIN = 48
+const DROP_BLOCK_MARGIN = 28
+const SCROLL_EDGE = 36
+
+export default function FavoriteClubStrip({ clubs, selectedId, onSelect, onReorder, iconsOnly = false, label = 'Starred clubs' }) {
   const instructionsId = useId()
   const drag = useRef(null)
   const suppressClick = useRef(false)
@@ -16,7 +20,7 @@ export default function FavoriteClubStrip({ clubs, selectedId, onSelect, onReord
   const [preview, setPreview] = useState(null)
   const [announcement, setAnnouncement] = useState('')
   const ids = clubs.map(club => normalizeClubKey(club.id))
-  const canReorder = ids.length > 1
+  const canReorder = Boolean(onReorder) && ids.length > 1
 
   useEffect(() => () => cancelAnimationFrame(drag.current?.frame), [])
 
@@ -51,33 +55,53 @@ export default function FavoriteClubStrip({ clubs, selectedId, onSelect, onReord
       id, node, pointerId: event.pointerId, startX: event.clientX, startY: event.clientY,
       width: bounds.width, height: bounds.height, gap,
       grabX: event.clientX - bounds.left, grabY: event.clientY - bounds.top,
+      track: node.parentElement,
       viewport: strip.current.querySelector('.horizontal-switcher-viewport'),
     }
     node.setPointerCapture(event.pointerId)
   }
 
-  function getPlacement(session, x) {
-    const siblings = [...session.node.parentElement.children].filter(node => node !== session.node)
-    const trackLeft = session.node.parentElement.getBoundingClientRect().left
-    const liftedCenter = x - session.grabX + session.width / 2
-    const next = siblings.find(node => liftedCenter < trackLeft + node.offsetLeft + node.offsetWidth / 2)
+  function getPlacement(session, x, y) {
+    const { left, right, top, bottom } = session.viewport.getBoundingClientRect()
+    if (x < left - DROP_INLINE_MARGIN || x > right + DROP_INLINE_MARGIN ||
+        y < top - DROP_BLOCK_MARGIN || y > bottom + DROP_BLOCK_MARGIN) return undefined
+
+    const siblings = [...session.track.querySelectorAll('[data-favorite-id]')].filter(node => node !== session.node)
+    const trackLeft = session.track.getBoundingClientRect().left
+    const edgeSize = Math.min(24, (right - left) / 4)
+    if (x <= left + edgeSize && session.viewport.scrollLeft <= 1) return siblings[0]?.dataset.favoriteId ?? null
+    if (x >= right - edgeSize && session.viewport.scrollLeft + session.viewport.clientWidth >= session.viewport.scrollWidth - 1) return null
+
+    const pointerInTrack = Math.max(left, Math.min(x, right)) - trackLeft
+    const next = siblings.find(node => pointerInTrack < node.offsetLeft + node.offsetWidth / 2)
     return next?.dataset.favoriteId ?? null
+  }
+
+  function slotOffset(session, beforeId) {
+    if (beforeId === undefined) return null
+    const chips = [...session.track.querySelectorAll('[data-favorite-id]')]
+    const next = chips.find(node => node.dataset.favoriteId === beforeId)
+    const sourceLeft = session.node.offsetLeft
+    if (next) return next.offsetLeft - (next.offsetLeft > sourceLeft ? session.width + session.gap : 0)
+    const last = chips.at(-1)
+    return last === session.node ? sourceLeft : last.offsetLeft + last.offsetWidth - session.width
   }
 
   function updatePreview(session) {
     session.frame = null
     if (drag.current !== session) return
     positionLift(session)
-    const { left, right, top, bottom } = session.viewport.getBoundingClientRect()
-    const inside = session.x >= left - 12 && session.x <= right + 12 && session.y >= top - 12 && session.y <= bottom + 12
-    const beforeId = inside ? getPlacement(session, session.x) : undefined
+    const { left, right } = session.viewport.getBoundingClientRect()
+    const beforeId = getPlacement(session, session.x, session.y)
     if (beforeId !== session.beforeId || !session.activePreview) {
       session.beforeId = beforeId
       session.activePreview = true
-      setPreview({ movingId: session.id, beforeId, width: session.width, height: session.height, gap: session.gap })
+      setPreview({ movingId: session.id, beforeId, width: session.width, height: session.height,
+        gap: session.gap, slotLeft: slotOffset(session, beforeId), slotTop: session.node.offsetTop })
     }
-    const direction = session.x < left + 22 ? -1 : session.x > right - 22 ? 1 : 0
-    if (inside && direction) {
+    const edge = Math.min(SCROLL_EDGE, (right - left) / 4)
+    const direction = session.x < left + edge ? -1 : session.x > right - edge ? 1 : 0
+    if (beforeId !== undefined && direction) {
       const previousScroll = session.viewport.scrollLeft
       session.viewport.scrollLeft += direction * 12
       if (session.viewport.scrollLeft !== previousScroll) {
@@ -117,6 +141,7 @@ export default function FavoriteClubStrip({ clubs, selectedId, onSelect, onReord
     if (!session || (event.pointerId != null && event.pointerId !== session.pointerId)) return
     drag.current = null
     cancelAnimationFrame(session.frame)
+    if (session.node.hasPointerCapture(session.pointerId)) session.node.releasePointerCapture(session.pointerId)
     if (!session.active) return
     suppressClick.current = true
     landing.current = {
@@ -125,10 +150,8 @@ export default function FavoriteClubStrip({ clubs, selectedId, onSelect, onReord
       y: (drop ? event.clientY : session.y) - session.grabY,
     }
     setPreview(null)
-    const { left, right, top, bottom } = session.viewport.getBoundingClientRect()
-    if (drop && event.clientX >= left - 12 && event.clientX <= right + 12 && event.clientY >= top - 12 && event.clientY <= bottom + 12) {
-      reorder(session.id, getPlacement(session, event.clientX))
-    }
+    const beforeId = drop ? getPlacement(session, event.clientX, event.clientY) : undefined
+    if (beforeId !== undefined) reorder(session.id, beforeId)
   }
 
   function handleKeys(event, id, index) {
@@ -147,19 +170,22 @@ export default function FavoriteClubStrip({ clubs, selectedId, onSelect, onReord
   const liftedClub = clubs[liftIndex]
 
   function chipContent(club) {
-    const fullName = cleanText(club.name)
-    const shortName = cleanText(club.shortName || fullName.match(/\bACM[-– ]W\b/i)?.[0] || fullName)
+    const name = cleanText(club.name)
+    const shortName = cleanText(club.shortName || name.match(/\bACM[-– ]W\b/i)?.[0] || name)
     return <>
-      {canReorder && <span className="favorite-drag-grip" aria-hidden="true"><GripVertical size={14} /></span>}
+      {canReorder && <span className="favorite-drag-grip" aria-hidden="true"><GripVertical size={iconsOnly ? 12 : 14} /></span>}
       <ClubAvatar club={club} size={26} />
-      <span className="truncate">{shortName}</span>
+      {!iconsOnly && <span className="truncate">{shortName}</span>}
     </>
   }
 
   return (
     <div ref={strip} className="task-favorite-strip" onPointerDownCapture={() => { suppressClick.current = false }}>
       {canReorder && <span className="sr-only" id={instructionsId}>Drag to reorder, or use Shift and the Left or Right arrow key.</span>}
-      <HorizontalSwitcher label="Starred clubs" selectedId={selectedId}>
+      <HorizontalSwitcher label={label} selectedId={selectedId} customScrollbar decoration={preview?.slotLeft != null && (
+        <span aria-hidden="true" className="task-club-drop-slot"
+          style={{ left: preview.slotLeft, top: preview.slotTop, width: preview.width, height: preview.height }} />
+      )}>
         {clubs.map((club, index) => {
           const id = ids[index]
           const fullName = cleanText(club.name)
@@ -170,12 +196,14 @@ export default function FavoriteClubStrip({ clubs, selectedId, onSelect, onReord
           }
           return (
             <button key={id} type="button" className="switcher-chip task-favorite-chip" title={fullName}
+              data-icons-only={iconsOnly || undefined}
               data-favorite-id={id} data-dragging={preview?.movingId === id || undefined}
               style={preview ? { '--favorite-shift': `${shift * (preview.width + preview.gap)}px` } : undefined}
               aria-label={fullName} aria-pressed={id === selectedId} aria-describedby={canReorder ? instructionsId : undefined}
               onDragStart={event => event.preventDefault()}
               onPointerDown={event => start(event, id)} onPointerMove={move} onPointerUp={event => finish(event, true)}
-              onPointerCancel={finish} onLostPointerCapture={finish} onKeyDown={event => handleKeys(event, id, index)}
+              onPointerCancel={event => finish(event)} onLostPointerCapture={event => finish(event)}
+              onKeyDown={event => handleKeys(event, id, index)}
               onClick={event => {
                 if (event.detail > 0 && suppressClick.current) return
                 onSelect(club.id)
@@ -188,6 +216,7 @@ export default function FavoriteClubStrip({ clubs, selectedId, onSelect, onReord
       {liftedClub && createPortal(
         <div ref={node => { lift.current = node; positionLift(drag.current) }} aria-hidden="true"
           data-selected={preview.movingId === selectedId || undefined}
+          data-icons-only={iconsOnly || undefined}
           className="switcher-chip task-favorite-lift"
           style={{ width: preview.width, height: preview.height }}>
           {chipContent(liftedClub)}

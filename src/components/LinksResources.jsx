@@ -567,57 +567,57 @@ export default function LinksResources({
   return (
     <div className="page-stack destination-accent" data-accent="links">
       <PageToolbar title="Shared resources" actions={
-        <>
-          {onSearchChange && <div className="w-full sm:w-48 min-w-0">
-            <SearchBox placeholder="Filter resources" value={searchQuery} onChange={onSearchChange} />
-          </div>}
-          <ActionDisclosure label="Filters" count={filterCount} icon={<SlidersHorizontal size={14} />}
-            panelClassName="left-0 right-auto filter-popover">
-            {() => (
-              <div className="grid gap-3">
-                <MenuSelect
-                  label="Group by"
-                  value={groupMode}
-                  onValueChange={setGroupMode}
-                  options={[
-                    { value: "category", label: "Category" },
-                    { value: "club", label: "Club" },
-                  ]}
-                />
-                <MenuSelect
-                  label="Club"
-                  value={clubFilter}
-                  onValueChange={setClubFilter}
-                  search
-                  options={[
-                    { value: "all", label: "All campus clubs" },
-                    ...(joinedClubIdSet.size > 0 ? [{ value: "myclubs", label: "My joined clubs" }] : []),
-                    ...clubsWithResources.map(c => ({ value: c.id, label: cleanText(c.name) })),
-                  ]}
-                />
-                <MenuSelect
-                  label="Resource type"
-                  value={filterTab}
-                  onValueChange={setFilterTab}
-                  search="auto"
-                  options={[
-                    { value: "All", label: `All resources (${sectionCounts.All})` },
-                    ...(sectionCounts.Pinned > 0 || filterTab === 'Pinned' ? [{ value: "Pinned", label: `Pinned (${sectionCounts.Pinned})` }] : []),
-                    ...RESOURCE_SECTIONS.filter(section => sectionCounts[section.id] > 0 || filterTab === section.id).map(section => ({ value: section.id, label: `${section.shortLabel} (${sectionCounts[section.id]})` })),
-                  ]}
-                />
-              </div>
-            )}
-          </ActionDisclosure>
-          <Button size="sm" variant={showAdd ? 'outlined-neutral' : 'filled'}
-            icon={showAdd ? <X size={14} /> : <Plus size={14} />}
-            reserveLabels={['Add resource', 'Close resource form']}
-            aria-expanded={showAdd} aria-controls="add-resource-form"
-            onClick={() => setShowAdd(prev => !prev)}>
-            {showAdd ? 'Close resource form' : 'Add resource'}
-          </Button>
-        </>
+        <Button size="sm" variant={showAdd ? 'outlined-neutral' : 'filled'}
+          icon={showAdd ? <X size={14} /> : <Plus size={14} />}
+          reserveLabels={['Add resource', 'Close form']}
+          aria-expanded={showAdd} aria-controls="add-resource-form"
+          onClick={() => setShowAdd(prev => !prev)}>
+          {showAdd ? 'Close form' : 'Add resource'}
+        </Button>
       } />
+      <div className="page-filter-row">
+        {onSearchChange && <div className="page-filter-search">
+          <SearchBox placeholder="Filter resources" value={searchQuery} onChange={onSearchChange} />
+        </div>}
+        <ActionDisclosure label="Filters" count={filterCount} icon={<SlidersHorizontal size={14} />}
+          className="shrink-0" panelClassName="filter-popover">
+          {() => (
+            <div className="grid gap-3">
+              <MenuSelect
+                label="Group by"
+                value={groupMode}
+                onValueChange={setGroupMode}
+                options={[
+                  { value: "category", label: "Category" },
+                  { value: "club", label: "Club" },
+                ]}
+              />
+              <MenuSelect
+                label="Club"
+                value={clubFilter}
+                onValueChange={setClubFilter}
+                search
+                options={[
+                  { value: "all", label: "All campus clubs" },
+                  ...(joinedClubIdSet.size > 0 ? [{ value: "myclubs", label: "My joined clubs" }] : []),
+                  ...clubsWithResources.map(c => ({ value: c.id, label: cleanText(c.name) })),
+                ]}
+              />
+              <MenuSelect
+                label="Resource type"
+                value={filterTab}
+                onValueChange={setFilterTab}
+                search="auto"
+                options={[
+                  { value: "All", label: `All resources (${sectionCounts.All})` },
+                  ...(sectionCounts.Pinned > 0 || filterTab === 'Pinned' ? [{ value: "Pinned", label: `Pinned (${sectionCounts.Pinned})` }] : []),
+                  ...RESOURCE_SECTIONS.filter(section => sectionCounts[section.id] > 0 || filterTab === section.id).map(section => ({ value: section.id, label: `${section.shortLabel} (${sectionCounts[section.id]})` })),
+                ]}
+              />
+            </div>
+          )}
+        </ActionDisclosure>
+      </div>
       {selectedSearchLink && (
         <SearchDestination key={searchTarget.revision} heading={cleanText(selectedSearchLink.displayLabel)} onDismiss={onDismissSearchTarget}>
           {renderResourceCard(selectedSearchLink)}

@@ -1,4 +1,4 @@
-import Select from './Select'
+import Select, { MenuSelect } from './Select'
 import SearchDestination from './SearchDestination'
 import Announcements from './Announcements'
 import { FindClubsButton } from './ClubDiscoveryDialog'
@@ -16,6 +16,7 @@ import {
   MapPin,
   RefreshCw,
   Settings,
+  SlidersHorizontal,
 } from 'lucide-react'
 import {
   clubs as defaultClubs,
@@ -770,7 +771,6 @@ export default function ClubsHub({
   )
   const [category, setCategory] = useState('All')
   const [showAllStarred, setShowAllStarred] = useState(false)
-  const categoryLabelId = useId()
   const starredListId = useId()
 
   useEffect(() => {
@@ -1222,7 +1222,23 @@ export default function ClubsHub({
 
   return (
     <div className="page-stack destination-accent" data-accent="clubs">
-      <PageToolbar title="Clubs" />
+      <PageToolbar title="Clubs" actions={
+        section === 'discover' && onFindClubs ? <FindClubsButton onClick={onFindClubs} /> :
+          section === 'myclubs' && joinedClubs.length > 0 && onManageSubscriptions ? (
+            <Button variant="outlined-neutral" size="sm" onClick={onManageSubscriptions}>Manage subscriptions</Button>
+          ) : section === 'updates' && (joinedClubs.length > 0 ? (
+            <Button variant={showPostForm ? 'outlined-neutral' : 'filled'} size="sm"
+              icon={showPostForm ? <X size={14} /> : <Plus size={14} />}
+              aria-expanded={showPostForm} onClick={() => setShowPostForm(prev => !prev)}>
+              {showPostForm ? 'Cancel' : 'Post update'}
+            </Button>
+          ) : (
+            <Button variant="tonal" size="sm" trailingIcon={<ArrowRight size={14} />}
+              onClick={() => selectCommunitySection('discover')}>
+              Browse clubs
+            </Button>
+          ))
+      } />
       <nav aria-label="Community sections" className="flex flex-wrap items-center gap-1">
         {communitySections.map(tab => (
           <Button key={tab.id} size="sm" variant={section === tab.id ? 'tonal' : 'text-neutral'}
@@ -1234,56 +1250,25 @@ export default function ClubsHub({
         ))}
       </nav>
 
-      <div className="flex flex-wrap min-h-11 min-w-0 items-center gap-1.5 sm:gap-2">
+      <div className="page-filter-row">
         {onSearchChange && sectionFilterLabel && (
-          <div className="w-36 min-w-0 shrink sm:w-44">
-            <SearchBox className="community-filter-field" placeholder={sectionFilterLabel} value={searchQuery} onChange={onSearchChange} />
+          <div className="page-filter-search">
+            <SearchBox placeholder={sectionFilterLabel} value={searchQuery} onChange={onSearchChange} />
           </div>
         )}
-        {showClubFilters && categoryOptions.length > 1 && (
-          <div className="flex min-w-0 items-center gap-2">
-            <span id={categoryLabelId} className="text-xs text-[var(--text-muted)]">Category</span>
-            <Select aria-labelledby={categoryLabelId}
-              className="control-select [--select-width:8.5rem] sm:[--select-width:12rem]" value={category}
-              onValueChange={setCategory} options={categoryOptions} search="auto" />
-          </div>
+        {showClubFilters && (categoryOptions.length > 1 || showLayout) && (
+          <ActionDisclosure key={section} label="Filters" variant={category !== 'All' ? 'tonal' : 'text-neutral'}
+            icon={<SlidersHorizontal size={15} />} className="shrink-0" panelClassName="filter-popover">
+            {() => (
+              <div className="space-y-2">
+                {categoryOptions.length > 1 && <MenuSelect label="Category" value={category}
+                  onValueChange={setCategory} options={categoryOptions} search="auto" />}
+                {showLayout && <MenuSelect label="Layout" value={effectiveLayout}
+                  onValueChange={selectLayout} options={layoutOptions} />}
+              </div>
+            )}
+          </ActionDisclosure>
         )}
-        {showClubFilters && showLayout && (
-          <Select aria-label="Layout" className="control-select [--select-width:8rem]" value={effectiveLayout}
-            onValueChange={selectLayout} options={layoutOptions} />
-        )}
-        <>
-          {section === 'discover' && onFindClubs && <FindClubsButton onClick={onFindClubs} />}
-          {section === 'myclubs' && joinedClubs.length > 0 && onManageSubscriptions && (
-            <Button variant="outlined-neutral" size="sm" onClick={onManageSubscriptions}>Manage subscriptions</Button>
-          )}
-          {section === 'updates' &&
-            (joinedClubs.length > 0 ? (
-              <Button
-                variant="filled"
-                size="sm"
-                leadingIcon={showPostForm ? <X size={14} /> : <Plus size={14} />}
-                onClick={() => setShowPostForm(prev => !prev)}
-                className="self-start sm:self-auto"
-              >
-                {showPostForm ? 'Cancel' : 'Post update'}
-              </Button>
-            ) : (
-              <Button
-                variant="tonal"
-                size="sm"
-                trailingIcon={<ArrowRight size={14} />}
-                onClick={() => {
-                  setSection('discover')
-                  setCategory('All')
-                }}
-                className="self-start sm:self-auto"
-              >
-                Browse clubs
-              </Button>
-            ))}
-
-        </>
       </div>
 
       {section === 'updates' && selectedAnnouncement && (

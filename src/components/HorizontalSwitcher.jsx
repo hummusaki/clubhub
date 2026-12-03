@@ -1,19 +1,29 @@
-import { Children, useLayoutEffect, useRef, useState } from 'react'
+import { Children, useId, useLayoutEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { IconButton } from './ui'
 
-export default function HorizontalSwitcher({ label, selectedId, children }) {
+export default function HorizontalSwitcher({ label, selectedId, decoration, customScrollbar = false, children }) {
+  const id = useId()
+  const switcher = useRef(null)
   const viewport = useRef(null)
   const track = useRef(null)
-  const [edges, setEdges] = useState({ back: false, forward: false })
+  const [scroll, setScroll] = useState({ position: 0, max: 0, thumbWidth: 0 })
   const itemKeys = JSON.stringify(Children.toArray(children).map(item => item.key).sort())
+  const canScroll = scroll.max > 1
+  const canScrollBack = scroll.position > 1
+  const canScrollForward = scroll.position < scroll.max - 1
 
   function measure() {
     const node = viewport.current
     if (!node) return
-    const back = node.scrollLeft > 1
-    const forward = node.scrollLeft + node.clientWidth < node.scrollWidth - 1
-    setEdges(previous => previous.back === back && previous.forward === forward ? previous : { back, forward })
+    const { clientWidth, scrollWidth, scrollLeft } = node
+    const fitsWithoutControls = customScrollbar && track.current.offsetWidth <= switcher.current.clientWidth + 1
+    const max = fitsWithoutControls ? 0 : Math.max(0, scrollWidth - clientWidth)
+    const position = Math.min(max, Math.max(0, Math.round(scrollLeft)))
+    const thumbWidth = customScrollbar && max > 1
+      ? Math.min(clientWidth, Math.max(32, Math.round(clientWidth ** 2 / scrollWidth))) : 0
+    setScroll(previous => previous.position === position && previous.max === max && previous.thumbWidth === thumbWidth
+      ? previous : { position, max, thumbWidth })
   }
 
   function reveal(button) {
@@ -34,7 +44,7 @@ export default function HorizontalSwitcher({ label, selectedId, children }) {
   }, [])
 
   useLayoutEffect(() => {
-    reveal(viewport.current?.querySelector('[aria-pressed="true"]'))
+    reveal(viewport.current?.querySelector('[aria-pressed="true"], [aria-selected="true"]'))
     measure()
   }, [selectedId, itemKeys])
 
@@ -43,21 +53,42 @@ export default function HorizontalSwitcher({ label, selectedId, children }) {
     if (node) node.scrollBy({ left: direction * node.clientWidth * .75 })
   }
 
+  function scrollWithKeys(event) {
+    const amount = {
+      ArrowLeft: -40, ArrowDown: -40, ArrowRight: 40, ArrowUp: 40,
+      PageDown: -viewport.current.clientWidth, PageUp: viewport.current.clientWidth,
+    }[event.key]
+    if (amount === undefined) return
+    event.preventDefault()
+    viewport.current.scrollBy({ left: amount })
+  }
+
   return (
-    <div className="horizontal-switcher" role="group" aria-label={label}>
-      <div ref={viewport} className="horizontal-switcher-viewport" onScroll={measure}
+    <div ref={switcher} className="horizontal-switcher" data-custom-scrollbar={customScrollbar || undefined}
+      role="group" aria-label={label}>
+      <div id={id} ref={viewport} className="horizontal-switcher-viewport" onScroll={measure}
         onFocus={event => reveal(event.target)}>
-        <div ref={track} className="horizontal-switcher-track">{children}</div>
+        <div ref={track} className="horizontal-switcher-track">{decoration}{children}</div>
       </div>
-      {(edges.back || edges.forward) && (
+      {canScroll && (
         <div className="horizontal-switcher-arrows">
-          <IconButton size="sm" ariaLabel={`Scroll ${label} left`} aria-disabled={!edges.back} onClick={() => step(-1)}>
+          <IconButton size="sm" ariaLabel={`Scroll ${label} left`} aria-disabled={!canScrollBack} onClick={() => step(-1)}>
             <ChevronLeft size={16} />
           </IconButton>
-          <IconButton size="sm" ariaLabel={`Scroll ${label} right`} aria-disabled={!edges.forward} onClick={() => step(1)}>
+          <IconButton size="sm" ariaLabel={`Scroll ${label} right`} aria-disabled={!canScrollForward} onClick={() => step(1)}>
             <ChevronRight size={16} />
           </IconButton>
         </div>
+      )}
+      {customScrollbar && canScroll && (
+        <input type="range" className="horizontal-switcher-scrollbar"
+          aria-label={`Scroll ${label.toLowerCase()}`} aria-controls={id}
+          aria-valuetext={`${Math.round(scroll.position / scroll.max * 100)}%`}
+          min={0} max={scroll.max} value={scroll.position} style={{ '--scroll-thumb-width': `${scroll.thumbWidth}px` }}
+          onChange={event => {
+            viewport.current.scrollLeft = Number(event.target.value)
+            measure()
+          }} onKeyDown={scrollWithKeys} />
       )}
     </div>
   )

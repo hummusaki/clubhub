@@ -962,28 +962,16 @@ export default function CalendarView({
 
   function renderPeriodNavigation() {
     return (
-      <div className="flex flex-wrap items-center gap-0.5">
-        <IconButton
-          size="sm"
-          ariaLabel="Previous period"
-          onClick={handlePrev}
-        >
-          <ChevronLeft size={16} />
-        </IconButton>
-        <button
-          type="button"
-          onClick={handleToday}
-          className="ui-touch px-2 h-9 rounded-full bg-[var(--md-surface-container)] text-[var(--text)] border border-[var(--md-outline-variant)] text-xs font-medium cursor-pointer hover:border-[var(--blue)]"
-        >
-          Today
-        </button>
-        <IconButton
-          size="sm"
-          ariaLabel="Next period"
-          onClick={handleNext}
-        >
-          <ChevronRight size={16} />
-        </IconButton>
+      <div className="calendar-period-navigation">
+        <div className="calendar-period-stepper" role="group" aria-label="Change calendar period">
+          <IconButton size="sm" ariaLabel="Previous period" onClick={handlePrev}>
+            <ChevronLeft size={16} />
+          </IconButton>
+          <Button size="sm" variant="text-neutral" onClick={handleToday}>Today</Button>
+          <IconButton size="sm" ariaLabel="Next period" onClick={handleNext}>
+            <ChevronRight size={16} />
+          </IconButton>
+        </div>
 
         {viewMode === 'month' && (
           <input
@@ -991,7 +979,7 @@ export default function CalendarView({
             value={monthInputValue}
             onChange={handleMonthPickerChange}
             aria-label="Jump to month"
-            className="ui-touch calendar-month-picker h-9 px-1.5 rounded-lg bg-[var(--bg-surface)] text-base sm:text-xs font-medium text-[var(--text)] border border-[var(--md-outline-variant)] outline-none focus:border-[var(--blue)] cursor-pointer"
+            className="ui-touch calendar-month-picker h-9 rounded-lg bg-[var(--bg-card)] text-base sm:text-[13px] font-medium text-[var(--text)] border border-[var(--md-outline-variant)] cursor-pointer"
           />
         )}
       </div>
@@ -1009,68 +997,61 @@ export default function CalendarView({
 
   return (
     <div className={`page-stack ${viewMode === 'week' ? 'calendar-week-page' : ''}`} data-calendar-view={viewMode}>
-      <div className="calendar-primary-actions flex flex-wrap items-center justify-end gap-2">
-        {syncStatus}
-        {syncButton}
-        {hasJoinedClubs && onAddEvent && (
-          <Button size="sm" icon={showAddForm ? <X size={15} /> : <Plus size={15} />}
-            variant={showAddForm ? 'outlined-neutral' : 'filled'}
-            reserveLabels={['Add event', 'Close event form']}
-            aria-expanded={showAddForm} aria-controls="calendar-add-event"
-            onClick={() => setShowAddForm(prev => !prev)}>
-            {showAddForm ? 'Close event form' : 'Add event'}
-          </Button>
+      <div className="calendar-toolbar">
+        <div className="calendar-view-controls">
+          {onSearchChange && <div className="calendar-filter">
+            <SearchBox placeholder="Filter this calendar" value={searchQuery} onChange={onSearchChange} />
+          </div>}
+          <div className="calendar-view-options">
+            <Select className="ui-touch sm:hidden control-select [--select-width:6.75rem]"
+              value={viewMode} aria-label="Calendar view" onValueChange={selectView} options={calendarViews} />
+            <SegmentedControl className="!hidden sm:!inline-flex" size="sm" options={calendarViews}
+              value={viewMode} onChange={selectView} ariaLabel="Calendar view" />
+            {viewMode === 'agenda' && (
+              <Select className="ui-touch control-select [--select-width:8.5rem]"
+                value={agendaFilter} aria-label="Agenda date range" onValueChange={setAgendaFilter}
+                options={[
+                  { value: "upcoming", label: `Upcoming (${agendaCounts.upcoming})` },
+                  { value: "past", label: `Past (${agendaCounts.past})` },
+                  { value: "all", label: `All events (${agendaCounts.all})` },
+                ]} />
+            )}
+            {hasJoinedClubs && onUpdateSettings && (
+              <Button size="sm" variant={inAppRsvpOnly ? 'tonal' : 'outlined-neutral'}
+                aria-pressed={inAppRsvpOnly} icon={inAppRsvpOnly ? <Check size={13} /> : null}
+                onClick={() => handleUpdateCalendarSync({ inAppRsvpOnly: !inAppRsvpOnly })}>
+                RSVP&apos;d only ({rsvpGoingCountInScope})
+              </Button>
+            )}
+          </div>
+        </div>
+        {(syncButton || (hasJoinedClubs && onAddEvent)) && (
+          <div className="calendar-primary-actions">
+            {syncStatus}
+            {syncButton}
+            {hasJoinedClubs && onAddEvent && (
+              <Button size="sm" icon={showAddForm ? <X size={15} /> : <Plus size={15} />}
+                variant={showAddForm ? 'outlined-neutral' : 'filled'}
+                reserveLabels={['Add event', 'Close form']}
+                aria-expanded={showAddForm} aria-controls="calendar-add-event"
+                onClick={() => setShowAddForm(prev => !prev)}>
+                {showAddForm ? 'Close form' : 'Add event'}
+              </Button>
+            )}
+          </div>
         )}
       </div>
-
       {selectedSearchEvent && (
         <SearchDestination key={searchTarget.revision} heading={cleanText(selectedSearchEvent.event || selectedSearchEvent.title)} onDismiss={onDismissSearchTarget}>
           {renderEventRow(selectedSearchEvent, true)}
         </SearchDestination>
       )}
-      <div className="calendar-view-controls flex flex-wrap items-center gap-x-3 gap-y-2">
-        {onSearchChange && <div className="w-full sm:w-56 min-w-0">
-          <SearchBox placeholder="Filter this calendar" value={searchQuery} onChange={onSearchChange} />
-        </div>}
-        <div className="flex flex-wrap items-center gap-2">
-          <Select
-            className="ui-touch sm:hidden control-select [--select-width:7rem]"
-            value={viewMode}
-            aria-label="Calendar view"
-            onValueChange={selectView}
-            options={calendarViews.map(view => ({ value: view.value, label: view.label }))}
-          />
-          <SegmentedControl className="!hidden sm:!inline-flex" size="sm" options={calendarViews}
-            value={viewMode} onChange={selectView} ariaLabel="Calendar view" />
-          {hasJoinedClubs && onUpdateSettings && (
-            <Button size="sm" variant={inAppRsvpOnly ? 'tonal' : 'outlined-neutral'}
-              aria-pressed={inAppRsvpOnly} icon={inAppRsvpOnly ? <Check size={13} /> : null}
-              onClick={() => handleUpdateCalendarSync({ inAppRsvpOnly: !inAppRsvpOnly })}>
-              RSVP&apos;d only ({rsvpGoingCountInScope})
-            </Button>
-          )}
-          {viewMode === 'agenda' && (
-            <Select
-              className="ui-touch control-select [--select-width:10rem]"
-              value={agendaFilter}
-              aria-label="Agenda date range"
-              onValueChange={setAgendaFilter}
-              options={[
-                { value: "upcoming", label: `Upcoming (${agendaCounts.upcoming})` },
-                { value: "past", label: `Past (${agendaCounts.past})` },
-                { value: "all", label: `All events (${agendaCounts.all})` },
-              ]}
-            />
-          )}
-        </div>
-        {viewMode === 'week' && (
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+      {viewMode === 'week' && (
+        <div className="calendar-week-heading">
+          <h2 className="font-display text-base font-medium">{periodLabel}</h2>
           {renderPeriodNavigation()}
-
-          <div className="font-display text-base font-medium text-[var(--text)]">{periodLabel}</div>
         </div>
-        )}
-      </div>
+      )}
 
       {/* Notice when user is not in any clubs yet */}
       {!hasJoinedClubs && (

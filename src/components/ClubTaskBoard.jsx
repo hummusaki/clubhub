@@ -1,7 +1,7 @@
 import { applyTaskPatch, createTaskBoardWrites, reconcileTask } from '../utils/taskBoardWrites'
-import Select, { MenuSelect } from './Select'
+import Select, { MenuSelect, useAnchoredPopup } from './Select'
 import TaskClubSwitcher from './TaskClubSwitcher'
-import { useState, useEffect, useLayoutEffect, useMemo, useCallback, useRef, useReducer } from 'react'
+import { useState, useEffect, useLayoutEffect, useMemo, useCallback, useRef, useReducer, useId } from 'react'
 import {
   Plus,
   Check,
@@ -88,7 +88,8 @@ import TaskModal, {
   addDaysYmd,
   formatSmartDueDate,
 } from './TaskModal'
-import { DateInputField, TimePickerSelect } from './TimePickerSelect'
+import { TimePickerSelect } from './TimePickerSelect'
+import TaskDatePicker from './TaskDatePicker'
 
 const normalizeClubId = id =>
   String(id || '')
@@ -285,7 +286,7 @@ function DueDateBadge({
 
   const content = (
     <>
-      {dueTime ? <Clock size={11} /> : <Calendar size={11} />}
+      {dueTime ? <Clock size={11} className="shrink-0" /> : <Calendar size={11} className="shrink-0" />}
       <span>{info.label}</span>
       {remActive && (
         <span
@@ -518,6 +519,68 @@ function ColorPickerDots({ value, onChange }) {
   )
 }
 
+function TaskSchedulePopover({ open, onOpenChange, label, timed, hasReminder, hasDetails, onReset, children }) {
+  const id = useId()
+  const anchor = useRef(null)
+  const panel = useRef(null)
+  const root = useRef(null)
+  useAnchoredPopup(open, anchor, panel, { minWidth: 312, maxHeight: 380, preferredHeight: 240 })
+
+  useLayoutEffect(() => {
+    if (open) panel.current?.focus({ preventScroll: true })
+  }, [open])
+
+  useEffect(() => {
+    if (!open) return
+    function dismissOutside(event) {
+      if (!root.current?.contains(event.target)) onOpenChange(false)
+    }
+    document.addEventListener('pointerdown', dismissOutside)
+    document.addEventListener('focusin', dismissOutside)
+    return () => {
+      document.removeEventListener('pointerdown', dismissOutside)
+      document.removeEventListener('focusin', dismissOutside)
+    }
+  }, [open, onOpenChange])
+
+  function close() {
+    onOpenChange(false)
+    anchor.current?.focus({ preventScroll: true })
+  }
+
+  return (
+    <div ref={root} className="min-w-0" onKeyDown={event => {
+      if (!open || event.defaultPrevented || event.key !== 'Escape') return
+      event.preventDefault()
+      event.stopPropagation()
+      close()
+    }}>
+      <button ref={anchor} type="button" aria-expanded={open} aria-controls={id} aria-haspopup="dialog"
+        onClick={() => onOpenChange(!open)}
+        className={`ui-touch flex max-w-full items-center gap-1.5 px-3 min-h-10 rounded-xl text-xs font-semibold border cursor-pointer transition-colors ${
+          open || hasDetails
+            ? 'bg-[var(--blue-light)] border-[var(--blue)] text-[var(--blue-ink)]'
+            : 'bg-[var(--bg-surface)] border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text)]'
+        }`}>
+        {timed ? <Clock size={13} className="shrink-0" /> : <Calendar size={13} className="shrink-0" />}
+        <span className="truncate">{label || 'Due date'}</span>
+        {hasReminder && <Bell size={11} className="shrink-0" />}
+        <ChevronDown size={13} className="shrink-0" aria-hidden="true" />
+      </button>
+      {open && (
+        <div ref={panel} id={id} popover="manual" tabIndex={-1} role="dialog" aria-label="Task schedule"
+          className="anchored-popup task-schedule-panel rounded-xl bg-[var(--bg-card)] shadow-[var(--shadow-lg)]">
+          <div className="task-schedule-fields">{children}</div>
+          <div className="flex shrink-0 justify-end gap-1 border-t border-[var(--border)] px-2 py-1">
+            {onReset && <Button size="sm" variant="text-neutral" onClick={onReset}>Reset</Button>}
+            <Button size="sm" variant="text" onClick={close}>Done</Button>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
 export default function ClubTaskBoard(props) {
   const sessionKey = JSON.stringify([props.isDemo, props.accountKey, props.user?.id])
   return <TaskBoard key={sessionKey} {...props} />
@@ -596,7 +659,17 @@ function TaskBoard({
   }, [initialClubId, memberClubs, resolveMemberClubMatch])
 
   const [selectedClubId, setSelectedClubId] = useState(defaultClubId)
+  const [clubStripMode, setClubStripMode] = useState(initialPrefs.clubStripMode)
+  const [clubStripIconsOnly, setClubStripIconsOnly] = useState(initialPrefs.clubStripIconsOnly)
+  const [joinedClubOrder, setJoinedClubOrder] = useState(initialPrefs.joinedClubOrder)
   const lastAppliedInitialRef = useRef(resolveMemberClubMatch(initialClubId) ? initialClubId : '')
+
+  function reorderJoinedClub(id, beforeId) {
+    setJoinedClubOrder(previous => {
+      const allIds = [...new Set([...previous, ...memberClubs.map(club => normalizeClubId(club.id))])]
+      return moveFavoriteClub(allIds, id, beforeId)
+    })
+  }
 
   // View & Filter state (initialized from persisted preferences!)
   const [viewTiersByClub, setViewTiersByClub] = useState(
@@ -642,6 +715,9 @@ function TaskBoard({
     setPriorityFilter(nextPrefs.priorityFilter || 'all')
     setGroupFilter(nextPrefs.groupFilter || 'all')
     setReminderDefaults(nextPrefs.reminderDefaults)
+    setClubStripMode(nextPrefs.clubStripMode)
+    setClubStripIconsOnly(nextPrefs.clubStripIconsOnly)
+    setJoinedClubOrder(nextPrefs.joinedClubOrder)
     setSelectedClubId(resolveMemberClubMatch(initialClubId)?.id ||
       resolveMemberClubMatch(nextPrefs.selectedClubId)?.id || memberClubs[0]?.id || '')
   }, [prefsAccountKey, hydratedAccount, initialClubId, resolveMemberClubMatch, memberClubs])
@@ -677,6 +753,9 @@ function TaskBoard({
     if (isDemo || hydratedAccount !== prefsAccountKey) return
     writeTaskBoardPrefs(prefsAccountKey, {
       selectedClubId: selectedClubId || savedClubPrefRef.current || '',
+      clubStripMode,
+      clubStripIconsOnly,
+      joinedClubOrder,
       focusTab,
       viewTiersByClub,
       searchQuery,
@@ -695,6 +774,9 @@ function TaskBoard({
     prefsAccountKey,
     hydratedAccount,
     selectedClubId,
+    clubStripMode,
+    clubStripIconsOnly,
+    joinedClubOrder,
     focusTab,
     viewTiersByClub,
     searchQuery,
@@ -2287,17 +2369,17 @@ function TaskBoard({
 
   return (
     <div className="page-stack">
-      <div className="space-y-2 dense-controls destination-accent" data-accent="tasks">
+      <div className="task-board-controls dense-controls destination-accent" data-accent="tasks">
         <PageToolbar title="Task board" actions={
           <>
             <ActionDisclosure label="Task settings" icon={<SlidersHorizontal size={14} />}>
               {close => (
                 <>
                   <ActionItem icon={<BellRing size={14} />} onClick={() => {
-                    setShowReminderPanel(value => !value)
                     close()
+                    setShowReminderPanel(true)
                   }}>
-                    {showReminderPanel ? 'Hide reminders' : 'Configure reminders'}
+                    Configure reminders
                   </ActionItem>
                   {scope.uncertain.size > 0 && (
                     <ActionItem onClick={() => {
@@ -2332,7 +2414,10 @@ function TaskBoard({
         } />
 
         <TaskClubSwitcher clubs={memberClubs} selectedClub={selectedClub} favoriteClubIds={favoriteClubIds}
-          onSelect={setSelectedClubId} onToggleFavorite={toggleFavorite} onReorderFavorite={reorderFavorite} />
+          onSelect={setSelectedClubId} onToggleFavorite={toggleFavorite} onReorderFavorite={reorderFavorite}
+          stripMode={clubStripMode} onStripModeChange={setClubStripMode}
+          iconsOnly={clubStripIconsOnly} onIconsOnlyChange={setClubStripIconsOnly}
+          joinedClubOrder={joinedClubOrder} onReorderJoined={reorderJoinedClub} />
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center flex-wrap gap-x-2 text-xs text-[var(--text-muted)]">
             <span>{openPersonalCount} open personal · {openClubCount} open club</span>
@@ -2348,36 +2433,13 @@ function TaskBoard({
           )}
         </div>
 
-        {/* Inline Discord & Email Reminder Settings Drawer */}
         {showReminderPanel && (
-          <div className="content-tile p-3.5 sm:p-4 rounded-2xl space-y-3 fade-in">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--text)]">
-                  <BellRing size={13.5} className="text-[var(--blue)]" />
-                  <span>Task Reminder Notifications (Discord &amp; Email)</span>
-                </div>
-                <p className="text-[11px] text-[var(--text-muted)] mt-0.5">
-                  Saved automatically across page loads. Enable reminders per task or set defaults for timed deadlines.
-                </p>
-              </div>
-              {onOpenSettings && (
-                <button
-                  type="button"
-                  onClick={onOpenSettings}
-                  className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--blue-ink)] hover:underline bg-transparent border-none cursor-pointer"
-                >
-                  <span>Full Discord &amp; Email Settings</span>
-                  <ExternalLink size={11} />
-                </button>
-              )}
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 pt-1">
-              {/* Left: Clean Labeled Default Lead Time & Checkboxes */}
-              <div className="space-y-3 bg-[var(--bg-card)] p-3.5 rounded-xl border border-[var(--border)]">
-                <div className="text-xs font-medium text-[var(--text-muted)]">
-                  Default reminder preferences
+          <ModalDialog title="Task reminders" maxWidth="max-w-xl" onClose={() => setShowReminderPanel(false)}>
+            <div className="space-y-5">
+              <section aria-labelledby="task-reminder-defaults" className="space-y-3">
+                <div>
+                  <h3 id="task-reminder-defaults" className="text-sm font-semibold">Defaults</h3>
+                  <p className="text-xs text-[var(--text-muted)]">Default preferences save automatically.</p>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -2447,14 +2509,11 @@ function TaskBoard({
                   />
                   <span>Automatically enable reminders whenever I pick a due time</span>
                 </label>
-              </div>
+              </section>
 
-              {/* Right: Quick Discord Webhook + Email Destination Config */}
-              <div className="space-y-2 bg-[var(--bg-card)] p-3 rounded-xl border border-[var(--border)]">
+              <section aria-labelledby="task-reminder-destinations" className="space-y-3 border-t border-[var(--border)] pt-4">
                 <div className="flex items-center justify-between gap-2">
-                  <div className="text-xs font-medium text-[var(--text-muted)]">
-                    Notification destinations
-                  </div>
+                  <h3 id="task-reminder-destinations" className="text-sm font-semibold">Notification destinations</h3>
                   <span className="text-[10.5px] font-semibold text-[var(--green-ink)]">
                     {integrationSummary.discordReady && integrationSummary.emailReady
                       ? 'Discord & Email Ready ✓'
@@ -2497,7 +2556,15 @@ function TaskBoard({
                   </div>
                 </div>
 
-                <div className="flex items-center justify-end gap-2 pt-1">
+                <div className="flex flex-wrap items-center justify-end gap-2">
+                  {onOpenSettings && (
+                    <Button variant="text" size="sm" trailingIcon={<ExternalLink size={12} />} onClick={() => {
+                      setShowReminderPanel(false)
+                      onOpenSettings()
+                    }}>
+                      Integration settings
+                    </Button>
+                  )}
                   <Button
                     variant="filled"
                     size="sm"
@@ -2508,12 +2575,12 @@ function TaskBoard({
                       }
                     }}
                   >
-                    Save Channels
+                    Save channels
                   </Button>
                 </div>
-              </div>
+              </section>
             </div>
-          </div>
+          </ModalDialog>
         )}
 
         {/* Focus Tabs + Search + Quick Filter Chips */}
@@ -2722,9 +2789,9 @@ function TaskBoard({
             </div>
             <div className="flex flex-wrap items-center gap-1">
               <Button variant="text-neutral" size="sm" className="!px-2"
-                reserveLabels={['New list', 'Close list form']}
+                reserveLabels={['New list', 'Close form']}
                 onClick={() => openSectionCreator('personal')}>
-                {sectionCreatorMode === 'personal' ? 'Close list form' : 'New list'}
+                {sectionCreatorMode === 'personal' ? 'Close form' : 'New list'}
               </Button>
               <Button variant={isBoard ? 'outlined' : 'filled'} size="sm" className="!px-2"
                 onClick={() => {
@@ -2921,9 +2988,9 @@ function TaskBoard({
                               key={task.id}
                               data-task-row={task.id}
                               aria-busy={pending || undefined}
-                              className="group px-3.5 sm:px-4 py-3 hover:bg-[var(--bg-surface)]/55 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
+                              className="task-list-row group px-2.5 py-1.5 sm:px-4 sm:py-3 hover:bg-[var(--bg-surface)]/55 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-2.5"
                             >
-                              <div className="flex items-start gap-3 min-w-0 flex-1">
+                              <div className="flex items-center gap-2 sm:items-start sm:gap-3 min-w-0 flex-1">
                                 <TaskCompletionButton
                                   checked={shown.status === 'done'}
                                   pending={writes.get(taskKey(task.id))?.kind === 'completion'}
@@ -2980,7 +3047,7 @@ function TaskBoard({
                                 </div>
                               </div>
 
-                              <div className="task-row-controls flex flex-wrap items-center gap-1.5 shrink-0">
+                              <div className="task-row-controls task-personal-controls flex flex-wrap items-center gap-1.5 shrink-0">
                                 <span className="task-due-slot">
                                 <DueDateBadge
                                   dueDate={task.dueDate}
@@ -3158,171 +3225,76 @@ function TaskBoard({
                           />
                         </div>
 
-                        <div className="flex items-center gap-2 ml-auto shrink-0">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              updateDraftForSection(pSec.id, { showSchedule: !draft.showSchedule })
-                            }
-                            className={`inline-flex items-center gap-1.5 px-3 min-h-[40px] rounded-xl text-xs font-semibold border cursor-pointer transition-colors ${
-                              draft.showSchedule || hasDraftExtras
-                                ? 'bg-[var(--blue-light)] border-[var(--blue)] text-[var(--blue-ink)]'
-                                : 'bg-[var(--bg-surface)] border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text)]'
-                            }`}
-                          >
-                            {draft.dueTime ? <Clock size={13} /> : <Calendar size={13} />}
-                            <span>{draftDueSummary || 'Due date'}</span>
-                            {draft.remindOffset !== 'off' && draft.dueDate && (
-                              <Bell size={11} className="shrink-0" />
-                            )}
-                            <ChevronDown
-                              size={13}
-                              className={`transition-transform ${draft.showSchedule ? 'rotate-180' : ''}`}
-                            />
-                          </button>
+                        <div className="ml-auto flex max-w-full min-w-0 items-center gap-2">
+                          <TaskSchedulePopover open={draft.showSchedule}
+                            onOpenChange={showSchedule => updateDraftForSection(pSec.id, { showSchedule })}
+                            label={draftDueSummary} timed={Boolean(draft.dueTime)} hasDetails={hasDraftExtras}
+                            hasReminder={draft.remindOffset !== 'off' && Boolean(draft.dueDate)}
+                            onReset={hasDraftExtras ? () => updateDraftForSection(pSec.id, {
+                              dueDate: '', dueTime: '', remindOffset: 'off', priority: 'medium', notes: '',
+                            }) : undefined}>
+                            <div className="grid grid-cols-2 items-end gap-2.5 text-xs">
+                              <div className="col-span-2">
+                                <div className="mb-1 flex items-center justify-between gap-2">
+                                  <span className="font-medium text-[var(--text-muted)]">Date</span>
+                                  <div className="flex items-center gap-2">
+                                    <button type="button" onClick={() => updateDraftForSection(pSec.id, { dueDate: todayYmd })}
+                                      className="min-h-8 px-1 font-medium text-[var(--blue-ink)] hover:underline">
+                                      Today
+                                    </button>
+                                    <button type="button" onClick={() => updateDraftForSection(pSec.id, { dueDate: addDaysYmd(1, clockNow) })}
+                                      className="min-h-8 px-1 font-medium text-[var(--blue-ink)] hover:underline">
+                                      Tomorrow
+                                    </button>
+                                  </div>
+                                </div>
+                                <TaskDatePicker compact value={draft.dueDate} ariaLabel="Due date"
+                                  onChange={dueDate => updateDraftForSection(pSec.id, { dueDate })} />
+                              </div>
 
-                          <Button
-                            variant="filled"
-                            size="md"
-                            type="submit"
-                            disabled={scope.uncertain.has(`quick:${pSec.id}`) || !String(draft.title || '').trim()}
-                            pending={quickBusy}
-                            pendingLabel="Adding…"
-                            className="shrink-0"
-                          >
+                              <div className="col-span-2 space-y-1">
+                                <span className="font-medium text-[var(--text-muted)]">Time</span>
+                                <TimePickerSelect compact value={draft.dueTime} timeFormat={timeFormat}
+                                  placeholder="All day" ariaLabel="Due time"
+                                  onChange={dueTime => updateDraftForSection(pSec.id, { dueTime })} />
+                              </div>
+
+                              <div className="min-w-0 space-y-1">
+                                <span className="font-medium text-[var(--text-muted)]">Reminder</span>
+                                <Select value={String(draft.remindOffset)} aria-label="Reminder timing"
+                                  onValueChange={value => updateDraftForSection(pSec.id, {
+                                    remindOffset: value === 'off' ? 'off' : Number(value),
+                                  })}
+                                  className="control-select task-schedule-select w-full"
+                                  options={[
+                                    { value: 'off', label: 'No reminder' },
+                                    ...REMINDER_OFFSET_OPTIONS.map(opt => ({ value: String(opt.value), label: opt.label })),
+                                  ]} />
+                              </div>
+
+                              <div className="min-w-0 space-y-1">
+                                <span className="font-medium text-[var(--text-muted)]">Priority</span>
+                                <Select value={draft.priority || 'medium'} aria-label="Priority"
+                                  onValueChange={priority => updateDraftForSection(pSec.id, { priority })}
+                                  className="control-select task-schedule-select w-full"
+                                  options={Object.entries(TASK_PRIORITY_META).map(([value, meta]) => ({ value, label: meta.label }))} />
+                              </div>
+
+                              <label className="col-span-2 space-y-1">
+                                <span className="font-medium text-[var(--text-muted)]">Note <span className="font-normal">(optional)</span></span>
+                                <input type="text" value={draft.notes} placeholder="Add a short note or link"
+                                  onChange={e => updateDraftForSection(pSec.id, { notes: e.target.value })}
+                                  className="control-select block w-full" />
+                              </label>
+                            </div>
+                          </TaskSchedulePopover>
+                          <Button variant="filled" size="sm" type="submit"
+                            disabled={!quickBusy && (scope.uncertain.has(`quick:${pSec.id}`) || !String(draft.title || '').trim())}
+                            pending={quickBusy} pendingLabel="Adding…" className="shrink-0">
                             Add
                           </Button>
                         </div>
                       </div>
-
-                      {/* Clean, Labeled Schedule & Options Panel (only open when user clicks "Due date") */}
-                      {draft.showSchedule && (
-                        <div className="p-3 rounded-xl bg-[var(--bg-surface)]/55 border border-[var(--border)] space-y-2.5 fade-in">
-                          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                            <div>
-                              <div className="flex items-center justify-between gap-1 mb-1">
-                                <label className="text-[11px] font-semibold text-[var(--text-muted)]">
-                                  Date
-                                </label>
-                                <div className="flex items-center gap-1.5 text-[10.5px]">
-                                  <button
-                                    type="button"
-                                    onClick={() =>
-                                      updateDraftForSection(pSec.id, { dueDate: todayYmd })
-                                    }
-                                    className="font-semibold text-[var(--blue-ink)] hover:underline bg-transparent border-none cursor-pointer p-0"
-                                  >
-                                    Today
-                                  </button>
-                                  <span className="text-[var(--border-strong)]">·</span>
-                                  <button
-                                    type="button"
-                                    onClick={() =>
-                                      updateDraftForSection(pSec.id, {
-                                        dueDate: addDaysYmd(1, clockNow),
-                                      })
-                                    }
-                                    className="font-semibold text-[var(--blue-ink)] hover:underline bg-transparent border-none cursor-pointer p-0"
-                                  >
-                                    Tomorrow
-                                  </button>
-                                </div>
-                              </div>
-                              <DateInputField
-                                compact
-                                value={draft.dueDate}
-                                onChange={val => updateDraftForSection(pSec.id, { dueDate: val })}
-                                ariaLabel="Due date"
-                              />
-                            </div>
-
-                            <div>
-                              <label className="block text-[11px] font-semibold text-[var(--text-muted)] mb-1">
-                                Time
-                              </label>
-                              <TimePickerSelect
-                                compact
-                                value={draft.dueTime}
-                                onChange={val => updateDraftForSection(pSec.id, { dueTime: val })}
-                                timeFormat={timeFormat}
-                                placeholder="All day (no time)"
-                                ariaLabel="Due time"
-                              />
-                            </div>
-
-                            <div>
-                              <label className="block text-[11px] font-semibold text-[var(--text-muted)] mb-1">
-                                Reminder (Discord / Email)
-                              </label>
-                              <Select
-                                value={String(draft.remindOffset)}
-                                onValueChange={nextValue => {
-                                  const raw = nextValue
-                                  updateDraftForSection(pSec.id, {
-                                    remindOffset: raw === 'off' ? 'off' : Number(raw),
-                                  })
-                                }}
-                                aria-label="Reminder timing"
-                                className="w-full min-h-[38px] px-3 rounded-xl bg-[var(--bg-surface)] text-xs font-semibold text-[var(--text)] border border-[var(--border)] outline-none focus:border-[var(--blue)] cursor-pointer"
-                                options={[
-                                  { value: "off", label: "No reminder" },
-                                  ...REMINDER_OFFSET_OPTIONS.map(opt => ({ value: String(opt.value), label: opt.label })),
-                                ]}
-                              />
-                            </div>
-                          </div>
-
-                          <div className="grid grid-cols-1 sm:grid-cols-[150px_1fr_auto] gap-2.5 items-end pt-0.5">
-                            <div>
-                              <label className="block text-[11px] font-semibold text-[var(--text-muted)] mb-1">
-                                Priority
-                              </label>
-                              <Select
-                                value={draft.priority || 'medium'}
-                                onValueChange={nextValue => updateDraftForSection(pSec.id, { priority: nextValue })}
-                                aria-label="Priority"
-                                className="w-full min-h-[36px] px-2.5 rounded-xl bg-[var(--bg-surface)] text-xs font-semibold text-[var(--text)] border border-[var(--border)] outline-none focus:border-[var(--blue)] cursor-pointer"
-                                options={Object.entries(TASK_PRIORITY_META).map(([k, m]) => ({ value: k, label: m.label }))}
-                              />
-                            </div>
-
-                            <div>
-                              <label className="block text-[11px] font-semibold text-[var(--text-muted)] mb-1">
-                                Note <span className="font-normal text-[var(--text-light)]">(Optional)</span>
-                              </label>
-                              <input
-                                type="text"
-                                value={draft.notes}
-                                onChange={e =>
-                                  updateDraftForSection(pSec.id, { notes: e.target.value })
-                                }
-                                placeholder="Add a short note or link…"
-                                className="w-full min-h-[36px] px-3 rounded-xl bg-[var(--bg-surface)] text-xs text-[var(--text)] border border-[var(--border)] outline-none focus:border-[var(--blue)]"
-                              />
-                            </div>
-
-                            <div className="flex items-center justify-end gap-2">
-                              {hasDraftExtras && (
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    updateDraftForSection(pSec.id, {
-                                      dueDate: '',
-                                      dueTime: '',
-                                      remindOffset: 'off',
-                                      priority: 'medium',
-                                      notes: '',
-                                    })
-                                  }
-                                  className="px-2.5 min-h-[34px] rounded-lg bg-transparent text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--red-ink)] border-none cursor-pointer"
-                                >
-                                  Reset
-                                </button>
-                              )}
-                            </div>
-                          </div>
-                        </div>
-                      )}
                     </form>
 
                   </div>
@@ -3544,10 +3516,10 @@ function TaskBoard({
                             key={task.id}
                             data-task-row={task.id}
                             aria-busy={pending || undefined}
-                            className="group px-3.5 sm:px-4 py-3.5 hover:bg-[var(--bg-surface)]/55 transition-colors flex flex-col lg:flex-row lg:items-center justify-between gap-3"
+                            className="task-list-row group px-2.5 py-1.5 sm:px-4 sm:py-3.5 hover:bg-[var(--bg-surface)]/55 transition-colors flex flex-col lg:flex-row lg:items-center justify-between gap-1 sm:gap-3"
                           >
                             {/* Left: Checkbox/Dot + Title + Notes + Owners */}
-                            <div className="flex items-start gap-3 min-w-0 flex-1">
+                            <div className="flex items-center gap-2 sm:items-start sm:gap-3 min-w-0 flex-1">
                               {!isBoard && isGeneral ? (
                                 <TaskCompletionButton
                                   checked={mySelfDone}
@@ -3639,7 +3611,7 @@ function TaskBoard({
                             </div>
 
                             {/* Right: Clean Due Date/Time Badge + Status + Priority + Actions */}
-                            <div className="task-row-controls flex flex-wrap items-center gap-2 pl-8 lg:pl-0 shrink-0">
+                            <div className="task-row-controls flex flex-wrap items-center gap-1.5 sm:gap-2 sm:pl-8 lg:pl-0 shrink-0">
                               <span className="task-due-slot">
                               <DueDateBadge
                                 dueDate={task.dueDate}

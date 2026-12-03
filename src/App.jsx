@@ -2189,10 +2189,10 @@ function MainDashboard({
             <div className="dashboard-overview">
               <PageToolbar title="Overview" actions={<>
                 {!dashboardLayout.sections.includes('clubs') && (
-                  <Button variant="tonal" trailingIcon={<ArrowRight aria-hidden="true" size={15} />}
+                  <Button size="sm" variant="tonal" trailingIcon={<ArrowRight aria-hidden="true" size={15} />}
                     onClick={openAllClubs}>All clubs</Button>
                 )}
-                <Button variant="outlined-neutral" onClick={() => setEditingDashboard(true)}>Customize</Button>
+                <Button size="sm" variant="outlined-neutral" onClick={() => setEditingDashboard(true)}>Customize</Button>
               </>} />
               <DashboardGrid sections={dashboardLayout.sections} widgets={dashboardWidgets}
                 mobileSchedule={useDefaultOrder ? {
@@ -2279,7 +2279,7 @@ function MainDashboard({
             <div key={`calendar_${accountKey}_${resetGeneration}`} hidden={!calendarVisible}>
               <div className="view-enter page-stack destination-accent" data-accent="calendar">
                 <PageToolbar title="Calendar" />
-                <SegmentedControl ariaLabel="Calendar section" value={calendarSection}
+                <SegmentedControl className="calendar-section-switch" ariaLabel="Calendar section" value={calendarSection}
                   options={[{ value: 'schedule', label: 'Schedule' }, { value: 'availability', label: 'Availability' }]}
                   onChange={section => {
                     if (section !== calendarSection) handleNavigate('calendar', { calendarSection: section })
