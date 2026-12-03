@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { Check, ChevronDown, LoaderCircle, Search, X } from 'lucide-react'
+import { useMenuHitTarget } from './useMenuHitTarget'
 
 const normalize = value => String(value ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
 const optionKey = option => option.id ?? `${typeof option.value}:${option.value}`
@@ -7,7 +8,9 @@ const noOptions = []
 
 // Keep the popup in its owner's DOM so clicks, Escape, and modal focus stay in the
 // correct layer. The manual popover puts it above scroll containers and stacking contexts.
-export function useAnchoredPopup(open, anchor, popup, { minWidth = 180, maxWidth = 384 } = {}) {
+export function useAnchoredPopup(open, anchor, popup, {
+  minWidth = 180, maxWidth = 384, maxHeight = 320, preferredHeight = 0,
+} = {}) {
   useLayoutEffect(() => {
     if (!open || !anchor.current || !popup.current) return
     const trigger = anchor.current
@@ -28,14 +31,18 @@ export function useAnchoredPopup(open, anchor, popup, { minWidth = 180, maxWidth
       const left = Math.max(visibleLeft + edge, Math.min(rect.left, visibleRight - edge - width))
       const below = Math.max(0, visibleBottom - rect.bottom - edge - gap)
       const above = Math.max(0, rect.top - visibleTop - edge - gap)
-      const preferAbove = below < Math.min(panel.scrollHeight, 240) && above > below
-      const availableHeight = Math.min(320, preferAbove ? above : below)
+      const preferredSpace = preferredHeight || Math.min(panel.scrollHeight, 240)
+      const preferAbove = below < preferredSpace && above > below
+      const viewportSpace = Math.max(0, visibleBottom - visibleTop - 2 * edge)
+      const overlapAnchor = preferredHeight > 0 && Math.max(above, below) < Math.min(preferredHeight, viewportSpace)
+      const availableHeight = Math.min(maxHeight, overlapAnchor ? viewportSpace : preferAbove ? above : below)
+      const centeredTop = visibleTop + edge + Math.max(0, viewportSpace - availableHeight) / 2
       const anchorVisible = rect.bottom > visibleTop && rect.top < visibleBottom
       Object.assign(panel.style, {
         width: `${width}px`,
         left: `${left}px`,
-        top: preferAbove ? 'auto' : `${rect.bottom + gap}px`,
-        bottom: preferAbove ? `${window.innerHeight - rect.top + gap}px` : 'auto',
+        top: overlapAnchor ? `${centeredTop}px` : preferAbove ? 'auto' : `${rect.bottom + gap}px`,
+        bottom: !overlapAnchor && preferAbove ? `${window.innerHeight - rect.top + gap}px` : 'auto',
         maxHeight: `${availableHeight}px`,
         visibility: anchorVisible && availableHeight > 0 ? 'visible' : 'hidden',
       })
@@ -57,7 +64,17 @@ export function useAnchoredPopup(open, anchor, popup, { minWidth = 180, maxWidth
       viewport?.removeEventListener('scroll', position)
       panel.hidePopover?.()
     }
-  }, [open, anchor, popup, minWidth, maxWidth])
+  }, [open, anchor, popup, minWidth, maxWidth, maxHeight, preferredHeight])
+}
+
+export function MenuSelect({ label, ...props }) {
+  const labelId = useId()
+  return (
+    <div className="menu-field">
+      <span id={labelId}>{label}</span>
+      <Select menuMinWidth={208} {...props} fullWidth aria-labelledby={labelId} className="control-select menu-select" />
+    </div>
+  )
 }
 
 export default function Select({
@@ -96,6 +113,7 @@ export default function Select({
   const root = useRef(null)
   const control = useRef(null)
   const popup = useRef(null)
+  const menuHitTarget = useMenuHitTarget()
   const typeahead = useRef({ text: '', time: 0 })
   const [opened, setOpen] = useState(false)
   const [query, setQuery] = useState('')
@@ -236,7 +254,7 @@ export default function Select({
         aria-selected={Object.is(option.value, value)}
         aria-disabled={option.disabled || undefined}
         data-active={active === option || undefined}
-        className="app-select-option"
+        className="menu-item app-select-option"
         onMouseDown={event => event.preventDefault()}
         onClick={() => choose(option)}
       >
@@ -344,16 +362,17 @@ export default function Select({
       )}
       {validationMessage && <span id={errorId} className="sr-only" role="alert">{validationMessage}</span>}
       {open && (
-        <div ref={popup} popover="manual" className="app-select-menu anchored-popup">
+        <div ref={popup} popover="manual" {...menuHitTarget} className="menu-surface app-select-menu anchored-popup">
           <div
             id={listId}
             role="listbox"
+            className="menu-list"
             aria-label={ariaLabel || 'Options'}
             aria-labelledby={labelledBy}
             aria-busy={loading || undefined}
           >
             {Array.from(groups, ([group, items]) => group ? (
-              <div key={group} role="group" aria-label={group}>
+              <div key={group} role="group" className="menu-list" aria-label={group}>
                 <div aria-hidden="true" className="app-select-group">{group}</div>
                 {items.map(renderOption)}
               </div>

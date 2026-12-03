@@ -39,27 +39,17 @@ function notifyPermissionChange(detail) {
   }
 }
 
-let clerkAutoSyncPromise = null
+let clerkAutoSync = null
+let authGeneration = 0
 
 export async function ensureWorkspaceAuthReady(
   fallbackUser = null,
   { forceRefresh = false } = {}
 ) {
+  const generation = authGeneration
   const previousToken = getApiSessionToken()
   if (forceRefresh && previousToken) {
     setApiSessionToken('')
-  }
-
-  if (isSupabaseConfigured()) {
-    const sbToken = await getSupabaseAccessToken()
-    if (sbToken && (!forceRefresh || sbToken !== previousToken)) {
-      setApiSessionToken(sbToken)
-      return sbToken
-    }
-  }
-
-  if (!forceRefresh && previousToken) {
-    return previousToken
   }
 
   const extUser =
@@ -73,9 +63,23 @@ export async function ensureWorkspaceAuthReady(
     .trim()
     .toLowerCase()
 
+  if (isSupabaseConfigured()) {
+    const sbToken = await getSupabaseAccessToken(extEmail)
+    if (generation !== authGeneration) return ''
+    if (sbToken && (!forceRefresh || sbToken !== previousToken)) {
+      setApiSessionToken(sbToken)
+      return sbToken
+    }
+  }
+
+  if (!forceRefresh && previousToken) {
+    return previousToken
+  }
+
   if (extUser?.id && extEmail) {
-    if (!clerkAutoSyncPromise) {
-      clerkAutoSyncPromise = fetchActionJSON('/workspace/auth/sync-external', {
+    const attemptedUserId = extUser.id
+    if (clerkAutoSync?.userId !== attemptedUserId) {
+      const request = fetchActionJSON('/workspace/auth/sync-external', {
         method: 'POST',
         body: JSON.stringify({
           provider: 'clerk',
@@ -88,6 +92,8 @@ export async function ensureWorkspaceAuthReady(
         }),
       })
         .then(res => {
+          const currentClerkUser = typeof window !== 'undefined' ? window.Clerk?.user : null
+          if (generation !== authGeneration || (currentClerkUser && currentClerkUser.id !== attemptedUserId)) return ''
           if (res?.ok && res.token) {
             setApiSessionToken(res.token)
             return res.token
@@ -96,10 +102,11 @@ export async function ensureWorkspaceAuthReady(
         })
         .catch(() => '')
         .finally(() => {
-          clerkAutoSyncPromise = null
+          if (clerkAutoSync?.request === request) clerkAutoSync = null
         })
+      clerkAutoSync = { userId: attemptedUserId, request }
     }
-    return clerkAutoSyncPromise
+    return clerkAutoSync.request
   }
 
   return ''
@@ -112,10 +119,11 @@ function isMissingBackendEndpoint(res) {
 const AUTH_SKIP_PATHS = new Set(['/auth/sync-external', '/auth/session', '/auth/logout'])
 
 async function workspaceRequest(path, options = {}) {
-  const cancelled = () => options.signal?.aborted
+  const skipAuthBootstrap = AUTH_SKIP_PATHS.has(path)
+  const generation = authGeneration
+  const cancelled = () => options.signal?.aborted || (!skipAuthBootstrap && generation !== authGeneration)
   const aborted = { ok: false, aborted: true }
   if (cancelled()) return aborted
-  const skipAuthBootstrap = AUTH_SKIP_PATHS.has(path)
   if (!skipAuthBootstrap) {
     await ensureWorkspaceAuthReady()
   }
@@ -252,11 +260,12 @@ export async function authenticateWorkspaceEmail({
 }
 
 export async function syncExternalWorkspaceSession(payload) {
+  const generation = authGeneration
   const res = await workspaceRequest('/auth/sync-external', {
     method: 'POST',
     body: JSON.stringify(payload),
   })
-  if (res.ok && res.token) {
+  if (generation === authGeneration && res.ok && res.token) {
     setApiSessionToken(res.token)
   }
   return res
@@ -281,13 +290,21 @@ export const updateWorkspaceProfile = payload =>
     body: JSON.stringify(payload),
   })
 
-export async function logoutWorkspaceSession() {
-  clearDirectUserProfileCache()
-  await signOutSupabase()
-  if (getApiSessionToken()) {
-    await workspaceRequest('/auth/logout', { method: 'POST' }).catch(() => {})
-  }
+export function clearWorkspaceSession() {
+  authGeneration += 1
+  clerkAutoSync = null
+  const token = getApiSessionToken()
   setApiSessionToken('')
+  clearDirectUserProfileCache()
+  return token
+}
+
+export async function logoutWorkspaceSession() {
+  const token = clearWorkspaceSession()
+  await Promise.all([
+    signOutSupabase(),
+    token ? workspaceRequest('/auth/logout', { method: 'POST', headers: { Authorization: `Bearer ${token}` } }) : null,
+  ])
 }
 
 // ── 2. Club Membership, Roster Claiming & Board Claim Review ──
@@ -363,6 +380,17 @@ export const deleteClubGroup = (clubId, groupId) =>
 // ── 4. Targeted Club Announcements ──
 
 export const getWorkspaceAnnouncements = () => workspaceRequest('/announcements')
+export const getWorkspaceFeed = () => workspaceRequest('/feed')
+
+export const setClubSubscription = (clubId, channel, mode) =>
+  workspaceRequest(`/clubs/${encodeURIComponent(clubId)}/subscriptions/${encodeURIComponent(channel)}`, {
+    method: 'PUT', body: JSON.stringify({ mode }),
+  })
+
+export const createClubEvent = (clubId, payload) =>
+  workspaceRequest(`/clubs/${encodeURIComponent(clubId)}/events`, {
+    method: 'POST', body: JSON.stringify(payload),
+  })
 
 export const createClubAnnouncement = (clubId, payload) =>
   workspaceRequest(`/clubs/${encodeURIComponent(clubId)}/announcements`, {
@@ -430,12 +458,19 @@ export const checkDueTaskReminders = (payload = {}) =>
 // ── 6. Poll Action Helpers (Returning Structured Errors / RBAC Status) ──
 
 async function schedulerActionRequest(path, options = {}, fallbackUser = null) {
+  const generation = authGeneration
+  const cancelled = () => options.signal?.aborted || generation !== authGeneration
+  const aborted = { ok: false, aborted: true }
+  if (cancelled()) return aborted
   await ensureWorkspaceAuthReady(fallbackUser)
+  if (cancelled()) return aborted
   let res = await fetchActionJSON(path, options)
+  if (cancelled()) return aborted
 
   // Transparently refresh stale in-memory Express sessions (`ch_sess_...`) after server restarts
   if (!res.ok && res.status === 401) {
     const refreshed = await ensureWorkspaceAuthReady(fallbackUser, { forceRefresh: true })
+    if (cancelled()) return aborted
     if (refreshed) {
       res = await fetchActionJSON(path, options)
     } else {
@@ -444,6 +479,7 @@ async function schedulerActionRequest(path, options = {}, fallbackUser = null) {
     }
   }
 
+  if (cancelled()) return aborted
   // Serverless GitHub Pages / standalone fallback: talk directly to Supabase Cloud!
   if (isMissingBackendEndpoint(res) && isSupabaseConfigured()) {
     const directRes = await handleDirectPollAction(path, options)
@@ -456,6 +492,7 @@ async function schedulerActionRequest(path, options = {}, fallbackUser = null) {
     }
   }
 
+  if (cancelled()) return aborted
   if (!res.ok) {
     if (res.status === 403) {
       notifyPermissionChange({
@@ -511,12 +548,13 @@ export const inviteShortcutsToPoll = (pollId, payload, fallbackUser = null) =>
     fallbackUser
   )
 
-export const submitVerifiedPollResponse = (pollId, payload, fallbackUser = null) =>
+export const submitVerifiedPollResponse = (pollId, payload, fallbackUser = null, signal) =>
   schedulerActionRequest(
     `/scheduler/polls/${encodeURIComponent(pollId)}/respond`,
     {
       method: 'POST',
       body: JSON.stringify(payload),
+      signal,
     },
     fallbackUser
   )

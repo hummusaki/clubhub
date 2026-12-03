@@ -1,30 +1,40 @@
 import { useState, useEffect, useLayoutEffect, useCallback, useRef, useMemo } from 'react'
-import { useUser, useClerk, AuthenticateWithRedirectCallback } from '@clerk/react'
+import { useAuth, useUser, useClerk, AuthenticateWithRedirectCallback } from '@clerk/react'
 import { ArrowRight } from 'lucide-react'
 import Sidebar from './components/Sidebar'
 import Header from './components/Header'
 import StatCards from './components/StatCards'
-import ClubDiscoveryDialog, { FindClubsButton } from './components/ClubDiscoveryDialog'
+import DashboardEditor from './components/DashboardEditor'
+import DashboardGrid from './components/DashboardGrid'
+import { isDefaultDashboardOrder, normalizeDashboardLayout, splitDashboardSchedule } from './utils/dashboardLayout'
+import { allDayEventDates, calendarEventDate, parseYmdLocal, toLocalYmd } from './utils/calendarDates'
+import ClubDiscoveryDialog from './components/ClubDiscoveryDialog'
 import { workspaceSearchDestination } from './utils/workspaceSearch'
 import { announcementKey } from './utils/announcementLinks'
-import { getPublicDirectoryOfficers } from './utils/clubDirectory'
-import CalendarView from './components/CalendarView'
+import { getPublicDirectoryPeople } from './utils/clubDirectory'
+import CalendarView, { DashboardNextEvent, DashboardSchedule } from './components/CalendarView'
 import AvailabilityView from './components/AvailabilityView'
 import Announcements from './components/Announcements'
 import ClubsHub from './components/ClubsHub'
+import ClubPage from './components/ClubPage'
+import { ClubSubscriptionManager } from './components/ClubSubscriptions'
+import { DEFAULT_CLUB_SUBSCRIPTION, mergePersonalFeed } from './utils/clubSubscriptions'
+import { isPublicRecord } from './utils/publicRoster'
 import ClubTaskBoard from './components/ClubTaskBoard'
-import LinksResources from './components/LinksResources'
+import LinksResources, { countDefaultResources } from './components/LinksResources'
 import SettingsView from './components/SettingsView'
 import SignInPage from './components/SignInPage'
-import { Button, Card, PageToolbar, ToastViewport, cleanText, cleanMultilineText } from './components/ui'
+import { Button, PageToolbar, SegmentedControl, ToastViewport, cleanText, cleanMultilineText } from './components/ui'
 import {
   getWorkspaceMe,
   updateWorkspaceProfile,
   logoutWorkspaceSession,
+  clearWorkspaceSession,
   joinWorkspaceClub,
   leaveWorkspaceClub,
   syncWorkspaceMemberships,
-  getWorkspaceAnnouncements,
+  getWorkspaceFeed,
+  setClubSubscription,
   syncExternalWorkspaceSession,
   onWorkspacePermissionChange,
 } from './api/workspaceClient'
@@ -40,9 +50,9 @@ import {
   getEvents,
   getLinks,
   getStats,
-  createEvent,
-  deleteEvent,
+  getSchedulerPolls,
   getStaticSnapshot,
+  mergeWorkspaceFeed,
   syncCalendarFeedProfile,
 } from './api/client'
 import {
@@ -67,36 +77,43 @@ import {
   requestGoogleCalendarAccessToken,
   pushEventsToGoogleCalendar,
 } from './utils/googleCalendarSync'
+import {
+  PENDING_POLL_SESSION_KEY,
+  canResumeWorkspace,
+  readWorkspaceAdmission,
+  storeWorkspaceAdmission,
+  workspaceAdmission,
+  clearOAuthEntry,
+  clubPageHref,
+  readClubPage,
+  readOAuthEntry,
+  readWorkspaceDestination,
+  readWorkspaceNavigation,
+  normalizeWorkspaceNavigation,
+  replaceEntryUrl,
+  startOAuthEntry,
+} from './utils/workspaceEntry'
 import { isValidClerkPublishableKey } from './utils/authValidation'
 import { buildDashboardPageTitle } from './utils/pageTitle'
 import {
   clearTaskBoardPrefsForAccount,
+  readTaskBoardPrefs,
   SENT_TASK_REMINDERS_LEDGER_KEY,
+  writeTaskBoardPrefs,
 } from './utils/taskReminders'
 
 const AUTH_USER_SESSION_KEY = 'clubhub_auth_user_session_v1'
 const ACTIVE_NAV_STORAGE_KEY = 'clubhub_active_nav_v1'
-const VALID_NAV_SECTIONS = new Set([
-  'overview',
-  'calendar',
-  'availability',
-  'clubs',
-  'tasks',
-  'links',
-  'settings',
-])
 const ACCOUNT_THEMES_STORAGE_KEY = 'clubhub_account_themes_v2'
-const GUEST_THEME_STORAGE_KEY = 'clubhub_guest_theme_mode_v1'
-const LAST_ACTIVE_ACCOUNT_KEY = 'clubhub_last_active_account_v1'
 const RSVP_STORAGE_KEY = 'clubhub_event_rsvps_v1'
 const USER_SETTINGS_STORAGE_KEY = 'clubhub_user_settings_v1'
 const JOINED_CLUBS_STORAGE_KEY = 'clubhub_joined_clubs_v1'
+const IMPORTED_MEMBERSHIPS_KEY = 'clubhub_imported_memberships_v1'
 const LOCAL_ADDED_EVENTS_KEY = 'clubhub_local_added_events_v1'
 const REMOVED_EVENT_IDS_KEY = 'clubhub_removed_event_ids_v1'
 const LOCAL_ADDED_LINKS_KEY = 'clubhub_local_added_links_v1'
 const PINNED_LINK_OVERRIDES_KEY = 'clubhub_pinned_link_overrides_v1'
 const LOCAL_CLUB_POSTS_KEY = 'clubhub_local_club_posts_v1'
-const PENDING_POLL_SESSION_KEY = 'clubhub_pending_poll_id'
 
 const VALID_THEME_MODES = new Set(['system', 'light', 'dark'])
 
@@ -111,13 +128,6 @@ function normalizeThemeMode(mode, fallback = 'system') {
 function getSystemPrefersDark() {
   if (typeof window === 'undefined' || !window.matchMedia) return false
   return Boolean(window.matchMedia('(prefers-color-scheme: dark)').matches)
-}
-
-function resolveDarkFromThemeMode(mode) {
-  const normalized = normalizeThemeMode(mode, 'system')
-  if (normalized === 'dark') return true
-  if (normalized === 'light') return false
-  return getSystemPrefersDark()
 }
 
 function readLocalJson(key, fallback) {
@@ -170,6 +180,10 @@ function saveStoredJoinedClubIds(keys, clubIds) {
   }
 }
 
+function membershipIds(memberships) {
+  return memberships.map(item => String(item.clubId || item.club_id || '')).filter(Boolean)
+}
+
 const DEFAULT_USER_SETTINGS = {
   displayName: '',
   major: '',
@@ -189,9 +203,9 @@ const DEFAULT_USER_SETTINGS = {
   calendarSync: DEFAULT_CALENDAR_SYNC_SETTINGS,
 }
 
-function getStoredUserSettings() {
+function getStoredUserSettings(storageKey, legacyKey) {
   try {
-    const raw = localStorage.getItem(USER_SETTINGS_STORAGE_KEY)
+    const raw = localStorage.getItem(storageKey) || (legacyKey && localStorage.getItem(legacyKey))
     if (!raw) return DEFAULT_USER_SETTINGS
     const parsed = JSON.parse(raw)
     return {
@@ -203,17 +217,10 @@ function getStoredUserSettings() {
         ...(parsed?.channels || {}),
       },
       calendarSync: normalizeCalendarSyncSettings(parsed?.calendarSync),
+      dashboardLayout: normalizeDashboardLayout(parsed?.dashboardLayout),
     }
   } catch {
     return DEFAULT_USER_SETTINGS
-  }
-}
-
-function saveStoredUserSettings(nextSettings) {
-  try {
-    localStorage.setItem(USER_SETTINGS_STORAGE_KEY, JSON.stringify(nextSettings))
-  } catch {
-    // Ignore storage errors
   }
 }
 
@@ -307,20 +314,8 @@ function pickRandomDemoClubIds(
   return Array.from(new Set(ordered)).slice(0, desired)
 }
 
-function getStoredRsvps() {
-  try {
-    return JSON.parse(localStorage.getItem(RSVP_STORAGE_KEY) || '{}')
-  } catch {
-    return {}
-  }
-}
-
 function getAccountThemeMap() {
-  try {
-    return JSON.parse(localStorage.getItem(ACCOUNT_THEMES_STORAGE_KEY) || '{}')
-  } catch {
-    return {}
-  }
+  return readLocalJson(ACCOUNT_THEMES_STORAGE_KEY, {}) || {}
 }
 
 function saveAccountThemeForKeys(keys, mode) {
@@ -336,26 +331,7 @@ function saveAccountThemeForKeys(keys, mode) {
   }
 }
 
-function getGuestThemeMode() {
-  try {
-    const raw = localStorage.getItem(GUEST_THEME_STORAGE_KEY)
-    if (isValidThemeMode(raw)) return raw
-  } catch {
-    // Ignore storage errors
-  }
-  return 'system'
-}
-
-function saveGuestThemeMode(mode) {
-  if (!isValidThemeMode(mode)) return
-  try {
-    localStorage.setItem(GUEST_THEME_STORAGE_KEY, mode)
-  } catch {
-    // Ignore storage errors
-  }
-}
-
-function persistBackendAccountTheme(_email, mode) {
+function persistBackendAccountTheme(mode) {
   if (!isValidThemeMode(mode)) return
   updateWorkspaceProfile({ themeMode: mode }).catch(() => {})
 }
@@ -468,22 +444,14 @@ const STATIC_HUB_FALLBACK = {
   },
 }
 
-function toLocalYmdApp(dateInput) {
-  const dt = dateInput instanceof Date ? dateInput : new Date(dateInput)
-  if (Number.isNaN(dt.getTime())) return ''
-  const y = dt.getFullYear()
-  const m = String(dt.getMonth() + 1).padStart(2, '0')
-  const d = String(dt.getDate()).padStart(2, '0')
-  return `${y}-${m}-${d}`
-}
-
 function isEventUpcoming(ev, now = new Date()) {
+  if (ev.cancelled) return false
   const iso = ev.startIso ?? ev.start
   if (!iso) return true
   const startDt = new Date(iso)
   if (Number.isNaN(startDt.getTime())) return false
   if (ev.allDay) {
-    return toLocalYmdApp(startDt) >= toLocalYmdApp(now)
+    return allDayEventDates(ev)?.end > toLocalYmd(now)
   }
   return startDt.getTime() >= now.getTime()
 }
@@ -503,11 +471,28 @@ function cleanScrapedLocation(raw) {
   return stripped
 }
 
+function formatFeedAnnouncement(a) {
+  const source = a.source || 'instagram'
+  const type = a.important ? 'Urgent'
+    : a.visibility === 'board' ? 'Board Only'
+    : a.visibility === 'group' ? 'Sub-Group'
+    : { discord: 'Discord', instagram_story: 'IG Story', email: 'Email', workspace: a.type || 'Club Notice' }[source] || 'Announcement'
+  const color = a.important ? 'red' : a.visibility === 'board' || source === 'instagram_story' ? 'purple'
+    : a.visibility === 'group' ? 'teal' : source === 'discord' || source === 'workspace' ? 'blue' : 'yellow'
+  const stamp = a.postedAt || a.createdAt
+  return {
+    ...a, source, type, color,
+    time: stamp ? new Date(stamp).toLocaleDateString() : 'Just now',
+    title: cleanText(`${a.clubName ? a.clubName + ': ' : ''}${a.title}`),
+    description: cleanMultilineText(a.summary || a.body || a.recipientsSummary || ''),
+  }
+}
+
 function formatScheduleItem(e, index = 0, hub = null) {
   const palette = ['blue', 'green', 'purple', 'yellow', 'teal']
   const isBookedCollab = String(e.id || '').startsWith('collab_evt_')
-  const startDate = new Date(e.start)
   const isAllDay = Boolean(e.allDay)
+  const startDate = isAllDay ? parseYmdLocal(calendarEventDate(e)) : new Date(e.start)
   const timeLabel = isAllDay
     ? `${startDate.toLocaleDateString('en-US', {
         weekday: 'short',
@@ -546,6 +531,11 @@ function formatScheduleItem(e, index = 0, hub = null) {
     id: e.id,
     clubId: e.clubId || null,
     postId: e.postId || null,
+    sourceId: e.sourceId,
+    important: e.important === true || e.important === 1,
+    cancelled: Boolean(e.cancelled),
+    visibility: e.visibility,
+    kind: e.kind,
     source: e.source || matchedPost?.source || null,
     club: cleanText(e.clubName || clubRecord?.name || e.clubId || 'Campus Club'),
     event: cleanText(e.title),
@@ -567,22 +557,7 @@ function formatScheduleItem(e, index = 0, hub = null) {
   }
 }
 
-function getInitialStoredUser() {
-  try {
-    if (typeof sessionStorage === 'undefined') return null
-    const raw = sessionStorage.getItem(AUTH_USER_SESSION_KEY)
-    if (!raw) return null
-    const parsed = JSON.parse(raw)
-    if (!parsed?.authenticated) return null
-    return parsed
-  } catch {
-    return null
-  }
-}
-
 function MainDashboard({
-  dark,
-  toggleDark,
   onSetExplicitThemeMode,
   userSettings,
   onUpdateSettings,
@@ -591,6 +566,7 @@ function MainDashboard({
   onExitDemo,
   onSignOut,
   hasClerkKey = false,
+  legacySettingsEmail,
 }) {
   const effectiveUser = isDemo ? null : user
   const accountEmail = (
@@ -604,6 +580,14 @@ function MainDashboard({
     if (accountEmail) return `email:${accountEmail}`
     return 'guest'
   }, [isDemo, hasClerkKey, effectiveUser?.id, accountEmail])
+  const localData = useMemo(() => {
+    const keyFor = key => `${key}:${accountKey}`
+    return {
+      read: (key, fallback) => readLocalJson(keyFor(key), legacySettingsEmail && legacySettingsEmail === accountEmail
+        ? readLocalJson(key, fallback) : fallback),
+      write: (key, value) => writeLocalJson(keyFor(key), value),
+    }
+  }, [accountEmail, accountKey, legacySettingsEmail])
   const membershipQueue = useMemo(() => ({
     tail: Promise.resolve(),
     pending: new Set(),
@@ -626,44 +610,46 @@ function MainDashboard({
   const demoLiveSeededRef = useRef(false)
   const demoUserModifiedClubsRef = useRef(false)
 
-  const [activeNav, setActiveNav] = useState(() => {
-    if (typeof window !== 'undefined') {
-      try {
-        const urlPoll = new URLSearchParams(window.location.search).get('poll')
-        const pendingPoll = sessionStorage.getItem(PENDING_POLL_SESSION_KEY)
-        if (urlPoll || pendingPoll) return 'availability'
-        if (!isDemo) {
-          const savedNav = localStorage.getItem(ACTIVE_NAV_STORAGE_KEY)
-          if (savedNav && VALID_NAV_SECTIONS.has(savedNav)) return savedNav
-        }
-      } catch {
-        // Ignore URL/sessionStorage/localStorage errors
-      }
-    }
-    return 'overview'
-  })
-
-  useEffect(() => {
-    if (isDemo || typeof window === 'undefined') return
-    if (!VALID_NAV_SECTIONS.has(activeNav)) return
-    try {
-      localStorage.setItem(ACTIVE_NAV_STORAGE_KEY, activeNav)
-    } catch {
-      // Ignore storage errors
-    }
-  }, [activeNav, isDemo])
+  const [editingDashboard, setEditingDashboard] = useState(false)
+  const [expandedMeetingId, setExpandedMeetingId] = useState(null)
+  const [managingSubscriptions, setManagingSubscriptions] = useState(false)
+  const [clubPage, setClubPage] = useState(() => readClubPage(window.location.hash))
+  const [initialNavigation] = useState(() => readWorkspaceNavigation(window.location))
+  const [activeNav, setActiveNav] = useState(initialNavigation.nav)
+  const [calendarSection, setCalendarSection] = useState(initialNavigation.options.calendarSection || 'schedule')
+  const [calendarVisited, setCalendarVisited] = useState(initialNavigation.nav === 'calendar')
+  const [availabilityVisited, setAvailabilityVisited] = useState(calendarSection === 'availability')
+  const [pollRequest, setPollRequest] = useState(() => initialNavigation.options.pollId
+    ? { id: initialNavigation.options.pollId } : null)
+  const [clubsVisited, setClubsVisited] = useState(activeNav === 'clubs')
+  const [catalogLoaded, setCatalogLoaded] = useState(false)
+  const [discoveryOpen, setDiscoveryOpen] = useState(false)
+  const [restoreSearchKey, setRestoreSearchKey] = useState(null)
+  const workspaceHistory = useRef(null)
+  const originViews = useRef(new Map())
+  const historySequence = useRef(0)
+  const navigation = useRef(null)
+  const visibleNav = clubPage ? 'clubs' : activeNav
   const pageSubContextRef = useRef(null)
-  const [clubsInitialSection, setClubsInitialSection] = useState(null)
-  const [clubsInitialRbacClubId, setClubsInitialRbacClubId] = useState('')
+  const [clubsInitialSection, setClubsInitialSection] = useState(clubPage ? 'discover' : null)
+  const [clubsSectionRevision, setClubsSectionRevision] = useState(0)
   const [tasksInitialClubId, setTasksInitialClubId] = useState('')
+  const [favoriteClubIds, setFavoriteClubIds] = useState(() => readTaskBoardPrefs(accountKey).favoriteClubIds)
   const [settingsInitialSection, setSettingsInitialSection] = useState(null)
-  const [workspaceAnnouncements, setWorkspaceAnnouncements] = useState([])
-  const [calendarInitialView, setCalendarInitialView] = useState(null)
-  const [calendarSelectedView, setCalendarSelectedView] = useState(null)
-  useEffect(() => { setCalendarSelectedView(null) }, [userSettings?.defaultCalendarView, accountKey])
+  const [workspaceFeed, setWorkspaceFeed] = useState(null)
+  const [workspaceFeedError, setWorkspaceFeedError] = useState(false)
+  const [activePollCount, setActivePollCount] = useState(0)
+  const [subscriptions, setSubscriptions] = useState({})
+  const feedRevision = useRef(0)
+  const feedWriteRevision = useRef(0)
+  const [calendarPosition, setCalendarPosition] = useState(null)
+  const calendarVisible = activeNav === 'calendar' && !clubPage
+  const scheduleVisible = calendarVisible && calendarSection === 'schedule'
+  const availabilityVisible = calendarVisible && calendarSection === 'availability'
 
   const [pageFilters, setPageFilters] = useState({})
   const [searchTarget, setSearchTarget] = useState(null)
+  const bookedEventTargets = useRef(new Map())
   const searchSequence = useRef(0)
   const searchQuery = pageFilters[activeNav] || ''
   function setPageFilter(nav, value) {
@@ -677,81 +663,91 @@ function MainDashboard({
           links: fallbackLinks,
           hub: STATIC_HUB_FALLBACK,
         })
-      : getStoredJoinedClubIds(accountKey)
+      : getStoredJoinedClubIds(
+          hasStoredJoinedClubs(accountKey) ? accountKey : `email:${accountEmail}`
+        )
   )
   const joinedClubIdsRef = useRef(joinedClubIds)
-  const [linksCount] = useState(fallbackLinks.length)
-  const [rsvpMap, setRsvpMap] = useState(() => (isDemo ? {} : getStoredRsvps()))
+  const [rsvpMap, setRsvpMap] = useState(() => isDemo ? {} : localData.read(RSVP_STORAGE_KEY, {}))
   const [resetGeneration, setResetGeneration] = useState(0)
+
+  useEffect(() => {
+    if (isDemo) return
+    const saved = readTaskBoardPrefs(accountKey).favoriteClubIds
+    if (saved.length !== favoriteClubIds.length || saved.some((id, index) => id !== favoriteClubIds[index])) {
+      writeTaskBoardPrefs(accountKey, { favoriteClubIds })
+    }
+  }, [accountKey, favoriteClubIds, isDemo])
 
   useLayoutEffect(() => {
     document.documentElement.classList.toggle('reduce-motion', Boolean(userSettings?.reduceMotion))
+    return () => document.documentElement.classList.remove('reduce-motion')
   }, [userSettings?.reduceMotion])
 
   useLayoutEffect(() => {
     document.documentElement.classList.toggle('compact-cards', Boolean(userSettings?.compactCards))
+    return () => document.documentElement.classList.remove('compact-cards')
   }, [userSettings?.compactCards])
 
   const [toast, setToast] = useState(null)
   const toastTimerRef = useRef(null)
 
   const [hubDict, setHubDict] = useState(STATIC_HUB_FALLBACK)
-  const [liveAnnouncements, setLiveAnnouncements] = useState(null)
+  const [catalogAnnouncements, setCatalogAnnouncements] = useState([])
   const [liveClubs, setLiveClubs] = useState(null)
-  const [liveSchedule, setLiveSchedule] = useState(null)
   const [rawEvents, setRawEvents] = useState([])
   const [localAddedEvents, setLocalAddedEvents] = useState(() => {
     if (isDemo) return []
-    const saved = readLocalJson(LOCAL_ADDED_EVENTS_KEY, [])
+    const saved = localData.read(LOCAL_ADDED_EVENTS_KEY, [])
     return Array.isArray(saved) ? saved : []
   })
   const [removedEventIds, setRemovedEventIds] = useState(() => {
     if (isDemo) return new Set()
-    const saved = readLocalJson(REMOVED_EVENT_IDS_KEY, [])
+    const saved = localData.read(REMOVED_EVENT_IDS_KEY, [])
     return new Set(Array.isArray(saved) ? saved.map(String) : [])
   })
   const [liveLinks, setLiveLinks] = useState(null)
   const [localAddedLinks, setLocalAddedLinks] = useState(() => {
     if (isDemo) return []
-    const saved = readLocalJson(LOCAL_ADDED_LINKS_KEY, [])
+    const saved = localData.read(LOCAL_ADDED_LINKS_KEY, [])
     return Array.isArray(saved) ? saved : []
   })
   const [pinnedLinkOverrides, setPinnedLinkOverrides] = useState(() => {
     if (isDemo) return {}
-    const saved = readLocalJson(PINNED_LINK_OVERRIDES_KEY, {})
+    const saved = localData.read(PINNED_LINK_OVERRIDES_KEY, {})
     return saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : {}
   })
   const [localClubPosts, setLocalClubPosts] = useState(() => {
     if (isDemo) return []
-    const saved = readLocalJson(LOCAL_CLUB_POSTS_KEY, [])
+    const saved = localData.read(LOCAL_CLUB_POSTS_KEY, [])
     return Array.isArray(saved) ? saved : []
   })
   const [liveStats, setLiveStats] = useState(null)
 
   useEffect(() => {
     if (isDemo) return
-    writeLocalJson(LOCAL_ADDED_EVENTS_KEY, localAddedEvents)
-  }, [isDemo, localAddedEvents])
+    localData.write(LOCAL_ADDED_EVENTS_KEY, localAddedEvents)
+  }, [isDemo, localAddedEvents, localData])
 
   useEffect(() => {
     if (isDemo) return
-    writeLocalJson(REMOVED_EVENT_IDS_KEY, Array.from(removedEventIds))
-  }, [isDemo, removedEventIds])
+    localData.write(REMOVED_EVENT_IDS_KEY, Array.from(removedEventIds))
+  }, [isDemo, removedEventIds, localData])
 
   useEffect(() => {
     if (isDemo) return
-    writeLocalJson(LOCAL_ADDED_LINKS_KEY, localAddedLinks)
-  }, [isDemo, localAddedLinks])
+    localData.write(LOCAL_ADDED_LINKS_KEY, localAddedLinks)
+  }, [isDemo, localAddedLinks, localData])
 
   useEffect(() => {
     if (isDemo) return
-    writeLocalJson(PINNED_LINK_OVERRIDES_KEY, pinnedLinkOverrides)
-  }, [isDemo, pinnedLinkOverrides])
+    localData.write(PINNED_LINK_OVERRIDES_KEY, pinnedLinkOverrides)
+  }, [isDemo, pinnedLinkOverrides, localData])
 
   useEffect(() => {
     if (isDemo) return
-    writeLocalJson(LOCAL_CLUB_POSTS_KEY, localClubPosts)
-  }, [isDemo, localClubPosts])
+    localData.write(LOCAL_CLUB_POSTS_KEY, localClubPosts)
+  }, [isDemo, localClubPosts, localData])
 
   const showToast = useCallback((text, options = {}) => {
     if (toastTimerRef.current) clearTimeout(toastTimerRef.current)
@@ -780,40 +776,10 @@ function MainDashboard({
     setJoinedClubIds(nextIds)
   }, [])
 
-  // Sync per-account joined clubs (defaults to [] — zero clubs auto-joined for signed-in accounts)
-  useEffect(() => {
-    if (isDemo) return
-    const emailKey = accountEmail ? `email:${accountEmail}` : null
-    if (hasStoredJoinedClubs(accountKey)) {
-      applyJoinedClubIds(getStoredJoinedClubIds(accountKey))
-      return
-    }
-    if (emailKey && hasStoredJoinedClubs(emailKey)) {
-      const stored = getStoredJoinedClubIds(emailKey)
-      applyJoinedClubIds(stored)
-      saveStoredJoinedClubIds([accountKey, emailKey], stored)
-      return
-    }
-    if (hasClerkKey && Array.isArray(effectiveUser?.unsafeMetadata?.joinedClubIds)) {
-      const metaIds = effectiveUser.unsafeMetadata.joinedClubIds.map(String)
-      applyJoinedClubIds(metaIds)
-      saveStoredJoinedClubIds([accountKey, emailKey], metaIds)
-      return
-    }
-    applyJoinedClubIds([])
-  }, [
-    isDemo,
-    accountKey,
-    accountEmail,
-    hasClerkKey,
-    effectiveUser?.unsafeMetadata?.joinedClubIds,
-    applyJoinedClubIds,
-  ])
-
   const loadBackendData = useCallback(async () => {
     let [hub, anns, evts, lnks, dbStats] = await Promise.all([
       getClubHub(),
-      getAnnouncements({ limit: 40 }),
+      getAnnouncements(),
       getEvents(),
       getLinks(),
       getStats(),
@@ -823,7 +789,7 @@ function MainDashboard({
       const snap = await getStaticSnapshot()
       if (snap) {
         hub = snap.hub || null
-        anns = Array.isArray(snap.announcements) ? snap.announcements.slice(0, 40) : null
+        anns = Array.isArray(snap.announcements) ? snap.announcements : null
         evts = Array.isArray(snap.events) ? snap.events : null
         lnks = Array.isArray(snap.links) ? snap.links : null
         dbStats = snap.stats || null
@@ -831,7 +797,6 @@ function MainDashboard({
     }
 
     const nowRef = new Date()
-    const calendarMinCutoffMs = new Date('2025-01-01T00:00:00Z').getTime()
 
     let nextHub = null
     let nextClubs = null
@@ -914,6 +879,9 @@ function MainDashboard({
           email: resolvedEmail,
           extraEmails: emailLinks.filter(e => e !== resolvedEmail),
           website: c.website || null,
+          meetingSchedule: c.meetingSchedule || null,
+          meetingTime: c.meetingTime || null,
+          meetingLocation: c.meetingLocation || null,
           tags: [
             ...(Array.isArray(c.tags) ? c.tags : c.tags ? [c.tags] : [])
               .map(tag => typeof tag === 'string' ? { label: tag } : tag).filter(tag => tag?.label),
@@ -962,51 +930,6 @@ function MainDashboard({
       }
     }
 
-    let nextSchedule = null
-    if (evts && evts.length > 0) {
-      // Keep ALL valid past + upcoming actual events (2025+) for the Full Calendar view
-      const validEvts = evts.filter(e => {
-        if (String(e.id || '').startsWith('collab_evt_') || e.isCustom) return true
-        if (String(e.kind || '').toLowerCase() === 'deadline') return false
-        if (/^(?:deadline|due)\s*:/i.test(String(e.title || '').trim())) return false
-        const ts = new Date(e.start).getTime()
-        return !Number.isNaN(ts) && ts >= calendarMinCutoffMs
-      })
-      const sortedEvts = [...validEvts].sort(
-        (a, b) => new Date(a.start).getTime() - new Date(b.start).getTime()
-      )
-      nextSchedule = sortedEvts.map((e, i) => formatScheduleItem(e, i, hub))
-    }
-
-    const nextAnnouncements =
-      anns && anns.length > 0
-        ? anns.map(a => {
-            const src = a.source || 'instagram'
-            const isDiscord = src === 'discord'
-            const isStory = src === 'instagram_story'
-            const isEmail = src === 'email'
-            return {
-              id: a.id,
-              clubId: a.clubId || null,
-              source: src,
-              permalink: a.permalink || null,
-              type: a.important
-                ? 'Urgent'
-                : isDiscord
-                  ? 'Discord'
-                  : isStory
-                    ? 'IG Story'
-                    : isEmail
-                      ? 'Email'
-                      : 'Announcement',
-              color: a.important ? 'red' : isDiscord ? 'blue' : isStory ? 'purple' : 'yellow',
-              time: a.postedAt ? new Date(a.postedAt).toLocaleDateString() : 'Just now',
-              title: cleanText(`${a.clubName ? a.clubName + ': ' : ''}${a.title}`),
-              description: cleanMultilineText(a.summary || ''),
-            }
-          })
-        : null
-
     const nextLinks =
       lnks && lnks.length > 0
         ? lnks.map(l => ({
@@ -1031,9 +954,9 @@ function MainDashboard({
 
     const nextStats = dbStats
       ? [
-          { label: 'My Clubs',        value: 0,                   color: 'blue',   icon: 'Heart',    navTarget: 'clubs' },
-          { label: 'Upcoming Events', value: dbStats.events ?? 0, color: 'yellow', icon: 'Calendar', navTarget: 'calendar' },
-          { label: 'Group Polls',     value: 1,                   color: 'green',  icon: 'Clock',    navTarget: 'availability' },
+          { label: 'My Clubs',        value: 0,                   color: 'green',  icon: 'Heart',    navTarget: 'clubs' },
+          { label: 'Upcoming Events', value: dbStats.events ?? 0, color: 'teal', icon: 'Calendar', navTarget: 'calendar' },
+          { label: 'Group Polls',     value: 1,                   color: 'teal',   icon: 'Clock',    navTarget: 'calendar', calendarSection: 'availability' },
           { label: 'Shared Links',    value: dbStats.links ?? 0,  color: 'purple', icon: 'Link',     navTarget: 'links' },
         ]
       : null
@@ -1041,19 +964,22 @@ function MainDashboard({
     if (nextHub) setHubDict(nextHub)
     if (nextClubs) setLiveClubs(nextClubs)
     if (nextDemoIds) applyJoinedClubIds(nextDemoIds)
-    if (evts && evts.length > 0) setRawEvents(evts)
-    if (nextSchedule) setLiveSchedule(nextSchedule)
-    if (nextAnnouncements) setLiveAnnouncements(nextAnnouncements)
+    if (Array.isArray(evts)) setRawEvents(evts)
+    if (Array.isArray(anns)) setCatalogAnnouncements(anns)
     if (nextLinks) setLiveLinks(nextLinks)
     if (nextStats) setLiveStats(nextStats)
   }, [isDemo, applyJoinedClubIds])
 
   useEffect(() => {
-    loadBackendData()
+    let active = true
+    loadBackendData().catch(() => {}).finally(() => {
+      if (active) setCatalogLoaded(true)
+    })
+    return () => { active = false }
   }, [loadBackendData])
 
   // Serialize membership reads and legacy syncs with explicit joins and leaves.
-  const loadWorkspaceMemberships = useCallback(clubId => {
+  const loadWorkspaceMemberships = useCallback(() => {
     if (!effectiveUser) return
     return queueMembershipRequest(async () => {
       if (hasClerkKey && accountEmail && !effectiveUser.workspaceSynced) {
@@ -1069,75 +995,81 @@ function MainDashboard({
       if (activeMembershipQueue.current !== membershipQueue) return
       if (!meRes?.ok || !Array.isArray(meRes.memberships)) return
 
-      const dbClubIds = meRes.memberships.map(m => String(m.clubId || m.club_id || '')).filter(Boolean)
-      const dbClubKeys = new Set(dbClubIds.map(normalizeClubKey))
-      const requestedKey = normalizeClubKey(clubId)
-      const unsyncedIds = getStoredJoinedClubIds(accountKey).filter(cid => {
-        const key = normalizeClubKey(cid)
-        return key && (!requestedKey || key === requestedKey) &&
-          !dbClubKeys.has(key) && !membershipQueue.pending.has(key)
-      })
-      if (unsyncedIds.length > 0) {
-        await syncWorkspaceMemberships(unsyncedIds).catch(() => {})
+      let confirmed = membershipIds(meRes.memberships)
+      if (!localData.read(IMPORTED_MEMBERSHIPS_KEY, false)) {
+        const confirmedKeys = new Set(confirmed.map(normalizeClubKey))
+        const metadataIds = effectiveUser.unsafeMetadata?.joinedClubIds
+        const legacyIds = hasStoredJoinedClubs(accountKey) || hasStoredJoinedClubs(`email:${accountEmail}`)
+          ? joinedClubIdsRef.current
+          : Array.isArray(metadataIds) ? metadataIds : []
+        const unsynced = legacyIds.filter(id => {
+          const key = normalizeClubKey(id)
+          return key && !confirmedKeys.has(key) && !membershipQueue.pending.has(key)
+        })
+        if (unsynced.length) {
+          const sync = await syncWorkspaceMemberships(unsynced).catch(() => null)
+          if (activeMembershipQueue.current !== membershipQueue || !sync?.ok) return
+          confirmed = Array.isArray(sync.memberships) ? membershipIds(sync.memberships) : [...confirmed, ...unsynced]
+        }
+        localData.write(IMPORTED_MEMBERSHIPS_KEY, true)
       }
-      if (activeMembershipQueue.current !== membershipQueue) return
 
-      const current = joinedClubIdsRef.current
-      const joinedKeys = new Set(current.map(normalizeClubKey))
-      const additions = dbClubIds.filter(id => {
-        const key = normalizeClubKey(id)
-        if (!key || joinedKeys.has(key) || membershipQueue.pending.has(key)) return false
-        joinedKeys.add(key)
-        return true
-      })
-      applyJoinedClubIds([...current, ...additions])
+      saveStoredJoinedClubIds([accountKey, accountEmail ? `email:${accountEmail}` : null], confirmed)
+      const isPending = id => membershipQueue.pending.has(normalizeClubKey(id))
+      const pendingJoins = joinedClubIdsRef.current.filter(isPending)
+      applyJoinedClubIds([...confirmed.filter(id => !isPending(id)), ...pendingJoins])
     })
-  }, [effectiveUser, hasClerkKey, accountEmail, accountKey, membershipQueue, queueMembershipRequest, applyJoinedClubIds])
+  }, [effectiveUser, hasClerkKey, accountEmail, accountKey, membershipQueue, queueMembershipRequest, applyJoinedClubIds, localData])
 
-  const loadWorkspaceState = useCallback(async () => {
-    if (isDemo) {
-      setWorkspaceAnnouncements(prev => (prev.length === 0 ? prev : []))
+  const reloadFeed = useCallback(async () => {
+    if (isDemo || !effectiveUser) return
+    const request = ++feedRevision.current
+    const writes = feedWriteRevision.current
+    const result = await getWorkspaceFeed().catch(() => null)
+    if (request !== feedRevision.current || writes !== feedWriteRevision.current ||
+        activeMembershipQueue.current !== membershipQueue) return
+    if (!result?.ok) {
+      setWorkspaceFeedError(true)
       return
     }
-    await loadWorkspaceMemberships()
-    if (activeMembershipQueue.current !== membershipQueue) return
-    const annRes = effectiveUser ? await getWorkspaceAnnouncements() : null
-    if (activeMembershipQueue.current !== membershipQueue) return
-    const mappedWorkspaceAnns =
-      annRes?.ok && Array.isArray(annRes.announcements)
-        ? annRes.announcements.map(a => ({
-            id: a.id,
-            clubId: a.clubId,
-            source: 'workspace',
-            permalink: a.permalink || null,
-            type:
-              a.visibility === 'board'
-                ? 'Board Only'
-                : a.visibility === 'group'
-                  ? 'Sub-Group'
-                  : a.type || 'Club Notice',
-            color:
-              a.visibility === 'board'
-                ? 'purple'
-                : a.visibility === 'group'
-                  ? 'teal'
-                  : 'blue',
-            time: a.createdAt ? new Date(a.createdAt).toLocaleDateString() : 'Just now',
-            title: cleanText(`${a.clubName ? a.clubName + ': ' : ''}${a.title}`),
-            description: cleanMultilineText(a.body || a.recipientsSummary || ''),
-          }))
-        : null
+    setWorkspaceFeedError(false)
+    setSubscriptions(result.subscriptions || {})
+    setWorkspaceFeed(result)
+  }, [isDemo, effectiveUser, membershipQueue])
 
-    if (mappedWorkspaceAnns) {
-      setWorkspaceAnnouncements(prev =>
-        prev.length === 0 && mappedWorkspaceAnns.length === 0 ? prev : mappedWorkspaceAnns
-      )
-    }
-  }, [isDemo, effectiveUser, membershipQueue, loadWorkspaceMemberships])
+  const loadWorkspaceState = useCallback(async () => {
+    if (isDemo) return
+    await loadWorkspaceMemberships()
+    if (activeMembershipQueue.current === membershipQueue) await reloadFeed()
+  }, [isDemo, membershipQueue, loadWorkspaceMemberships, reloadFeed])
 
   useEffect(() => {
-    loadWorkspaceState()
+    void loadWorkspaceState()
+    return () => { feedRevision.current += 1 }
   }, [loadWorkspaceState])
+
+  const feedReady = Boolean(workspaceFeed)
+  useEffect(() => {
+    if (!effectiveUser || (!feedReady && !workspaceFeedError)) return
+    let active = true
+    getSchedulerPolls().then(polls => {
+      if (active && Array.isArray(polls)) setActivePollCount(polls.length)
+    }).catch(() => {})
+    return () => { active = false }
+  }, [activeNav, effectiveUser, feedReady, workspaceFeedError])
+
+  async function saveSubscription(clubId, channel, mode) {
+    const id = normalizeClubKey(clubId)
+    const response = isDemo ? { ok: true } : await setClubSubscription(id, channel, mode).catch(() => null)
+    if (activeMembershipQueue.current !== membershipQueue || !response?.ok) return false
+    feedWriteRevision.current += 1
+    setSubscriptions(previous => ({
+      ...previous, [id]: { ...(previous[id] || DEFAULT_CLUB_SUBSCRIPTION), [channel]: mode },
+    }))
+    setWorkspaceFeed(previous => previous ? { ...previous, usePublicSnapshot: true } : previous)
+    if (!isDemo) void reloadFeed()
+    return true
+  }
 
   useEffect(() => {
     if (isDemo) return undefined
@@ -1154,38 +1086,176 @@ function MainDashboard({
     })
   }, [isDemo, hasClerkKey, onSignOut, loadWorkspaceState, showToast])
 
-  function handleNavigate(nextNav, options = {}) {
+  function applyNavigation(nav, navigationOptions = {}) {
+    const { nav: nextNav, options } = normalizeWorkspaceNavigation(nav, navigationOptions)
+    if (nextNav !== 'clubs') setManagingSubscriptions(false)
+    if (nextNav !== 'overview') setExpandedMeetingId(null)
     if (nextNav === 'clubs') {
-      setClubsInitialSection(options.section || null)
-      setClubsInitialRbacClubId(options.clubId || '')
-    } else {
-      setClubsInitialSection(null)
-      setClubsInitialRbacClubId('')
+      setClubsVisited(true)
+      if (options.section) {
+        setClubsInitialSection(options.section)
+        setClubsSectionRevision(revision => revision + 1)
+      }
     }
-    if (nextNav === 'tasks' && options.clubId !== undefined) {
-      setTasksInitialClubId(options.clubId || '')
-    }
-    if (nextNav === 'settings') {
-      setSettingsInitialSection(options.section || null)
-    } else {
-      setSettingsInitialSection(null)
-    }
+    if (nextNav === 'tasks') setTasksInitialClubId(options.clubId || '')
+    if (nextNav === 'settings') setSettingsInitialSection(options.section || null)
     if (nextNav === 'calendar') {
-      setCalendarInitialView(options.view || null)
-    } else {
-      setCalendarInitialView(null)
+      setCalendarVisited(true)
+      setCalendarSection(options.calendarSection)
+      if (options.calendarSection === 'availability') {
+        setAvailabilityVisited(true)
+        if (options.pollId) setPollRequest({ id: options.pollId })
+      } else {
+        const date = options.date || options.searchTarget?.publicEvent?.startIso
+        if (options.view || date || options.useCalendarPreference) setCalendarPosition({
+          view: options.view, date, usePreference: options.useCalendarPreference,
+        })
+      }
     }
-    setActiveNav(nextNav)
-    if (nextNav === 'overview' || nextNav === 'settings') {
+    if (nextNav !== activeNav || (nextNav === 'calendar' && options.calendarSection !== calendarSection)) {
       pageSubContextRef.current = null
     }
+    setActiveNav(nextNav)
     if (options.searchQuery !== undefined) setPageFilter(nextNav, options.searchQuery)
-    setSearchTarget(options.searchTarget ? { ...options.searchTarget, revision: ++searchSequence.current } : null)
+    const target = options.searchTarget
+    setSearchTarget(target ? {
+      ...target,
+      bookedEvent: target.fromPoll ? bookedEventTargets.current.get(target.id) : undefined,
+      revision: ++searchSequence.current,
+    } : null)
   }
 
-  function selectSearchResult(type, item) {
+  navigation.current = applyNavigation
+
+  useLayoutEffect(() => {
+    const key = workspaceHistory.current ??= crypto.randomUUID()
+    const initial = { key, id: ++historySequence.current, ...initialNavigation }
+    window.history.replaceState({ clubhub: initial }, '')
+    let last = null
+
+    function restoreNavigation() {
+      const entry = window.history.state?.clubhub
+      const snapshot = `${entry?.id || ''}:${window.location.href}`
+      if (snapshot === last) return
+      last = snapshot
+      const route = readClubPage(window.location.hash)
+      setClubPage(route)
+      setDiscoveryOpen(false)
+      if (route) {
+        if (entry?.key !== key) navigation.current('clubs', { section: 'discover' })
+        window.scrollTo(0, 0)
+        return
+      }
+
+      if (entry?.key === key) {
+        const origin = originViews.current.get(entry.id)
+        navigation.current(entry.nav, origin && entry.nav === 'clubs'
+          ? { ...entry.options, section: undefined } : entry.options)
+        if (origin?.discovery) setDiscoveryOpen(true)
+        if (origin?.search) setRestoreSearchKey(value => ({ revision: (value?.revision || 0) + 1, id: origin.search }))
+        requestAnimationFrame(() => {
+          if (origin?.discovery) {
+            const links = document.querySelectorAll('[role="dialog"][aria-label="Find clubs"] a')
+            Array.from(links).find(link => link.getAttribute('href') === origin.discovery)?.focus({ preventScroll: true })
+          } else if (!origin?.search && origin?.focus?.isConnected) {
+            origin.focus.focus({ preventScroll: true })
+          }
+          window.scrollTo(0, origin?.scrollY ?? 0)
+        })
+      } else {
+        const destination = readWorkspaceNavigation(window.location)
+        if (entry?.nav === 'availability' && destination.nav === 'overview') {
+          navigation.current('availability')
+        } else {
+          navigation.current(destination.nav, destination.options)
+        }
+      }
+    }
+
+    window.addEventListener('popstate', restoreNavigation)
+    window.addEventListener('hashchange', restoreNavigation)
+    return () => {
+      window.removeEventListener('popstate', restoreNavigation)
+      window.removeEventListener('hashchange', restoreNavigation)
+    }
+  }, [])
+
+  function openClubPage(route, source = {}) {
+    const href = clubPageHref(route.clubId, route.section, route.personId)
+    if (window.location.hash === href) return
+    const entry = window.history.state?.clubhub
+    if (!clubPage && entry?.key === workspaceHistory.current) {
+      originViews.current.set(entry.id, {
+        focus: source.focus || document.activeElement,
+        scrollY: window.scrollY,
+        search: source.search,
+        discovery: source.discovery,
+      })
+    }
+    window.history.pushState({ clubhub: {
+      key: workspaceHistory.current,
+      id: ++historySequence.current,
+      nav: activeNav,
+      depth: clubPage ? (entry?.depth || 0) + (entry?.depth ? 1 : 0) : 1,
+    } }, '', window.location.pathname + href)
+    setDiscoveryOpen(false)
+    setClubPage(route)
+    window.scrollTo(0, 0)
+  }
+
+  function handleNavigate(nav, { origin, ...navigationOptions } = {}) {
+    const { nav: nextNav, options } = normalizeWorkspaceNavigation(nav, navigationOptions)
+    if (nextNav === 'clubs' && options.clubId) {
+      openClubPage({
+        clubId: options.clubId,
+        section: options.clubSection || 'overview',
+        personId: options.personId,
+      }, origin)
+      return
+    }
+    if (clubPage || nextNav !== activeNav ||
+        (nextNav === 'calendar' && (options.calendarSection !== calendarSection || options.searchTarget || options.pollId))) {
+      window.history.pushState({ clubhub: {
+        key: workspaceHistory.current, id: ++historySequence.current, nav: nextNav, options,
+      } }, '', window.location.pathname)
+      window.scrollTo(0, 0)
+    }
+    setClubPage(null)
+    applyNavigation(nextNav, options)
+  }
+
+  function openBookedEvent(event, pollId) {
+    const entry = window.history.state?.clubhub
+    const pollOptions = { calendarSection: 'availability', pollId }
+    if (entry?.key === workspaceHistory.current && entry.nav === 'calendar' &&
+        entry.options?.calendarSection === 'availability' && !window.location.hash) {
+      window.history.replaceState({ clubhub: { ...entry, options: pollOptions } }, '')
+    } else {
+      window.history.pushState({ clubhub: {
+        key: workspaceHistory.current, id: ++historySequence.current, nav: 'calendar', options: pollOptions,
+      } }, '', window.location.pathname)
+    }
+    const displayEvent = formatScheduleItem(event)
+    const id = String(displayEvent.id)
+    bookedEventTargets.current.set(id, displayEvent)
+    handleNavigate('calendar', { view: 'month', date: displayEvent.startIso, searchTarget: { type: 'event', id, fromPoll: true } })
+  }
+
+  function openClubLink(route, focus) {
+    openClubPage(route, { focus })
+  }
+
+  function backFromClub() {
+    const depth = window.history.state?.clubhub?.depth
+    if (depth) window.history.go(-depth)
+    else handleNavigate('clubs', { section: 'discover' })
+  }
+
+  function selectSearchResult(type, item, origin) {
     const destination = workspaceSearchDestination(type, item)
-    if (destination) handleNavigate(destination.nav, destination.options)
+    if (destination) handleNavigate(destination.nav, {
+      ...destination.options, origin, ...(type === 'event' && { date: item.startIso }),
+    })
   }
 
   function openAnnouncement(item) {
@@ -1218,85 +1288,50 @@ function MainDashboard({
         categoryLabel: c.categoryLabel || catMeta.label,
         avatarBg: c.avatarBg || catMeta.gradient,
         joined: isJoined,
-        members: (c.members || 0) + (isJoined ? 1 : 0),
+        members: c.members || 0,
       }
     })
   }, [liveClubs, clubsData, joinedClubSet, joinedClubKeySet])
 
-  const joinedCount = joinedClubKeySet.size
+  const joinedCount = effectiveClubs.filter(club => club.joined).length
 
-  const effectiveSchedule = useMemo(() => {
-    const base = liveSchedule && liveSchedule.length > 0 ? liveSchedule : isDemo ? fallbackSchedule : []
-    const formattedLocal = localAddedEvents.map((e, i) => formatScheduleItem(e, i))
-    const seen = new Set()
-    const merged = []
+  const personalizedFeed = useMemo(() => mergeWorkspaceFeed(
+    workspaceFeed, { events: rawEvents, announcements: catalogAnnouncements },
+    joinedClubKeySet, subscriptions, localAddedEvents, isDemo,
+  ), [workspaceFeed, rawEvents, catalogAnnouncements, joinedClubKeySet, subscriptions, localAddedEvents, isDemo])
 
-    for (const item of [...formattedLocal, ...base]) {
-      if (removedEventIds.has(item.id) || seen.has(item.id)) continue
-      seen.add(item.id)
-      merged.push(item)
-    }
-    return merged
-  }, [liveSchedule, isDemo, localAddedEvents, removedEventIds])
+  const combinedRawEvents = useMemo(() =>
+    personalizedFeed.events.filter(event => !removedEventIds.has(String(event.id))),
+  [personalizedFeed.events, removedEventIds])
 
-  // Incoming calendar events require club membership — 0 joined clubs means 0 incoming events
   const memberScopedSchedule = useMemo(() => {
-    if (joinedClubKeySet.size === 0) return []
-    return effectiveSchedule.filter(ev => {
-      const cid = normalizeClubKey(ev.clubId)
-      if (ev.isCustom || ev.isBookedCollab) {
-        return !cid || joinedClubKeySet.has(cid)
-      }
-      return Boolean(cid && joinedClubKeySet.has(cid))
-    })
-  }, [effectiveSchedule, joinedClubKeySet])
+    const cutoff = Date.parse('2025-01-01T00:00:00Z')
+    const events = combinedRawEvents.filter(event => event.isCustom || /^collab_evt_/.test(event.id) || (
+      Date.parse(event.start) >= cutoff && event.kind !== 'deadline' && !/^(?:deadline|due)\s*:/i.test(event.title || '')
+    ))
+    if (isDemo && !rawEvents.length && !events.length) {
+      return mergePersonalFeed(fallbackSchedule, 'events', joinedClubKeySet, subscriptions)
+    }
+    const hub = hubDict
+    return events.map((e, i) => formatScheduleItem(e, i, hub))
+  }, [combinedRawEvents, hubDict, isDemo, rawEvents, joinedClubKeySet, subscriptions])
 
-  // Strictly upcoming events from joined clubs (never falling back to unjoined campus events)
-  const personalizedSchedule = useMemo(() => {
-    if (joinedClubKeySet.size === 0) return []
-    const now = new Date()
-    return memberScopedSchedule
-      .filter(ev => isEventUpcoming(ev, now))
-      .sort((a, b) => {
-        const aBooked = a.isBookedCollab ? 1 : 0
-        const bBooked = b.isBookedCollab ? 1 : 0
-        if (aBooked !== bBooked) return bBooked - aBooked
-        return new Date(a.startIso || 0).getTime() - new Date(b.startIso || 0).getTime()
-      })
-  }, [memberScopedSchedule, joinedClubKeySet])
+  const personalizedSchedule = useMemo(() =>
+    memberScopedSchedule.filter(event => isEventUpcoming(event)), [memberScopedSchedule])
 
-  // Incoming announcements & notifications strictly require membership in that club
   const personalizedAnnouncements = useMemo(() => {
     if (joinedClubKeySet.size === 0) return []
-    const scopedWorkspace = (Array.isArray(workspaceAnnouncements) ? workspaceAnnouncements : []).filter(
-      a => a?.clubId && joinedClubKeySet.has(normalizeClubKey(a.clubId))
-    )
-    const scopedLive = (Array.isArray(liveAnnouncements) ? liveAnnouncements : []).filter(
-      a => a?.clubId && joinedClubKeySet.has(normalizeClubKey(a.clubId))
-    )
-    return [...scopedWorkspace, ...scopedLive]
-  }, [workspaceAnnouncements, liveAnnouncements, joinedClubKeySet])
-  const recentAnnouncements = useMemo(() => personalizedAnnouncements.slice(0, 15), [personalizedAnnouncements])
+    return personalizedFeed.announcements.map(formatFeedAnnouncement)
+  }, [personalizedFeed.announcements, joinedClubKeySet])
+
   const selectedAnnouncement = searchTarget?.type === 'announcement'
     ? personalizedAnnouncements.find(item => announcementKey(item) === searchTarget.id)
     : null
 
-  const combinedRawEvents = useMemo(() => {
-    if (joinedClubKeySet.size === 0) return []
-    return [...localAddedEvents, ...rawEvents].filter(ev => {
-      if (!ev || removedEventIds.has(ev.id)) return false
-      const cid = normalizeClubKey(ev.clubId)
-      if (ev.isCustom || ev.isBookedCollab) {
-        return !cid || joinedClubKeySet.has(cid)
-      }
-      return Boolean(cid && joinedClubKeySet.has(cid))
-    })
-  }, [localAddedEvents, rawEvents, removedEventIds, joinedClubKeySet])
-
   function toggleJoinClub(clubId) {
     const targetId = String(clubId)
     const targetKey = normalizeClubKey(clubId)
-    if (!targetKey || membershipQueue.pending.has(targetKey)) return false
+    if (!targetKey || membershipQueue.pending.has(targetKey) || (!isDemo && !effectiveUser?.id)) return false
 
     const previousIds = joinedClubIdsRef.current
     const previousId = previousIds.find(id => normalizeClubKey(id) === targetKey)
@@ -1311,8 +1346,6 @@ function MainDashboard({
     }
     const emailKey = accountEmail ? `email:${accountEmail}` : null
     const storageKeys = [accountKey, emailKey]
-    saveStoredJoinedClubIds(storageKeys, nextIds)
-    if (!effectiveUser?.id) return true
 
     membershipQueue.pending.add(targetKey)
     return queueMembershipRequest(async () => {
@@ -1323,21 +1356,24 @@ function MainDashboard({
       const stillJoined = currentlyJoined && Array.isArray(result?.memberships) && result.memberships.some(
         membership => normalizeClubKey(membership.clubId || membership.club_id) === targetKey
       )
-      if (stillJoined || (!result?.ok && !(result?.offline && !currentlyJoined))) {
+      if (stillJoined || !result?.ok) {
         const current = joinedClubIdsRef.current
         const restored = currentlyJoined
           ? [...current, previousId]
           : current.filter(id => normalizeClubKey(id) !== targetKey)
         applyJoinedClubIds(restored)
-        saveStoredJoinedClubIds(storageKeys, restored)
         showToast(result?.error || (currentlyJoined ? 'Could not leave club.' : 'Could not join club.'), { type: 'error' })
         return false
       }
+      const stored = getStoredJoinedClubIds(accountKey).filter(id => normalizeClubKey(id) !== targetKey)
+      const confirmed = Array.isArray(result.memberships) ? membershipIds(result.memberships)
+        : currentlyJoined ? stored : [...stored, targetId]
+      saveStoredJoinedClubIds(storageKeys, confirmed)
       if (hasClerkKey && effectiveUser?.update) {
         await effectiveUser.update({
           unsafeMetadata: {
             ...(effectiveUser.unsafeMetadata || {}),
-            joinedClubIds: joinedClubIdsRef.current,
+            joinedClubIds: confirmed,
           },
         }).catch(() => {})
       }
@@ -1355,7 +1391,8 @@ function MainDashboard({
     if (!key || joinedClubIdsRef.current.some(id => normalizeClubKey(id) === key)) return
     const nextIds = [...joinedClubIdsRef.current, String(clubId)]
     applyJoinedClubIds(nextIds)
-    saveStoredJoinedClubIds([accountKey, accountEmail ? `email:${accountEmail}` : null], nextIds)
+    const stored = getStoredJoinedClubIds(accountKey)
+    saveStoredJoinedClubIds([accountKey, accountEmail ? `email:${accountEmail}` : null], [...stored, String(clubId)])
     loadWorkspaceState().catch(() => {})
   }
 
@@ -1364,7 +1401,7 @@ function MainDashboard({
       const next = { ...prev, [eventId]: isGoing }
       if (!isDemo) {
         try {
-          localStorage.setItem(RSVP_STORAGE_KEY, JSON.stringify(next))
+          localData.write(RSVP_STORAGE_KEY, next)
         } catch {
           // Ignore storage errors
         }
@@ -1376,33 +1413,14 @@ function MainDashboard({
     })
   }
 
-  async function handleAddCalendarEvent(eventPayload) {
-    const id = eventPayload.id || `custom_evt_${Date.now()}`
-    if (isDemo) {
-      setLocalAddedEvents(prev => [{ ...eventPayload, id, isCustom: true }, ...prev])
-      return
-    }
-    const created = await createEvent({ ...eventPayload, id })
-    if (created && created.id) {
-      await loadBackendData()
-    } else {
-      setLocalAddedEvents(prev => [{ ...eventPayload, id, isCustom: true }, ...prev])
-    }
+  function handleAddCalendarEvent(eventPayload) {
+    const id = eventPayload.id || `custom_evt_${crypto.randomUUID()}`
+    setLocalAddedEvents(prev => [{ ...eventPayload, id, isCustom: true }, ...prev])
   }
 
-  async function handleDeleteCalendarEvent(eventId) {
-    if (isDemo) {
-      setRemovedEventIds(prev => new Set(prev).add(eventId))
-      setLocalAddedEvents(prev => prev.filter(e => e.id !== eventId))
-      showToast('Removed event from calendar.', { type: 'info' })
-      return
-    }
-    const res = await deleteEvent(eventId)
-    setRemovedEventIds(prev => new Set(prev).add(eventId))
+  function handleDeleteCalendarEvent(eventId) {
+    setRemovedEventIds(prev => new Set(prev).add(String(eventId)))
     setLocalAddedEvents(prev => prev.filter(e => e.id !== eventId))
-    if (res && res.deleted) {
-      await loadBackendData()
-    }
     showToast('Removed event from calendar.', { type: 'info' })
   }
 
@@ -1416,20 +1434,13 @@ function MainDashboard({
   }
 
   function handleRemoveLocalCollabEvent(eventId) {
+    bookedEventTargets.current.delete(String(eventId))
     setRemovedEventIds(prev => new Set(prev).add(eventId))
     setLocalAddedEvents(prev => prev.filter(e => e.id !== eventId))
   }
 
-  const baseLinksCount = useMemo(() => {
-    if (!liveLinks) return linksCount
-    if (joinedClubSet.size === 0) return liveLinks.length
-    const matchedCount = liveLinks.filter(
-      l => l.clubId && joinedClubSet.has(String(l.clubId))
-    ).length
-    return matchedCount > 0 ? matchedCount : liveLinks.length
-  }, [liveLinks, linksCount, joinedClubSet])
-
-  const totalLinksCount = baseLinksCount + localAddedLinks.length
+  const totalLinksCount = useMemo(() => countDefaultResources(liveLinks, localAddedLinks, effectiveClubs),
+    [liveLinks, localAddedLinks, effectiveClubs])
 
   const effectiveStats = useMemo(() => {
     if (!liveStats) return null
@@ -1440,12 +1451,13 @@ function MainDashboard({
       if (s.label === 'Upcoming Events') {
         return { ...s, value: personalizedSchedule.length }
       }
+      if (s.label === 'Group Polls') return { ...s, value: activePollCount }
       if (s.label === 'Shared Links') {
         return { ...s, value: totalLinksCount }
       }
       return s
     })
-  }, [liveStats, joinedCount, personalizedSchedule.length, totalLinksCount])
+  }, [liveStats, joinedCount, personalizedSchedule.length, totalLinksCount, activePollCount])
 
   function handleAddLocalLink(linkObj) {
     setLocalAddedLinks(prev => [linkObj, ...prev])
@@ -1465,6 +1477,7 @@ function MainDashboard({
     setPageFilters({})
     setSearchTarget(null)
     setDiscoveryOpen(false)
+    setFavoriteClubIds([])
     if (isDemo) {
       const freshCount = randomDemoClubCount()
       demoTargetCountRef.current = freshCount
@@ -1482,21 +1495,25 @@ function MainDashboard({
       setLocalAddedLinks([])
       setPinnedLinkOverrides({})
       setLocalClubPosts([])
+      setSubscriptions({})
+      onUpdateSettings({ dashboardLayout: normalizeDashboardLayout() })
+      bookedEventTargets.current.clear()
       setResetGeneration(g => g + 1)
       showToast('Reset demo workspace with a fresh random sample of clubs.', { type: 'info' })
       return
     }
 
     const emailKey = accountEmail ? `email:${accountEmail}` : null
+    onUpdateSettings({ dashboardLayout: normalizeDashboardLayout() })
     try {
-      localStorage.removeItem(RSVP_STORAGE_KEY)
+      localData.write(RSVP_STORAGE_KEY, {})
       localStorage.removeItem('clubhub_availability_user_slots_v2')
       localStorage.removeItem('clubhub_custom_roster_v1')
-      localStorage.removeItem(LOCAL_ADDED_EVENTS_KEY)
-      localStorage.removeItem(REMOVED_EVENT_IDS_KEY)
-      localStorage.removeItem(LOCAL_ADDED_LINKS_KEY)
-      localStorage.removeItem(PINNED_LINK_OVERRIDES_KEY)
-      localStorage.removeItem(LOCAL_CLUB_POSTS_KEY)
+      localData.write(LOCAL_ADDED_EVENTS_KEY, [])
+      localData.write(REMOVED_EVENT_IDS_KEY, [])
+      localData.write(LOCAL_ADDED_LINKS_KEY, [])
+      localData.write(PINNED_LINK_OVERRIDES_KEY, {})
+      localData.write(LOCAL_CLUB_POSTS_KEY, [])
       localStorage.removeItem('clubhub_custom_polls_v1')
       localStorage.removeItem(ACTIVE_NAV_STORAGE_KEY)
       localStorage.removeItem(SENT_TASK_REMINDERS_LEDGER_KEY)
@@ -1513,12 +1530,12 @@ function MainDashboard({
     setLocalAddedLinks([])
     setPinnedLinkOverrides({})
     setLocalClubPosts([])
+    bookedEventTargets.current.clear()
     setResetGeneration(g => g + 1)
     showToast('Reset local customizations to clean defaults.', { type: 'info' })
   }
 
-  const [discoveryOpen, setDiscoveryOpen] = useState(false)
-  const publicPeople = useMemo(() => getPublicDirectoryOfficers(hubDict), [hubDict])
+  const publicPeople = useMemo(() => getPublicDirectoryPeople(hubDict), [hubDict])
   const searchSources = useMemo(() => ({
     clubs: effectiveClubs,
     memberEvents: memberScopedSchedule,
@@ -1526,10 +1543,6 @@ function MainDashboard({
     localResources: localAddedLinks,
     publicPeople,
   }), [effectiveClubs, memberScopedSchedule, liveLinks, localAddedLinks, publicPeople])
-
-  const greeting = userSettings?.displayName?.trim().split(/\s+/)[0] ||
-    effectiveUser?.firstName || effectiveUser?.fullName?.split(/\s+/)[0] ||
-    effectiveUser?.email?.split('@')[0] || (isDemo ? 'Guest' : 'Student')
 
   const userDisplayName =
     userSettings?.displayName?.trim() ||
@@ -1544,6 +1557,12 @@ function MainDashboard({
     [userSettings?.calendarSync]
   )
 
+  const syncAccountActive = useRef(false)
+  useLayoutEffect(() => {
+    syncAccountActive.current = true
+    return () => { syncAccountActive.current = false }
+  }, [])
+
   const [syncToken, setSyncToken] = useState(() => getOrCreateCalendarSyncToken(accountKey))
   const [feedState, setFeedState] = useState({
     mode: 'static',
@@ -1556,6 +1575,8 @@ function MainDashboard({
   const [googleSyncBusy, setGoogleSyncBusy] = useState(false)
   const [googleClientIdVersion, setGoogleClientIdVersion] = useState(0)
   const googleTokenRef = useRef(null)
+  const googleSyncQueue = useRef(Promise.resolve())
+  const calendarProfileQueue = useRef(Promise.resolve())
 
   const hasGoogleClientId = useMemo(
     () => Boolean(getEffectiveGoogleClientId()),
@@ -1589,11 +1610,12 @@ function MainDashboard({
     () =>
       filterEventsForCalendarSync(memberScopedSchedule, {
         joinedClubIds,
+        subscriptions,
         rsvpIds: goingEventIds,
         rsvpMap,
         settings: calSyncSettings,
       }),
-    [memberScopedSchedule, joinedClubIds, goingEventIds, rsvpMap, calSyncSettings]
+    [memberScopedSchedule, joinedClubIds, subscriptions, goingEventIds, rsvpMap, calSyncSettings]
   )
 
   const feedFallbackEvents = useMemo(
@@ -1609,6 +1631,9 @@ function MainDashboard({
         location: ev.location || 'Campus / TBD',
         permalink: ev.permalink || null,
         isCustom: Boolean(ev.isCustom),
+        important: ev.important,
+        source: ev.source,
+        visibility: ev.visibility,
         isBookedCollab: Boolean(ev.isBookedCollab),
       })),
     [memberScopedSchedule]
@@ -1617,17 +1642,22 @@ function MainDashboard({
   const flushCalendarFeedProfile = useCallback(
     async (overrideToken = null) => {
       const activeToken = overrideToken || syncToken
-      if (!activeToken) return { ok: false, mode: 'static', feedHttpUrl: '', feedWebcalUrl: '' }
-      const res = await syncCalendarFeedProfile(activeToken, {
-        accountKey,
-        displayName: userDisplayName,
-        joinedClubIds,
-        rsvpIds: goingEventIds,
-        customEvents: localAddedEvents,
-        fallbackEvents: feedFallbackEvents,
-        removedEventIds: Array.from(removedEventIds),
-        settings: calSyncSettings,
-      })
+      if (!activeToken || isDemo || !feedReady) return { ok: false, mode: 'static', feedHttpUrl: '', feedWebcalUrl: '' }
+      const request = calendarProfileQueue.current.then(() => syncAccountActive.current
+        ? syncCalendarFeedProfile(activeToken, {
+          accountKey,
+          displayName: userDisplayName,
+          joinedClubIds,
+          subscriptions,
+          rsvpIds: goingEventIds,
+          customEvents: localAddedEvents,
+          fallbackEvents: feedFallbackEvents,
+          removedEventIds: Array.from(removedEventIds),
+          settings: calSyncSettings,
+        }) : null)
+      calendarProfileQueue.current = request.catch(() => {})
+      const res = await request
+      if (!res || !syncAccountActive.current) return { ok: false, mode: 'static', feedHttpUrl: '', feedWebcalUrl: '' }
       const nextMode = res.mode || 'static'
       const nextHttpUrl = res.feedHttpUrl || ''
       const nextWebcalUrl = res.feedWebcalUrl || ''
@@ -1648,7 +1678,10 @@ function MainDashboard({
       syncToken,
       accountKey,
       userDisplayName,
+      isDemo,
+      feedReady,
       joinedClubIds,
+      subscriptions,
       goingEventIds,
       localAddedEvents,
       feedFallbackEvents,
@@ -1760,6 +1793,7 @@ function MainDashboard({
         if (!silent) handleIntegrateGoogle()
         return
       }
+      if (!feedReady && !isDemo) return
       setGoogleSyncBusy(true)
       try {
         let tokenData = googleTokenRef.current
@@ -1772,26 +1806,31 @@ function MainDashboard({
           googleTokenRef.current = tokenData
         }
 
-        const storedMeta = getStoredGoogleCalSyncMeta(accountKey)
-        const syncRes = await pushEventsToGoogleCalendar({
-          accessToken: tokenData.accessToken,
-          events: syncedCalendarEvents,
-          settings: calSyncSettings,
-          joinedCount,
-          storedCalendarId: storedMeta?.calendarId || null,
+        const sync = googleSyncQueue.current.then(async () => {
+          if (!syncAccountActive.current) return null
+          const storedMeta = getStoredGoogleCalSyncMeta(accountKey)
+          const result = await pushEventsToGoogleCalendar({
+            accessToken: tokenData.accessToken,
+            events: syncedCalendarEvents,
+            settings: calSyncSettings,
+            joinedCount,
+            storedCalendarId: storedMeta?.calendarId || null,
+          })
+          const nextMeta = {
+            connected: true,
+            calendarId: result.calendarId,
+            calendarTitle: result.calendarTitle,
+            lastSyncedAt: result.syncedAt,
+            syncedCount: result.syncedCount,
+          }
+          saveStoredGoogleCalSyncMeta(accountKey, nextMeta)
+          setGoogleLiveMeta(nextMeta)
+          return result
         })
+        googleSyncQueue.current = sync.catch(() => {})
+        const syncRes = await sync
 
-        const nextMeta = {
-          connected: true,
-          calendarId: syncRes.calendarId,
-          calendarTitle: syncRes.calendarTitle,
-          lastSyncedAt: syncRes.syncedAt,
-          syncedCount: syncRes.syncedCount,
-        }
-        saveStoredGoogleCalSyncMeta(accountKey, nextMeta)
-        setGoogleLiveMeta(nextMeta)
-
-        if (!silent) {
+        if (!silent && syncRes && syncAccountActive.current) {
           showToast(
             `Synced ${syncRes.syncedCount} ${
               syncRes.syncedCount === 1 ? 'event' : 'events'
@@ -1818,6 +1857,8 @@ function MainDashboard({
     },
     [
       accountKey,
+      feedReady,
+      isDemo,
       syncedCalendarEvents,
       calSyncSettings,
       joinedCount,
@@ -1829,6 +1870,7 @@ function MainDashboard({
   // Auto-push club membership, RSVP, and setting changes to connected Google Calendar in the background
   useEffect(() => {
     if (
+      !feedReady ||
       !googleLiveMeta?.connected ||
       !calSyncSettings.autoSync ||
       !googleTokenRef.current?.accessToken
@@ -1840,6 +1882,7 @@ function MainDashboard({
     }, 750)
     return () => clearTimeout(timer)
   }, [
+    feedReady,
     googleLiveMeta?.connected,
     calSyncSettings.autoSync,
     syncedCalendarEvents,
@@ -1920,26 +1963,122 @@ function MainDashboard({
     ]
   )
 
-  const visibleOverviewUpcomingCount = useMemo(() => {
-    if (!calSyncSettings.inAppRsvpOnly) return personalizedSchedule.length
-    return personalizedSchedule.filter(ev =>
-      rsvpMap[ev.id] !== undefined ? Boolean(rsvpMap[ev.id]) : Boolean(ev.rsvp)
-    ).length
+  const overviewSchedule = useMemo(() => {
+    if (!calSyncSettings.inAppRsvpOnly) return personalizedSchedule
+    return personalizedSchedule.filter(ev => rsvpMap[ev.id] !== undefined ? rsvpMap[ev.id] : ev.rsvp)
   }, [calSyncSettings.inAppRsvpOnly, personalizedSchedule, rsvpMap])
+  const visibleOverviewUpcomingCount = overviewSchedule.length
+
+  const dashboardLayout = normalizeDashboardLayout(userSettings?.dashboardLayout)
+  const useDefaultOrder = isDefaultDashboardOrder(dashboardLayout.sections)
+  const { meeting: nextMeeting, upcoming } = useMemo(() => splitDashboardSchedule(overviewSchedule), [overviewSchedule])
+  function openAllClubs() {
+    handleNavigate('clubs', { section: 'discover', searchQuery: '' })
+  }
+  const subscriptionForClub = id => {
+    const key = normalizeClubKey(id)
+    return Object.hasOwn(subscriptions, key) ? subscriptions[key] : DEFAULT_CLUB_SUBSCRIPTION
+  }
+  const dashboardCalendarProps = {
+    clubs: effectiveClubs, joinedCount, userSettings, rsvpMap,
+    onBrowseClubs: openAllClubs,
+    onOpenDate: date => handleNavigate('calendar', { view: 'month', date }),
+    onOpenEvent: event => handleNavigate('calendar', {
+      view: 'month', date: event.dateKey || calendarEventDate(event),
+      searchTarget: { type: 'event', id: String(event.id) },
+    }),
+  }
+  const meetingCard = <DashboardNextEvent meeting={nextMeeting} loading={!catalogLoaded}
+    expanded={Boolean(nextMeeting && expandedMeetingId === nextMeeting.id)}
+    onToggle={() => setExpandedMeetingId(id => id === nextMeeting.id ? null : nextMeeting.id)}
+    isGoing={Boolean(nextMeeting && (rsvpMap[nextMeeting.id] ?? nextMeeting.rsvp))}
+    onRsvp={handleToggleRsvp} onOpenEvent={dashboardCalendarProps.onOpenEvent}
+    use24h={userSettings?.timeFormat === '24h'} />
+  const scheduleProps = {
+    events: upcoming, use24h: userSettings?.timeFormat === '24h',
+    hasJoinedClubs: joinedCount > 0, hasFeaturedMeeting: Boolean(nextMeeting), loading: !catalogLoaded,
+    inAppRsvpOnly: calSyncSettings.inAppRsvpOnly,
+    onOpenCalendar: () => handleNavigate('calendar'),
+    onOpenEvent: dashboardCalendarProps.onOpenEvent, onBrowseClubs: openAllClubs,
+  }
+  const dashboardWidgets = activeNav === 'overview' ? {
+    summary: <StatCards items={effectiveStats?.map(item => item.label === 'Upcoming Events'
+      ? { ...item, value: visibleOverviewUpcomingCount } : item)}
+      joinedCount={joinedCount} eventsCount={visibleOverviewUpcomingCount} linksCount={totalLinksCount} pollsCount={activePollCount}
+      onNav={(target, options) => handleNavigate(target, target === 'clubs' ? { section: 'myclubs' } : options)} />,
+    schedule: <DashboardSchedule {...scheduleProps} featured={meetingCard} />,
+    announcements: <Announcements items={personalizedAnnouncements} onOpenAnnouncement={openAnnouncement}
+      joinedCount={joinedCount} userSettings={userSettings} onNav={handleNavigate}
+      onBrowseClubs={() => handleNavigate('clubs', { section: 'discover' })} />,
+    clubs: <ClubsHub compact user={effectiveUser} isDemo={isDemo} items={effectiveClubs} clubsData={clubsData}
+      hubDict={hubDict} userSettings={userSettings} onOpenClub={openClubLink} onNotify={showToast}
+      favoriteClubIds={favoriteClubIds} onBrowseClubs={openAllClubs}
+      onManageStars={() => handleNavigate('tasks')}
+      onViewJoined={() => handleNavigate('clubs', { section: 'myclubs' })} />,
+    resources: <LinksResources compact isDemo={isDemo} items={liveLinks} clubs={effectiveClubs} userSettings={userSettings}
+      localAdded={localAddedLinks} pinnedOverrides={pinnedLinkOverrides} onTogglePinOverride={handleTogglePinOverride}
+      onOpenResources={() => handleNavigate('links')} onNotify={showToast} />,
+    miniCalendar: <CalendarView compact miniCalendar items={memberScopedSchedule} {...dashboardCalendarProps} />,
+  } : {}
+
+  const clubId = clubPage?.clubId
+  const profileClub = clubId ? effectiveClubs.find(club => String(club.id) === clubId) : null
+  const profileRecord = profileClub ? hubDict[profileClub.id] : null
+  const profileEvents = useMemo(() => {
+    if (!profileClub) return []
+    const workspaceEvents = profileClub.joined
+      ? (workspaceFeed?.workspaceEvents || []).filter(event => event.source === 'workspace' && normalizeClubKey(event.clubId) === normalizeClubKey(profileClub.id))
+      : []
+    return [...(profileRecord?.events || []).filter(isPublicRecord), ...workspaceEvents]
+      .filter(event => !event.cancelled && event.id && event.start && isEventUpcoming(event) &&
+        !removedEventIds.has(event.id) && event.kind !== 'deadline')
+      .sort((a, b) => new Date(a.start) - new Date(b.start))
+      .map((event, index) => ({
+        ...formatScheduleItem(event, index, hubDict),
+        kind: event.kind,
+        location: event.location ? cleanText(event.location) : '',
+      }))
+  }, [profileClub, profileRecord, removedEventIds, hubDict, workspaceFeed])
+  const profileAnnouncements = useMemo(() => {
+    if (!profileClub) return []
+    const notices = profileClub.joined ? (workspaceFeed?.workspaceAnnouncements || [])
+      .filter(item => normalizeClubKey(item.clubId) === normalizeClubKey(profileClub.id)) : []
+    return [...(profileRecord?.announcements || []).filter(isPublicRecord), ...notices]
+      .sort((a, b) => Date.parse(b.postedAt || b.createdAt) - Date.parse(a.postedAt || a.createdAt))
+  }, [profileClub, profileRecord, workspaceFeed])
+  const profilePeople = useMemo(() => publicPeople.filter(person => person.clubId === clubId), [publicPeople, clubId])
+  const profilePosts = useMemo(() => {
+    if (!profileClub) return []
+    const local = profileClub.joined ? localClubPosts.filter(post => post.clubId === clubId) : []
+    return [...local, ...(profileRecord?.posts || [])]
+      .sort((a, b) => new Date(b.postedAt || 0) - new Date(a.postedAt || 0))
+  }, [clubId, profileClub, profileRecord, localClubPosts])
+  const profileResources = useMemo(() => (liveLinks || []).filter(link =>
+    clubId && String(link.clubId) === clubId && isPublicRecord(link) &&
+    !['email', 'discord', 'instagram'].includes(link.kind)
+  ), [clubId, liveLinks])
+
+  const clubTitle = clubPage ? (profileClub ? cleanText(profileClub.name) : catalogLoaded ? 'Club unavailable' : 'Loading club…') : ''
 
   const titleInputsRef = useRef({
     activeNav,
+    calendarSection,
     searchQuery,
     upcomingCount: visibleOverviewUpcomingCount,
     joinedCount,
     inAppRsvpOnly: calSyncSettings.inAppRsvpOnly,
+    clubTitle,
+    clubSection: clubPage?.section,
   })
   titleInputsRef.current = {
     activeNav,
+    calendarSection,
     searchQuery,
     upcomingCount: visibleOverviewUpcomingCount,
     joinedCount,
     inAppRsvpOnly: calSyncSettings.inAppRsvpOnly,
+    clubTitle,
+    clubSection: clubPage?.section,
   }
 
   const handlePageContextChange = useCallback(nextSubContext => {
@@ -1948,11 +2087,14 @@ function MainDashboard({
     const cur = titleInputsRef.current
     document.title = buildDashboardPageTitle({
       activeNav: cur.activeNav,
+      calendarSection: cur.calendarSection,
       subContext: nextSubContext,
       searchQuery: cur.searchQuery,
       upcomingCount: cur.upcomingCount,
       joinedCount: cur.joinedCount,
       inAppRsvpOnly: cur.inAppRsvpOnly,
+      clubTitle: cur.clubTitle,
+      clubSection: cur.clubSection,
     })
   }, [])
 
@@ -1961,18 +2103,24 @@ function MainDashboard({
     if (typeof document === 'undefined') return
     document.title = buildDashboardPageTitle({
       activeNav,
+      calendarSection,
       subContext: pageSubContextRef.current,
       searchQuery,
       upcomingCount: visibleOverviewUpcomingCount,
       joinedCount,
       inAppRsvpOnly: calSyncSettings.inAppRsvpOnly,
+      clubTitle,
+      clubSection: clubPage?.section,
     })
   }, [
     activeNav,
     searchQuery,
     visibleOverviewUpcomingCount,
+    calendarSection,
     joinedCount,
     calSyncSettings.inAppRsvpOnly,
+    clubTitle,
+    clubPage?.section,
   ])
 
   return (
@@ -1981,232 +2129,86 @@ function MainDashboard({
       <ToastViewport toast={toast} onDismiss={() => setToast(null)} />
 
       {/* Fixed Left Sidebar (Desktop) & Bottom Bar (Mobile) */}
-      <Sidebar
-        activeNav={activeNav}
-        onNav={handleNavigate}
-        dark={dark}
-        onToggleDark={toggleDark}
-        user={effectiveUser}
-        userSettings={userSettings}
-        isDemo={isDemo}
-        onExitDemo={onExitDemo}
-        onSignOut={onSignOut}
-      />
+      <Sidebar activeNav={visibleNav}
+        onNav={target => handleNavigate(target, target === 'calendar' ? { useCalendarPreference: true } : undefined)} />
 
-      <Header key={`${accountKey}_${resetGeneration}`}
+      <Header key={`header_${accountKey}_${resetGeneration}`}
         searchSources={searchSources}
         onSearchSelect={selectSearchResult}
-        activeNav={activeNav}
+        restoreSearchKey={restoreSearchKey}
+        activeNav={visibleNav}
         onNav={handleNavigate}
-        dark={dark}
-        onToggleDark={toggleDark}
         user={effectiveUser}
         userSettings={userSettings}
         isDemo={isDemo}
         onExitDemo={onExitDemo}
         onSignOut={onSignOut}
-        announcements={recentAnnouncements}
+        announcements={personalizedAnnouncements}
         onOpenAnnouncement={openAnnouncement}
         joinedCount={joinedCount}
       />
 
-      <ClubDiscoveryDialog key={`${accountKey}_${resetGeneration}`}
+      <ClubDiscoveryDialog key={`discovery_${accountKey}_${resetGeneration}`}
         open={discoveryOpen} onClose={() => setDiscoveryOpen(false)}
         clubs={effectiveClubs} events={memberScopedSchedule}
         userMajor={userSettings?.major}
-        onViewClub={club => {
-          setDiscoveryOpen(false)
-          selectSearchResult('club', club)
-        }}
+        onViewClub={(route, focus) => openClubPage(route, { discovery: focus?.getAttribute('href') })}
         onViewEvent={event => {
           setDiscoveryOpen(false)
           selectSearchResult('event', event)
-        }}
-        onJoinClub={async club => {
-          if (await toggleJoinClub(club.id) !== false) showToast(`Joined ${cleanText(club.name)}!`)
         }}
       />
 
       <main className="workspace-main w-full min-w-0 lg:pl-[var(--sidebar-width)]">
         <div className="app-content page-stack max-w-[var(--content-max-width)] mx-auto">
-          <div key={`${activeNav}_${resetGeneration}`} className="view-enter page-stack">
+          {clubPage && <div className="view-enter page-stack">
+            <ClubPage key={clubPage.clubId} route={clubPage} club={profileClub}
+              loading={!catalogLoaded} record={profileRecord} events={profileEvents} posts={profilePosts}
+              resources={profileResources} publishedPeople={profilePeople} user={effectiveUser}
+              announcements={profileAnnouncements} onDismissNotice={() => setSearchTarget(null)}
+              selectedNoticeId={searchTarget?.type === 'announcement' ? searchTarget.id : ''}
+              subscription={subscriptionForClub(profileClub?.id)}
+              subscriptionReady={isDemo || Boolean(workspaceFeed)}
+              subscriptionLoadError={workspaceFeedError} subscriptionBrowserOnly={workspaceFeed?.subscriptionsBrowserOnly} onReloadSubscriptions={reloadFeed}
+              onSaveSubscription={saveSubscription}
+              canPublishEvent={workspaceFeed?.boardClubIds?.includes(normalizeClubKey(profileClub?.id))}
+
+              use24h={userSettings?.timeFormat === '24h'}
+              onOpen={openClubLink} onBack={backFromClub} onMembershipChange={toggleJoinClub}
+              onMembershipConfirmed={rememberConfirmedMembership}
+              onEvent={event => handleNavigate('calendar', { searchTarget: { type: 'event', id: String(event.id), publicEvent: event } })}
+              onTaskBoard={id => handleNavigate('tasks', { clubId: id })}
+              onResource={resource => selectSearchResult('resource', resource)}
+              onRefreshAnnouncements={loadWorkspaceState} onNotify={showToast}
+            />
+          </div>}
+          <div hidden={Boolean(clubPage)}>
+          <div key={`${activeNav}_${resetGeneration}`} className={activeNav === 'overview' ? 'page-stack' : 'view-enter page-stack'}>
           {/* ── 1. OVERVIEW ── */}
           {activeNav === 'overview' && (
-            <div className="page-stack">
-              <PageToolbar
-                title={`Welcome, ${greeting}`}
-                actions={<FindClubsButton onClick={() => setDiscoveryOpen(true)} />}
-              />
-
-              <StatCards
-                items={effectiveStats}
-                joinedCount={joinedCount}
-                eventsCount={visibleOverviewUpcomingCount}
-                linksCount={totalLinksCount}
-                onNav={target =>
-                  target === 'clubs' && joinedCount === 0
-                    ? handleNavigate('clubs', { section: 'discover' })
-                    : handleNavigate(target)
-                }
-              />
-
-              {joinedCount === 0 && (
-                <Card className="section-pad flex flex-wrap items-center justify-between gap-2">
-                  <p className="text-sm text-[var(--text-muted)]">
-                    Join a club to see its events and announcements here.
-                  </p>
-                  <Button onClick={() => handleNavigate('clubs', { section: 'discover' })}>
-                    Browse clubs
-                  </Button>
-                </Card>
-              )}
-
-              <div className="grid min-w-0 gap-[var(--section-gap)] xl:grid-cols-[minmax(0,5fr)_minmax(0,3fr)] items-start">
-                <CalendarView
-                  compact={true}
-                  items={personalizedSchedule}
-                  clubs={effectiveClubs}
-                  joinedCount={joinedCount}
-                  userSettings={userSettings}
-                  onUpdateSettings={onUpdateSettings}
-                  calendarIntegration={calendarIntegration}
-                  onPageContextChange={handlePageContextChange}
-                  rsvpMap={rsvpMap}
-                  onToggleRsvp={handleToggleRsvp}
-                  onDeleteEvent={handleDeleteCalendarEvent}
-                  onOpenCalendar={() => handleNavigate('calendar', { view: 'month' })}
-                  onNotify={showToast}
-                />
-                <Announcements
-                  items={recentAnnouncements}
-                  onOpenAnnouncement={openAnnouncement}
-                  joinedCount={joinedCount}
-                  userSettings={userSettings}
-                  onNav={handleNavigate}
-                />
-              </div>
-
-              <div className="flex flex-wrap items-center gap-x-3">
-                <Button
-                  variant="text"
-                  size="sm"
-                  trailingIcon={<ArrowRight size={14} />}
-                  onClick={() => handleNavigate('availability')}
-                >
-                  Find a meeting time
-                </Button>
-              </div>
-
-              <ClubsHub
-                compact={true}
-                user={effectiveUser}
-                isDemo={isDemo}
-                items={effectiveClubs}
-                clubsData={clubsData}
-                hubDict={hubDict}
-                userSettings={userSettings}
-                onToggleJoin={toggleJoinClub}
-                onOpenClubs={opts => handleNavigate('clubs', opts)}
-                onNotify={showToast}
-              />
-              <LinksResources
-                compact
-                isDemo={isDemo}
-                items={liveLinks}
-                clubs={effectiveClubs}
-                userSettings={userSettings}
-                localAdded={localAddedLinks}
-                pinnedOverrides={pinnedLinkOverrides}
-                onTogglePinOverride={handleTogglePinOverride}
-                onOpenResources={() => handleNavigate('links')}
-                onNotify={showToast}
-              />
+            <div className="dashboard-overview">
+              <PageToolbar title="Overview" actions={<>
+                {!dashboardLayout.sections.includes('clubs') && (
+                  <Button size="sm" variant="tonal" trailingIcon={<ArrowRight aria-hidden="true" size={15} />}
+                    onClick={openAllClubs}>All clubs</Button>
+                )}
+                <Button size="sm" variant="outlined-neutral" onClick={() => setEditingDashboard(true)}>Customize</Button>
+              </>} />
+              <DashboardGrid sections={dashboardLayout.sections} widgets={dashboardWidgets}
+                mobileSchedule={useDefaultOrder ? {
+                  meeting: <div className="dashboard-meeting-card">{meetingCard}</div>,
+                  upcoming: <DashboardSchedule {...scheduleProps} />,
+                } : null} />
+              {editingDashboard && !clubPage && <DashboardEditor sections={dashboardLayout.sections}
+                onClose={() => setEditingDashboard(false)}
+                onSave={dashboardLayout => {
+                  onUpdateSettings({ dashboardLayout })
+                  setEditingDashboard(false)
+                }} />}
             </div>
           )}
 
-          {/* ── 2. CALENDAR ── */}
-          {activeNav === 'calendar' && (
-            <CalendarView
-              key={`cal_${resetGeneration}`}
-              items={memberScopedSchedule}
-              clubs={effectiveClubs}
-              joinedCount={joinedCount}
-              initialView={calendarInitialView}
-              lastSelectedView={calendarSelectedView}
-              onSelectView={setCalendarSelectedView}
-              userSettings={userSettings}
-              onUpdateSettings={onUpdateSettings}
-              calendarIntegration={calendarIntegration}
-              onPageContextChange={handlePageContextChange}
-              searchQuery={pageFilters.calendar || ''}
-              onSearchChange={value => setPageFilter('calendar', value)}
-              searchTarget={searchTarget}
-              onDismissSearchTarget={() => setSearchTarget(null)}
-              rsvpMap={rsvpMap}
-              onToggleRsvp={handleToggleRsvp}
-              onAddEvent={handleAddCalendarEvent}
-              onDeleteEvent={handleDeleteCalendarEvent}
-              onBrowseClubs={() => handleNavigate('clubs', { section: 'discover' })}
-              onNotify={showToast}
-            />
-          )}
-
-          {/* ── 3. AVAILABILITY ── */}
-          {activeNav === 'availability' && (
-            <AvailabilityView
-              key={`avail_${resetGeneration}`}
-              user={effectiveUser}
-              accountKey={accountKey}
-              isDemo={isDemo}
-              clubs={effectiveClubs}
-              userSettings={userSettings}
-              events={combinedRawEvents}
-              onEventBooked={loadBackendData}
-              onAddLocalEvent={handleAddLocalCollabEvent}
-              onRemoveLocalEvent={handleRemoveLocalCollabEvent}
-              onOpenCalendar={() => handleNavigate('calendar')}
-              onOpenSettings={() => handleNavigate('settings', { section: 'integrations' })}
-              onPageContextChange={handlePageContextChange}
-              onNotify={showToast}
-            />
-          )}
-
           {activeNav === 'settings' && <PageToolbar title="Settings" />}
-
-          {/* ── 4. CLUBS & COMMUNITY ── */}
-          {activeNav === 'clubs' && (
-            <ClubsHub
-              key={`clubs_${resetGeneration}`}
-              user={effectiveUser}
-              accountKey={accountKey}
-              isDemo={isDemo}
-              items={effectiveClubs}
-              clubsData={clubsData}
-              hubDict={hubDict}
-              events={memberScopedSchedule}
-              calendarIntegration={calendarIntegration}
-              initialSection={clubsInitialSection}
-              initialRbacClubId={clubsInitialRbacClubId}
-              userSettings={userSettings}
-              onToggleJoin={toggleJoinClub}
-              searchQuery={pageFilters.clubs || ''}
-              onSearchChange={value => setPageFilter('clubs', value)}
-              searchTarget={searchTarget}
-              publicPeople={publicPeople}
-              selectedAnnouncement={selectedAnnouncement}
-              onFindClubs={() => setDiscoveryOpen(true)}
-              onMembershipConfirmed={rememberConfirmedMembership}
-              onDismissSearchTarget={() => setSearchTarget(null)}
-              onRefresh={loadBackendData}
-              onRefreshAnnouncements={loadWorkspaceState}
-              onOpenTasks={cid => handleNavigate('tasks', { clubId: cid })}
-              onOpenSettings={() => handleNavigate('settings', { section: 'integrations' })}
-              localPosts={localClubPosts}
-              onAddLocalPost={handleAddLocalClubPost}
-              onPageContextChange={handlePageContextChange}
-              onNotify={showToast}
-            />
-          )}
 
           {/* ── 4B. MONDAY.COM-STYLE CLUB TASK BOARD ── */}
           {activeNav === 'tasks' && (
@@ -2219,10 +2221,12 @@ function MainDashboard({
               isDemo={isDemo}
               clubs={effectiveClubs}
               joinedClubIds={joinedClubIds}
+              favoriteClubIds={favoriteClubIds}
+              onFavoritesChange={setFavoriteClubIds}
               initialClubId={tasksInitialClubId}
               onClubJoined={loadWorkspaceState}
               onSyncMemberships={loadWorkspaceMemberships}
-              onOpenClubsRbac={cid => handleNavigate('clubs', { section: 'rbac', clubId: cid })}
+              onOpenClubsRbac={cid => handleNavigate('clubs', { clubSection: 'roles', clubId: cid })}
               onBrowseClubs={() => handleNavigate('clubs', { section: 'discover' })}
               onOpenSettings={() => handleNavigate('settings', { section: 'integrations' })}
               onNotify={showToast}
@@ -2266,65 +2270,177 @@ function MainDashboard({
               calendarIntegration={calendarIntegration}
               onRefresh={loadBackendData}
               onResetLocalData={handleResetLocalData}
-              onSignOut={onSignOut}
-              onExitDemo={onExitDemo}
               onNotify={showToast}
             />
           )}
           </div>
+          </div>
+          {calendarVisited && (
+            <div key={`calendar_${accountKey}_${resetGeneration}`} hidden={!calendarVisible}>
+              <div className="view-enter page-stack destination-accent" data-accent="calendar">
+                <PageToolbar title="Calendar" />
+                <SegmentedControl className="calendar-section-switch" ariaLabel="Calendar section" value={calendarSection}
+                  options={[{ value: 'schedule', label: 'Schedule' }, { value: 'availability', label: 'Availability' }]}
+                  onChange={section => {
+                    if (section !== calendarSection) handleNavigate('calendar', { calendarSection: section })
+                  }} />
+                <div hidden={!scheduleVisible}>
+                  <CalendarView
+                    visible={scheduleVisible}
+                    items={memberScopedSchedule}
+                    clubs={effectiveClubs}
+                    joinedCount={joinedCount}
+                    position={calendarPosition}
+                    userSettings={userSettings}
+                    onUpdateSettings={onUpdateSettings}
+                    calendarIntegration={calendarIntegration}
+                    onPageContextChange={scheduleVisible ? handlePageContextChange : undefined}
+                    searchQuery={pageFilters.calendar || ''}
+                    onSearchChange={value => setPageFilter('calendar', value)}
+                    searchTarget={scheduleVisible && !removedEventIds.has(searchTarget?.id) ? searchTarget : null}
+                    onDismissSearchTarget={() => setSearchTarget(null)}
+                    rsvpMap={rsvpMap}
+                    onToggleRsvp={handleToggleRsvp}
+                    onAddEvent={handleAddCalendarEvent}
+                    onDeleteEvent={handleDeleteCalendarEvent}
+                    onBrowseClubs={() => handleNavigate('clubs', { section: 'discover' })}
+                    onNotify={showToast}
+                  />
+                </div>
+                {availabilityVisited && <div hidden={!availabilityVisible}>
+                  <AvailabilityView
+                    visible={availabilityVisible}
+                    pollRequest={pollRequest}
+                    user={effectiveUser}
+                    accountKey={accountKey}
+                    isDemo={isDemo}
+                    clubs={effectiveClubs}
+                    userSettings={userSettings}
+                    events={combinedRawEvents}
+                    onEventBooked={async () => { await Promise.all([loadBackendData(), reloadFeed()]) }}
+                    onAddLocalEvent={handleAddLocalCollabEvent}
+                    onRemoveLocalEvent={handleRemoveLocalCollabEvent}
+                    onOpenCalendar={openBookedEvent}
+                    onOpenSettings={() => handleNavigate('settings', { section: 'integrations' })}
+                    onPageContextChange={availabilityVisible ? handlePageContextChange : undefined}
+                    onNotify={showToast}
+                  />
+                </div>}
+              </div>
+            </div>
+          )}
+
+          {/* ── 4. CLUBS & COMMUNITY ── */}
+          {clubsVisited && (
+            <div hidden={Boolean(clubPage) || activeNav !== 'clubs'}>
+            <ClubsHub
+              key={`clubs_${resetGeneration}`}
+              accountKey={accountKey}
+              items={effectiveClubs}
+              clubsData={clubsData}
+              hubDict={hubDict}
+              initialSection={clubsInitialSection}
+              sectionRevision={clubsSectionRevision}
+              onOpenClub={openClubLink}
+              userSettings={userSettings}
+              searchQuery={pageFilters.clubs || ''}
+              onSearchChange={value => setPageFilter('clubs', value)}
+              searchTarget={searchTarget}
+              publicPeople={publicPeople}
+              selectedAnnouncement={selectedAnnouncement}
+              personalAnnouncements={personalizedAnnouncements} onOpenAnnouncement={openAnnouncement}
+              onFindClubs={() => setDiscoveryOpen(true)}
+              onManageSubscriptions={() => setManagingSubscriptions(true)}
+              onDismissSearchTarget={() => setSearchTarget(null)}
+              onRefresh={loadBackendData}
+              onOpenSettings={() => handleNavigate('settings', { section: 'integrations' })}
+              localPosts={localClubPosts}
+              onAddLocalPost={handleAddLocalClubPost}
+              onPageContextChange={activeNav === 'clubs' && !clubPage ? handlePageContextChange : undefined}
+              onNotify={showToast}
+            />
+            {managingSubscriptions && activeNav === 'clubs' && !clubPage && <ClubSubscriptionManager clubs={joinedClubsList}
+              subscriptions={subscriptionForClub} ready={isDemo || feedReady} loadError={workspaceFeedError} browserOnly={workspaceFeed?.subscriptionsBrowserOnly}
+              onReload={reloadFeed} onSave={saveSubscription} onClose={() => setManagingSubscriptions(false)} />}
+            </div>
+          )}
+
         </div>
       </main>
     </div>
   )
 }
 
-function resolveInitialThemeMode() {
-  const storedLocal = getInitialStoredUser()
+function useAccountTheme(clerkUser, localUser) {
+  const emailAddress = clerkUser ? clerkUser.primaryEmailAddress?.emailAddress : localUser?.email
+  const email = emailAddress?.trim().toLowerCase() || ''
+  const clerkKey = clerkUser?.id ? `clerk:${clerkUser.id}` : null
+  const emailKey = email ? `email:${email}` : null
+  const accountKey = clerkKey || emailKey
+  const [selection, setSelection] = useState(null)
   const map = getAccountThemeMap()
+  const emailMode = emailKey ? map[emailKey] : undefined
+  const metadataMode = clerkUser?.unsafeMetadata?.themeMode
+  const knownMode = (clerkUser
+    ? [map[clerkKey], emailMode, metadataMode]
+    : [emailMode, localUser?.themeMode]).find(isValidThemeMode)
+  const selectedMode = selection?.key === accountKey ? selection?.mode : undefined
 
-  if (storedLocal?.email) {
-    const emailKey = `email:${storedLocal.email.toLowerCase()}`
-    if (isValidThemeMode(storedLocal.themeMode)) return storedLocal.themeMode
-    if (isValidThemeMode(map[emailKey])) return map[emailKey]
-  }
-
-  try {
-    const lastAccount = localStorage.getItem(LAST_ACTIVE_ACCOUNT_KEY)
-    if (lastAccount && isValidThemeMode(map[lastAccount])) {
-      return map[lastAccount]
-    }
-  } catch {
-    // Ignore storage errors
-  }
-
-  try {
-    const rawSettings = localStorage.getItem(USER_SETTINGS_STORAGE_KEY)
-    const parsedSettings = rawSettings ? JSON.parse(rawSettings) : null
-    if (isValidThemeMode(parsedSettings?.themeMode)) {
-      return parsedSettings.themeMode
-    }
-  } catch {
-    // Ignore storage errors
-  }
-
-  return getGuestThemeMode()
-}
-
-function getInitialTheme() {
-  return resolveDarkFromThemeMode(resolveInitialThemeMode())
-}
-
-function useSystemThemeListener(themeMode, setDark) {
   useEffect(() => {
-    if (themeMode !== 'system' || typeof window === 'undefined' || !window.matchMedia) {
+    setSelection(previous => previous?.key === accountKey ? previous : null)
+  }, [accountKey])
+
+  useEffect(() => {
+    if (!accountKey || selectedMode) return
+    if (knownMode) {
+      saveAccountThemeForKeys([clerkKey, emailKey], knownMode)
+      if (clerkUser && metadataMode !== knownMode) {
+        clerkUser.update({
+          unsafeMetadata: { ...clerkUser.unsafeMetadata, themeMode: knownMode },
+        }).catch(() => {})
+      }
       return
     }
+    if (!email) return
+
+    let cancelled = false
+    getWorkspaceMe()
+      .then(({ user: profile } = {}) => {
+        if (cancelled || profile?.email?.trim().toLowerCase() !== email || !isValidThemeMode(profile.themeMode)) return
+        const saved = getAccountThemeMap()
+        if (isValidThemeMode(saved[accountKey]) || isValidThemeMode(saved[emailKey])) return
+        saveAccountThemeForKeys([clerkKey, emailKey], profile.themeMode)
+        setSelection({ key: accountKey, mode: profile.themeMode })
+        if (clerkUser) {
+          clerkUser.update({
+            unsafeMetadata: { ...clerkUser.unsafeMetadata, themeMode: profile.themeMode },
+          }).catch(() => {})
+        }
+      })
+      .catch(() => {})
+    return () => { cancelled = true }
+  }, [accountKey, clerkKey, clerkUser, email, emailKey, knownMode, metadataMode, selectedMode])
+
+  function rememberMode(mode) {
+    if (!accountKey) return
+    saveAccountThemeForKeys([clerkKey, emailKey], mode)
+    setSelection({ key: accountKey, mode })
+  }
+
+  return { mode: selectedMode || knownMode || 'system', rememberMode }
+}
+
+function usePageTheme(mode) {
+  const [systemDark, setSystemDark] = useState(getSystemPrefersDark)
+
+  useLayoutEffect(() => {
+    if (!window.matchMedia) return
     const mq = window.matchMedia('(prefers-color-scheme: dark)')
     const syncFromSystem = () => {
-      setDark(Boolean(mq.matches))
+      setSystemDark(Boolean(mq.matches))
     }
     const onChange = e => {
-      setDark(Boolean(e.matches))
+      setSystemDark(Boolean(e.matches))
     }
     const onVisibilityChange = () => {
       if (document.visibilityState === 'visible') {
@@ -2352,474 +2468,205 @@ function useSystemThemeListener(themeMode, setDark) {
     return () => {
       document.removeEventListener('visibilitychange', onVisibilityChange)
     }
-  }, [themeMode, setDark])
-}
-
-function ClerkAppWrapper({
-  dark,
-  setDark,
-  userSettings,
-  onUpdateSettings,
-  localUser,
-  onLocalSignIn,
-  onLocalSignOut,
-  onUpdateLocalUserTheme,
-}) {
-  const { isLoaded, isSignedIn, user } = useUser()
-  const { signOut } = useClerk()
-  const [demoMode, setDemoMode] = useState(false)
-  const [demoSession, setDemoSession] = useState(0)
-  const [demoSettings, setDemoSettings] = useState(() =>
-    createDemoUserSettings(userSettings.themeMode)
-  )
-  const [loadTimedOut, setLoadTimedOut] = useState(false)
-  const syncedAccountRef = useRef(null)
-
-  useSystemThemeListener(
-    demoMode ? demoSettings.themeMode : userSettings.themeMode,
-    setDark
-  )
-
-  const handleEnterDemo = useCallback(() => {
-    setDemoSettings(createDemoUserSettings(userSettings.themeMode))
-    setDemoSession(s => s + 1)
-    setDemoMode(true)
-  }, [userSettings.themeMode])
-
-  const handleExitDemo = useCallback(() => {
-    setDemoMode(false)
-    setDark(resolveDarkFromThemeMode(userSettings.themeMode))
-  }, [userSettings.themeMode, setDark])
-
-  const handleUpdateDemoSettings = useCallback(patch => {
-    setDemoSettings(prev => ({
-      ...prev,
-      ...patch,
-      channels: patch.channels ? { ...prev.channels, ...patch.channels } : prev.channels,
-      calendarSync: patch.calendarSync
-        ? normalizeCalendarSyncSettings({ ...prev.calendarSync, ...patch.calendarSync })
-        : prev.calendarSync,
-    }))
   }, [])
 
-  const isOAuthCallback =
-    typeof window !== 'undefined' &&
-    (window.location.search.includes('sso-callback') ||
-      window.location.hash.includes('sso-callback') ||
-      window.location.search.includes('__clerk_') ||
-      window.location.hash.includes('__clerk_'))
+  const dark = mode === 'system' ? systemDark : mode === 'dark'
+  useLayoutEffect(() => {
+    const root = document.documentElement
+    root.classList.toggle('dark', dark)
+    root.classList.toggle('light', !dark)
+    root.style.colorScheme = dark ? 'dark' : 'light'
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#151A24' : '#F1F6FE')
+  }, [dark])
 
-  useEffect(() => {
-    if (isLoaded) {
-      setLoadTimedOut(false)
-      return
-    }
-    const timeoutMs = isOAuthCallback ? 8000 : 3500
-    const timer = setTimeout(() => setLoadTimedOut(true), timeoutMs)
-    return () => clearTimeout(timer)
-  }, [isLoaded, isOAuthCallback])
+}
 
-  useEffect(() => {
-    if (isSignedIn && user && localUser) {
-      onLocalSignOut({ silent: true })
-    }
-  }, [isSignedIn, user, localUser, onLocalSignOut])
-
-  const [oauthTimedOutNotice, setOauthTimedOutNotice] = useState('')
-
-  useEffect(() => {
-    if (isSignedIn && user && isOAuthCallback && typeof window !== 'undefined') {
-      window.history.replaceState({}, '', window.location.pathname)
-    }
-  }, [isSignedIn, user, isOAuthCallback])
-
-  useEffect(() => {
-    if (isOAuthCallback && !isSignedIn && loadTimedOut && typeof window !== 'undefined') {
-      window.history.replaceState({}, '', window.location.pathname)
-      setOauthTimedOutNotice('Google Sign-In timed out or was interrupted. Please try again.')
-    }
-  }, [isOAuthCallback, isSignedIn, loadTimedOut])
-
-  const clerkEmail = user?.primaryEmailAddress?.emailAddress?.toLowerCase() || ''
-  const localEmail = localUser?.email?.toLowerCase() || ''
-  const activeAccountKey =
-    isSignedIn && user
-      ? `clerk:${user.id}`
-      : localUser && localEmail
-        ? `email:${localEmail}`
-        : 'guest'
-
-  const applyAccountThemeMode = useCallback(
-    mode => {
-      const normalized = normalizeThemeMode(mode, 'system')
-      onUpdateSettings({ themeMode: normalized })
-      setDark(resolveDarkFromThemeMode(normalized))
-    },
-    [onUpdateSettings, setDark]
-  )
-
-  // Sync theme mode automatically whenever the signed-in account changes (without page-load flash!)
-  useEffect(() => {
-    if (activeAccountKey === 'guest') {
-      if (!isLoaded && !loadTimedOut) return // Never overwrite theme before Clerk finishes loading
-      if (syncedAccountRef.current === 'guest') return
-      const wasSignedIn = Boolean(
-        syncedAccountRef.current && syncedAccountRef.current !== 'guest'
-      )
-      syncedAccountRef.current = 'guest'
-      try {
-        localStorage.removeItem(LAST_ACTIVE_ACCOUNT_KEY)
-      } catch {
-        // Ignore storage errors
-      }
-      if (wasSignedIn) {
-        applyAccountThemeMode(getGuestThemeMode())
-      } else {
-        setDark(resolveDarkFromThemeMode(userSettings.themeMode))
-      }
-      return
-    }
-
-    if (syncedAccountRef.current === activeAccountKey) return
-    const switchedFromAnotherAccount = Boolean(
-      syncedAccountRef.current &&
-        syncedAccountRef.current !== 'guest' &&
-        syncedAccountRef.current !== activeAccountKey
-    )
-    syncedAccountRef.current = activeAccountKey
-
-    try {
-      localStorage.setItem(LAST_ACTIVE_ACCOUNT_KEY, activeAccountKey)
-    } catch {
-      // Ignore storage errors
-    }
-
-    const map = getAccountThemeMap()
-
-    if (isSignedIn && user) {
-      const clerkKey = `clerk:${user.id}`
-      const emailKey = clerkEmail ? `email:${clerkEmail}` : null
-      const metaMode = user.unsafeMetadata?.themeMode
-
-      const localStoredMode = isValidThemeMode(map[clerkKey])
-        ? map[clerkKey]
-        : emailKey && isValidThemeMode(map[emailKey])
-          ? map[emailKey]
-          : undefined
-
-      if (localStoredMode) {
-        applyAccountThemeMode(localStoredMode)
-        saveAccountThemeForKeys([clerkKey, emailKey], localStoredMode)
-        if (metaMode !== localStoredMode) {
-          user
-            .update({
-              unsafeMetadata: {
-                ...(user.unsafeMetadata || {}),
-                themeMode: localStoredMode,
-              },
-            })
-            .catch(() => {})
-        }
-        return
-      }
-
-      if (isValidThemeMode(metaMode)) {
-        applyAccountThemeMode(metaMode)
-        saveAccountThemeForKeys([clerkKey, emailKey], metaMode)
-        return
-      }
-
-      if (switchedFromAnotherAccount) {
-        applyAccountThemeMode('system')
-      }
-
-      if (clerkEmail) {
-        let cancelled = false
-        getWorkspaceMe()
-          .then(meRes => {
-            if (cancelled || isValidThemeMode(getAccountThemeMap()[clerkKey])) return
-            const remoteMode = meRes?.user?.themeMode
-            if (isValidThemeMode(remoteMode)) {
-              applyAccountThemeMode(remoteMode)
-              saveAccountThemeForKeys([clerkKey, emailKey], remoteMode)
-              user
-                .update({
-                  unsafeMetadata: {
-                    ...(user.unsafeMetadata || {}),
-                    themeMode: remoteMode,
-                  },
-                })
-                .catch(() => {})
-            }
-          })
-          .catch(() => {})
-        return () => {
-          cancelled = true
-        }
-      }
-      return
-    }
-
-    if (localUser && localEmail) {
-      const emailKey = `email:${localEmail}`
-      if (isValidThemeMode(localUser.themeMode)) {
-        applyAccountThemeMode(localUser.themeMode)
-        saveAccountThemeForKeys([emailKey], localUser.themeMode)
-        return
-      }
-      if (isValidThemeMode(map[emailKey])) {
-        applyAccountThemeMode(map[emailKey])
-        return
-      }
-      if (switchedFromAnotherAccount) {
-        applyAccountThemeMode('system')
-      }
-      let cancelled = false
-      getWorkspaceMe()
-        .then(meRes => {
-          if (cancelled || isValidThemeMode(getAccountThemeMap()[emailKey])) return
-          const remoteMode = meRes?.user?.themeMode
-          if (isValidThemeMode(remoteMode)) {
-            applyAccountThemeMode(remoteMode)
-            saveAccountThemeForKeys([emailKey], remoteMode)
-          }
-        })
-        .catch(() => {})
-      return () => {
-        cancelled = true
-      }
-    }
-  }, [
-    activeAccountKey,
-    isLoaded,
-    loadTimedOut,
-    isSignedIn,
-    user,
-    clerkEmail,
-    localUser,
-    localEmail,
-    userSettings.themeMode,
-    applyAccountThemeMode,
-    setDark,
-  ])
-
-  function persistThemeMode(mode) {
-    const normalized = normalizeThemeMode(mode, 'system')
-    onUpdateSettings({ themeMode: normalized })
-    setDark(resolveDarkFromThemeMode(normalized))
-
-    if (isSignedIn && user) {
-      const clerkKey = `clerk:${user.id}`
-      const emailKey = clerkEmail ? `email:${clerkEmail}` : null
-      try {
-        localStorage.setItem(LAST_ACTIVE_ACCOUNT_KEY, clerkKey)
-      } catch {
-        // Ignore storage errors
-      }
-      saveAccountThemeForKeys([clerkKey, emailKey], normalized)
-      user
-        .update({
-          unsafeMetadata: {
-            ...(user.unsafeMetadata || {}),
-            themeMode: normalized,
-            darkMode: normalized === 'dark' ? true : normalized === 'light' ? false : null,
-          },
-        })
-        .catch(() => {})
-      if (clerkEmail) {
-        persistBackendAccountTheme(clerkEmail, normalized)
-      }
-      return
-    }
-
-    if (localUser && localEmail) {
-      onUpdateLocalUserTheme(normalized)
-      return
-    }
-
-    saveGuestThemeMode(normalized)
-  }
-
-  function handleToggleDark() {
-    persistThemeMode(dark ? 'light' : 'dark')
-  }
-
-  function handleSetExplicitThemeMode(mode) {
-    persistThemeMode(mode)
-  }
-
-  const baseUrl =
-    typeof window !== 'undefined'
-      ? `${window.location.origin}${window.location.pathname}`
-      : '/'
-
-  const signingOutRef = useRef(false)
-
-  async function handleClerkSignOut() {
-    if (signingOutRef.current) return
-    signingOutRef.current = true
-    try {
-      if (onLocalSignOut) {
-        onLocalSignOut()
-      } else {
-        try {
-          localStorage.removeItem(LAST_ACTIVE_ACCOUNT_KEY)
-        } catch {
-          // Ignore storage errors
-        }
-      }
-      try {
-        await signOut({ redirectUrl: baseUrl })
-      } catch {
-        // Ignore Clerk signOut fallback errors
-      }
-    } finally {
-      signingOutRef.current = false
-    }
-  }
-
-  useEffect(() => {
-    if (typeof document === 'undefined') return
-    if (isOAuthCallback && !isSignedIn && !loadTimedOut) {
-      document.title = 'Completing Sign-In · ClubHub'
-    } else if (!isSignedIn && !localUser && !isLoaded && !loadTimedOut) {
-      document.title = 'Loading… · ClubHub'
-    }
-  }, [isOAuthCallback, isSignedIn, localUser, isLoaded, loadTimedOut])
-
-  if (isOAuthCallback && !isSignedIn && !loadTimedOut) {
-    return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-[var(--bg)] text-[var(--text)] gap-3">
-        <div className="w-10 h-10 border-3 border-[var(--blue)] border-t-transparent rounded-full animate-spin" />
-        <span className="text-xs font-semibold text-[var(--text-muted)]">
-          Completing Google Sign-In…
-        </span>
-        <div id="clerk-captcha" />
-        <AuthenticateWithRedirectCallback
-          signInForceRedirectUrl={baseUrl}
-          signUpForceRedirectUrl={baseUrl}
-          signInFallbackRedirectUrl={baseUrl}
-          signUpFallbackRedirectUrl={baseUrl}
-          continueSignUpUrl={`${baseUrl}?sso-continue=1`}
-        />
-      </div>
-    )
-  }
-
-  if (isSignedIn && user) {
-    return (
-      <MainDashboard
-        dark={dark}
-        toggleDark={handleToggleDark}
-        onSetExplicitThemeMode={handleSetExplicitThemeMode}
-        userSettings={userSettings}
-        onUpdateSettings={onUpdateSettings}
-        user={user}
-        isDemo={false}
-        onSignOut={handleClerkSignOut}
-        hasClerkKey={true}
-      />
-    )
-  }
-
-  if (localUser) {
-    return (
-      <MainDashboard
-        dark={dark}
-        toggleDark={handleToggleDark}
-        onSetExplicitThemeMode={handleSetExplicitThemeMode}
-        userSettings={userSettings}
-        onUpdateSettings={onUpdateSettings}
-        user={localUser}
-        isDemo={false}
-        onSignOut={onLocalSignOut}
-        hasClerkKey={false}
-      />
-    )
-  }
-
-  if (!isLoaded && !loadTimedOut) {
-    return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-[var(--bg)] text-[var(--text)] gap-3">
-        <div className="w-10 h-10 border-3 border-[var(--blue)] border-t-transparent rounded-full animate-spin" />
-        <span className="text-xs font-semibold text-[var(--text-muted)]">Loading ClubHub…</span>
-      </div>
-    )
-  }
-
-  if (demoMode) {
-    return (
-      <MainDashboard
-        key={`demo_clerk_${demoSession}`}
-        dark={dark}
-        toggleDark={() => {
-          const next = !dark
-          handleUpdateDemoSettings({ themeMode: next ? 'dark' : 'light' })
-          setDark(next)
-        }}
-        onSetExplicitThemeMode={mode => {
-          const normalized = normalizeThemeMode(mode, 'system')
-          handleUpdateDemoSettings({ themeMode: normalized })
-          setDark(resolveDarkFromThemeMode(normalized))
-        }}
-        userSettings={demoSettings}
-        onUpdateSettings={handleUpdateDemoSettings}
-        user={null}
-        isDemo={true}
-        onExitDemo={handleExitDemo}
-        hasClerkKey={true}
-      />
-    )
-  }
-
+function ClerkAppWrapper(props) {
+  const { isLoaded, isSignedIn, user } = useUser()
+  const { sessionId } = useAuth()
+  const { signOut } = useClerk()
   return (
-    <SignInPage
-      dark={dark}
-      onToggleDark={handleToggleDark}
-      hasPublishableKey={true}
-      initialError={oauthTimedOutNotice}
-      onEnterDemo={handleEnterDemo}
-      onLocalSignIn={onLocalSignIn}
+    <WorkspaceEntry
+      {...props}
+      hasClerk
+      clerkLoading={!isLoaded}
+      clerkUser={isLoaded && isSignedIn && sessionId ? user : null}
+      clerkSessionId={sessionId}
+      signOutClerk={signOut}
     />
   )
 }
 
-function FallbackApp({
-  dark,
-  setDark,
-  userSettings,
-  onUpdateSettings,
+function WorkspaceEntry({
   localUser,
+  localLoading,
   onLocalSignIn,
   onLocalSignOut,
-  onUpdateLocalUserTheme,
+  legacySettingsEmail,
+  hasClerk = false,
+  clerkLoading = false,
+  clerkUser = null,
+  clerkSessionId,
+  signOutClerk,
 }) {
-  const [demoMode, setDemoMode] = useState(false)
-  const [demoSession, setDemoSession] = useState(0)
-  const [demoSettings, setDemoSettings] = useState(() =>
-    createDemoUserSettings(userSettings.themeMode)
-  )
-  const syncedAccountRef = useRef(null)
-  const localEmail = localUser?.email?.toLowerCase() || ''
-  const activeAccountKey = localUser && localEmail ? `email:${localEmail}` : 'guest'
+  const [admission, setAdmission] = useState(null)
+  const [rememberedAdmission, setRememberedAdmission] = useState(readWorkspaceAdmission)
+  const [clerkCompletion, setClerkCompletion] = useState(null)
+  const [demoSettings, setDemoSettings] = useState(createDemoUserSettings)
+  const [switchingAccount, setSwitchingAccount] = useState(false)
+  const [ignoredSession, setIgnoredSession] = useState(null)
+  const [notice, setNotice] = useState('')
+  const [entry] = useState(() => {
+    const url = new URL(window.location.href)
+    const callback = ['sso-callback', 'sso-complete', 'sso-continue'].find(key => url.searchParams.has(key))
+    const oauth = readOAuthEntry(url.searchParams.get(callback))
+    return { callback, oauth, destination: oauth?.destination || readWorkspaceDestination(url) }
+  })
+  const [callbackSettled, setCallbackSettled] = useState(false)
+  const destination = useRef(entry.destination)
+  const availableClerkUser = ignoredSession === clerkSessionId ? null : clerkUser
+  const remembered = admission || (!entry.callback && !switchingAccount ? rememberedAdmission : null)
+  const chooseLocal = (remembered?.provider === 'local' && Boolean(localUser)) || !availableClerkUser
+  const candidate = chooseLocal ? localUser : availableClerkUser
+  const identity = candidate?.id ? `${chooseLocal ? 'local' : 'clerk'}:${candidate.id}` : null
+  const admitted = canResumeWorkspace(remembered, identity, clerkSessionId)
+  const restoring = !admitted && !admission && remembered?.expiresAt > Date.now() &&
+    (remembered.provider === 'clerk' ? clerkLoading : localLoading)
+  const demo = admission?.provider === 'demo'
+  const callback = callbackSettled ? null : entry.callback
+  const accountTheme = useAccountTheme(admitted && !chooseLocal ? candidate : null, admitted && chooseLocal ? candidate : null)
+  usePageTheme(admitted ? accountTheme.mode : demo ? demoSettings.themeMode : 'system')
+  const email = (candidate?.primaryEmailAddress?.emailAddress || candidate?.email || '').toLowerCase()
+  const settingsKey = admitted ? `${USER_SETTINGS_STORAGE_KEY}:${email || identity}` : null
+  const [settingsState, setSettingsState] = useState(null)
+  const userSettings = settingsState?.key === settingsKey ? settingsState.settings : settingsKey
+    ? getStoredUserSettings(settingsKey, email === legacySettingsEmail ? USER_SETTINGS_STORAGE_KEY : null)
+    : DEFAULT_USER_SETTINGS
 
-  useSystemThemeListener(
-    demoMode ? demoSettings.themeMode : userSettings.themeMode,
-    setDark
-  )
+  useLayoutEffect(() => {
+    const root = document.documentElement
+    if (!admitted && !demo) {
+      root.classList.remove('theme-ready')
+      return
+    }
+    const frame = requestAnimationFrame(() => root.classList.add('theme-ready'))
+    return () => cancelAnimationFrame(frame)
+  }, [admitted, demo])
 
-  const handleEnterDemo = useCallback(() => {
-    setDemoSettings(createDemoUserSettings(userSettings.themeMode))
-    setDemoSession(s => s + 1)
-    setDemoMode(true)
-  }, [userSettings.themeMode])
+  function updateSettings(patch) {
+    const settings = {
+      ...userSettings,
+      ...patch,
+      channels: patch.channels ? { ...userSettings.channels, ...patch.channels } : userSettings.channels,
+      calendarSync: patch.calendarSync
+        ? normalizeCalendarSyncSettings({ ...userSettings.calendarSync, ...patch.calendarSync })
+        : userSettings.calendarSync,
+    }
+    setSettingsState({ key: settingsKey, settings })
+    writeLocalJson(settingsKey, settings)
+  }
 
-  const handleExitDemo = useCallback(() => {
-    setDemoMode(false)
-    setDark(resolveDarkFromThemeMode(userSettings.themeMode))
-  }, [userSettings.themeMode, setDark])
+  const enterWorkspace = useCallback((next, sessionId, profile) => {
+    const target = destination.current
+    clearOAuthEntry()
+    replaceEntryUrl(target)
+    try { sessionStorage.removeItem(PENDING_POLL_SESSION_KEY) } catch { /* Optional storage. */ }
+    const receipt = workspaceAdmission(next, sessionId, profile)
+    if (receipt.provider === 'clerk') clearWorkspaceSession()
+    storeWorkspaceAdmission(receipt)
+    setRememberedAdmission(receipt)
+    setAdmission(receipt)
+    setCallbackSettled(true)
+  }, [])
 
-  const handleUpdateDemoSettings = useCallback(patch => {
+  useEffect(() => {
+    if (!admitted) return
+    const timer = setTimeout(() => {
+      const expired = { ...remembered, expiresAt: 0 }
+      storeWorkspaceAdmission(expired)
+      setRememberedAdmission(expired)
+      setAdmission(null)
+    }, Math.max(0, remembered.expiresAt - Date.now()))
+    return () => clearTimeout(timer)
+  }, [admitted, remembered])
+
+  useLayoutEffect(() => {
+    if (!admission || demo || admitted) return
+    if (admission.provider === 'clerk') clearWorkspaceSession()
+    storeWorkspaceAdmission(null)
+    setRememberedAdmission(previous => previous ? { ...previous, expiresAt: 0 } : previous)
+    setAdmission(null)
+  }, [admission, demo, admitted])
+
+  useEffect(() => {
+    if (!clerkCompletion || clerkCompletion !== clerkSessionId || !availableClerkUser) return
+    setClerkCompletion(null)
+    if (callback && !entry.oauth) return
+    enterWorkspace(`clerk:${availableClerkUser.id}`, clerkSessionId, availableClerkUser)
+  }, [clerkCompletion, clerkSessionId, availableClerkUser, callback, entry.oauth, enterWorkspace])
+
+  useEffect(() => {
+    if (!callback) return
+    const fail = () => {
+      clearOAuthEntry()
+      replaceEntryUrl(destination.current)
+      setCallbackSettled(true)
+      setNotice('Google sign-in was interrupted. Please try again.')
+    }
+    if (!hasClerk || !entry.oauth) {
+      fail()
+      return
+    }
+    if (callback === 'sso-complete' && availableClerkUser && clerkSessionId !== entry.oauth.sessionId) {
+      enterWorkspace(`clerk:${availableClerkUser.id}`, clerkSessionId, availableClerkUser)
+      return
+    }
+    const timer = setTimeout(fail, 12000)
+    return () => clearTimeout(timer)
+  }, [availableClerkUser, callback, clerkSessionId, enterWorkspace, entry.oauth, hasClerk])
+
+  const signOut = useCallback(async ({ preserveDestination = false, silent = false } = {}) => {
+    if (switchingAccount) return
+    setSwitchingAccount(true)
+    if (silent && rememberedAdmission) {
+      const expired = { ...rememberedAdmission, expiresAt: 0 }
+      storeWorkspaceAdmission(expired)
+      setRememberedAdmission(expired)
+    } else {
+      storeWorkspaceAdmission(null)
+      setRememberedAdmission(null)
+    }
+    setAdmission(null)
+    setClerkCompletion(null)
+    setCallbackSettled(true)
+    setIgnoredSession(clerkSessionId ?? null)
+    setNotice(silent ? 'Your session expired. Please sign in again.' : '')
+    clearOAuthEntry()
+    if (!preserveDestination) destination.current = ''
+    replaceEntryUrl(destination.current)
+    try { sessionStorage.removeItem(PENDING_POLL_SESSION_KEY) } catch { /* Optional storage. */ }
+    try {
+      await onLocalSignOut()
+      if (availableClerkUser) await signOutClerk({ sessionId: clerkSessionId })
+    } catch {
+      setNotice('Could not end the previous session. Please try signing in again.')
+    } finally {
+      setSwitchingAccount(false)
+    }
+  }, [availableClerkUser, clerkSessionId, onLocalSignOut, rememberedAdmission, signOutClerk, switchingAccount])
+
+  function persistThemeMode(nextMode) {
+    const mode = normalizeThemeMode(nextMode)
+    accountTheme.rememberMode(mode)
+    if (!chooseLocal) {
+      candidate.update({
+        unsafeMetadata: { ...candidate.unsafeMetadata, themeMode: mode },
+      }).catch(() => {})
+    }
+    persistBackendAccountTheme(mode)
+  }
+
+  function updateDemoSettings(patch) {
     setDemoSettings(prev => ({
       ...prev,
       ...patch,
@@ -2828,128 +2675,86 @@ function FallbackApp({
         ? normalizeCalendarSyncSettings({ ...prev.calendarSync, ...patch.calendarSync })
         : prev.calendarSync,
     }))
-  }, [])
-
-  const applyAccountThemeMode = useCallback(
-    mode => {
-      const normalized = normalizeThemeMode(mode, 'system')
-      onUpdateSettings({ themeMode: normalized })
-      setDark(resolveDarkFromThemeMode(normalized))
-    },
-    [onUpdateSettings, setDark]
-  )
-
-  useEffect(() => {
-    if (syncedAccountRef.current === activeAccountKey) return
-    const prevAccount = syncedAccountRef.current
-    syncedAccountRef.current = activeAccountKey
-
-    if (activeAccountKey === 'guest') {
-      if (prevAccount && prevAccount !== 'guest') {
-        applyAccountThemeMode(getGuestThemeMode())
-      } else {
-        setDark(resolveDarkFromThemeMode(userSettings.themeMode))
-      }
-      return
-    }
-
-    const map = getAccountThemeMap()
-    const emailKey = `email:${localEmail}`
-    if (isValidThemeMode(localUser?.themeMode)) {
-      applyAccountThemeMode(localUser.themeMode)
-      saveAccountThemeForKeys([emailKey], localUser.themeMode)
-      return
-    }
-    if (isValidThemeMode(map[emailKey])) {
-      applyAccountThemeMode(map[emailKey])
-      return
-    }
-    if (prevAccount && prevAccount !== 'guest' && prevAccount !== activeAccountKey) {
-      applyAccountThemeMode('system')
-    }
-    let cancelled = false
-    getWorkspaceMe()
-      .then(meRes => {
-        if (cancelled || isValidThemeMode(getAccountThemeMap()[emailKey])) return
-        const remoteMode = meRes?.user?.themeMode
-        if (isValidThemeMode(remoteMode)) {
-          applyAccountThemeMode(remoteMode)
-          saveAccountThemeForKeys([emailKey], remoteMode)
-        }
-      })
-      .catch(() => {})
-    return () => {
-      cancelled = true
-    }
-  }, [activeAccountKey, localUser, localEmail, userSettings.themeMode, applyAccountThemeMode, setDark])
-
-  function persistThemeMode(mode) {
-    const normalized = normalizeThemeMode(mode, 'system')
-    onUpdateSettings({ themeMode: normalized })
-    setDark(resolveDarkFromThemeMode(normalized))
-    if (localUser && localEmail) {
-      onUpdateLocalUserTheme(normalized)
-    } else {
-      saveGuestThemeMode(normalized)
-    }
   }
 
-  function handleToggleDark() {
-    persistThemeMode(dark ? 'light' : 'dark')
-  }
-
-  function handleSetExplicitThemeMode(mode) {
-    persistThemeMode(mode)
-  }
-
-  if (localUser) {
+  if (admitted || demo) {
     return (
       <MainDashboard
-        dark={dark}
-        toggleDark={handleToggleDark}
-        onSetExplicitThemeMode={handleSetExplicitThemeMode}
-        userSettings={userSettings}
-        onUpdateSettings={onUpdateSettings}
-        user={localUser}
-        isDemo={false}
-        onSignOut={onLocalSignOut}
-        hasClerkKey={false}
+        key={demo ? 'demo' : identity}
+        legacySettingsEmail={legacySettingsEmail}
+        onSetExplicitThemeMode={demo ? mode => updateDemoSettings({ themeMode: normalizeThemeMode(mode) }) : persistThemeMode}
+        userSettings={demo ? demoSettings : { ...userSettings, themeMode: accountTheme.mode }}
+        onUpdateSettings={demo ? updateDemoSettings : updateSettings}
+        user={admitted ? candidate : null}
+        isDemo={demo}
+        onExitDemo={demo ? () => {
+          setAdmission(null)
+          replaceEntryUrl(destination.current)
+        } : undefined}
+        onSignOut={admitted ? signOut : undefined}
+        hasClerkKey={admitted && !chooseLocal}
       />
     )
   }
 
-  if (demoMode) {
+  if (restoring) return <div className="min-h-screen grid place-items-center bg-[var(--bg)] text-[var(--text)]">
+    <p role="status">Restoring your session…</p>
+  </div>
+
+  const baseUrl = window.location.origin + window.location.pathname
+  if (entry.oauth && (callback === 'sso-callback' || callback === 'sso-complete')) {
+    const complete = `${baseUrl}?sso-complete=${entry.oauth.nonce}`
     return (
-      <MainDashboard
-        key={`demo_fallback_${demoSession}`}
-        dark={dark}
-        toggleDark={() => {
-          const next = !dark
-          handleUpdateDemoSettings({ themeMode: next ? 'dark' : 'light' })
-          setDark(next)
-        }}
-        onSetExplicitThemeMode={mode => {
-          const normalized = normalizeThemeMode(mode, 'system')
-          handleUpdateDemoSettings({ themeMode: normalized })
-          setDark(resolveDarkFromThemeMode(normalized))
-        }}
-        userSettings={demoSettings}
-        onUpdateSettings={handleUpdateDemoSettings}
-        user={null}
-        isDemo={true}
-        onExitDemo={handleExitDemo}
-        hasClerkKey={false}
-      />
+      <div className="min-h-screen flex flex-col items-center justify-center bg-[var(--bg)] text-[var(--text)] gap-3">
+        <p role="status">Completing Google sign-in…</p>
+        <Button variant="text" onClick={() => {
+          clearOAuthEntry()
+          replaceEntryUrl(destination.current)
+          setCallbackSettled(true)
+        }}>Cancel</Button>
+        {callback === 'sso-callback' && hasClerk && (
+          <AuthenticateWithRedirectCallback
+            signInForceRedirectUrl={complete}
+            signUpForceRedirectUrl={complete}
+            signInFallbackRedirectUrl={complete}
+            signUpFallbackRedirectUrl={complete}
+            continueSignUpUrl={`${baseUrl}?sso-continue=${entry.oauth.nonce}`}
+          />
+        )}
+      </div>
     )
   }
 
   return (
     <SignInPage
-      dark={dark}
-      onToggleDark={handleToggleDark}
-      hasPublishableKey={false}
-      onEnterDemo={handleEnterDemo}
-      onLocalSignIn={onLocalSignIn}
+      hasPublishableKey={hasClerk}
+      initialError={notice}
+      returningUser={switchingAccount || clerkLoading ? null : candidate}
+      switchingAccount={switchingAccount}
+      lastAccount={rememberedAdmission}
+      onContinue={() => identity && enterWorkspace(identity, clerkSessionId, candidate)}
+      onSwitchAccount={() => signOut({ preserveDestination: true })}
+      onEnterDemo={() => {
+        setDemoSettings(createDemoUserSettings())
+        replaceEntryUrl()
+        setAdmission({ provider: 'demo' })
+      }}
+      onLocalSignIn={profile => {
+        onLocalSignIn(profile)
+        enterWorkspace(`local:${profile.id}`, null, profile)
+      }}
+      onClerkSignIn={sessionId => {
+        if (ignoredSession === sessionId) setIgnoredSession(null)
+        setClerkCompletion(sessionId)
+      }}
+      onStartOAuth={() => {
+        const nonce = startOAuthEntry(destination.current, clerkSessionId)
+        return {
+          redirectUrl: `${baseUrl}?sso-callback=${nonce}`,
+          redirectUrlComplete: `${baseUrl}?sso-complete=${nonce}`,
+        }
+      }}
+      onCancelOAuth={() => clearOAuthEntry()}
     />
   )
 }
@@ -2961,123 +2766,20 @@ const DEFAULT_CLERK_KEY = (
 ).trim()
 
 export default function App({ hasClerkKey = isValidClerkPublishableKey(DEFAULT_CLERK_KEY) }) {
-  const [userSettings, setUserSettings] = useState(() => {
-    const stored = getStoredUserSettings()
-    const initialMode = resolveInitialThemeMode()
-    return initialMode !== stored.themeMode ? { ...stored, themeMode: initialMode } : stored
+  const [localUser, setLocalUser] = useState(null)
+  const [localLoading, setLocalLoading] = useState(true)
+  const authRevision = useRef(0)
+  const [legacySettingsEmail] = useState(() => {
+    try { return JSON.parse(sessionStorage.getItem(AUTH_USER_SESSION_KEY))?.email?.toLowerCase() || '' }
+    catch { return '' }
   })
-  const [dark, setDark] = useState(getInitialTheme)
-  const [localUser, setLocalUser] = useState(getInitialStoredUser)
-
-  // Preserve shared `?poll=<id>` invite links across login / OAuth redirects
-  useEffect(() => {
-    if (typeof window === 'undefined') return
-    try {
-      const pollParam = new URLSearchParams(window.location.search).get('poll')
-      if (pollParam) {
-        sessionStorage.setItem(PENDING_POLL_SESSION_KEY, pollParam)
-      }
-    } catch {
-      // Ignore storage errors
-    }
-  }, [])
-
-  // Synchronously apply dark & reduce-motion classes BEFORE paint so zero white flash can occur
-  useLayoutEffect(() => {
-    const root = document.documentElement
-    const isDark = Boolean(dark)
-    root.classList.toggle('dark', isDark)
-    root.classList.toggle('light', !isDark)
-    root.style.colorScheme = isDark ? 'dark' : 'light'
-    const metaTags = document.querySelectorAll('meta[name="theme-color"]')
-    metaTags.forEach(tag => {
-      tag.setAttribute('content', isDark ? '#131314' : '#F8FAFD')
-    })
-  }, [dark])
-
-  useLayoutEffect(() => {
-    document.documentElement.classList.toggle('reduce-motion', Boolean(userSettings.reduceMotion))
-  }, [userSettings.reduceMotion])
-
-  useLayoutEffect(() => {
-    document.documentElement.classList.toggle('compact-cards', Boolean(userSettings.compactCards))
-  }, [userSettings.compactCards])
-
-  // Enable smooth CSS theme transitions only AFTER initial frame has painted
-  useEffect(() => {
-    const raf = requestAnimationFrame(() => {
-      document.documentElement.classList.add('theme-ready')
-    })
-    return () => cancelAnimationFrame(raf)
-  }, [])
-
-  const handleUpdateSettings = useCallback(patch => {
-    setUserSettings(prev => {
-      const next = {
-        ...prev,
-        ...patch,
-        themeMode:
-          patch.themeMode !== undefined
-            ? normalizeThemeMode(patch.themeMode, 'system')
-            : prev.themeMode,
-        channels: patch.channels ? { ...prev.channels, ...patch.channels } : prev.channels,
-        calendarSync: patch.calendarSync
-          ? normalizeCalendarSyncSettings({ ...prev.calendarSync, ...patch.calendarSync })
-          : prev.calendarSync,
-      }
-      saveStoredUserSettings(next)
-      return next
-    })
-    if (patch.avatarBg || typeof patch.displayName === 'string') {
-      setLocalUser(prev => {
-        if (!prev) return prev
-        const updated = {
-          ...prev,
-          ...(patch.avatarBg ? { avatarBg: patch.avatarBg } : {}),
-          ...(typeof patch.displayName === 'string' && patch.displayName.trim()
-            ? { fullName: patch.displayName.trim() }
-            : {}),
-        }
-        try {
-          sessionStorage.setItem(AUTH_USER_SESSION_KEY, JSON.stringify(updated))
-        } catch {
-          // Ignore storage errors
-        }
-        return updated
-      })
-    }
-  }, [])
-
-  const updateLocalUserTheme = useCallback(nextMode => {
-    const normalized = normalizeThemeMode(nextMode, 'system')
-    setLocalUser(prev => {
-      if (!prev) return prev
-      const updated = {
-        ...prev,
-        themeMode: normalized,
-        darkMode: normalized === 'dark' ? true : normalized === 'light' ? false : undefined,
-      }
-      const emailLower = (prev.email || '').toLowerCase()
-      try {
-        sessionStorage.setItem(AUTH_USER_SESSION_KEY, JSON.stringify(updated))
-        if (emailLower) {
-          saveAccountThemeForKeys([`email:${emailLower}`], normalized)
-        }
-      } catch {
-        // Ignore storage errors
-      }
-      if (emailLower) {
-        persistBackendAccountTheme(emailLower, normalized)
-      }
-      return updated
-    })
-  }, [])
 
   useEffect(() => {
     let active = true
+    const revision = authRevision.current
     getWorkspaceMe()
       .then(res => {
-        if (!active) return
+        if (!active || authRevision.current !== revision) return
         if (res?.sessionExpired && !(typeof window !== 'undefined' && window.Clerk?.user?.id)) {
           setLocalUser(null)
           try {
@@ -3087,93 +2789,60 @@ export default function App({ hasClerkKey = isValidClerkPublishableKey(DEFAULT_C
           }
           return
         }
-        if (!res?.user?.id) return
-        setLocalUser(prev => {
-          const merged = {
-            authenticated: true,
-            ...(prev || {}),
-            id: res.user.id,
-            email: res.user.email,
-            fullName: res.user.displayName || prev?.fullName || res.user.email,
-            avatarBg: res.user.avatarBg || prev?.avatarBg,
-            ...(isValidThemeMode(res.user.themeMode) ? { themeMode: res.user.themeMode } : {}),
-          }
-          try {
-            sessionStorage.setItem(AUTH_USER_SESSION_KEY, JSON.stringify(merged))
-          } catch {
-            // Ignore storage errors
-          }
-          return merged
+        if (!res?.ok || !res.user?.id || window.Clerk?.user?.id) return
+        setLocalUser({
+          id: res.user.id,
+          email: res.user.email,
+          fullName: res.user.fullName || res.user.displayName || res.user.email,
+          avatarBg: res.user.avatarBg,
+          themeMode: res.user.themeMode,
         })
       })
       .catch(() => {})
+      .finally(() => { if (active && authRevision.current === revision) setLocalLoading(false) })
     return () => {
       active = false
     }
   }, [])
 
   const handleLocalSignIn = useCallback(profile => {
-    const emailLower = (profile.email || '').toLowerCase()
-    const map = getAccountThemeMap()
-    const resolvedMode = isValidThemeMode(profile.themeMode)
-      ? profile.themeMode
-      : emailLower && isValidThemeMode(map[`email:${emailLower}`])
-        ? map[`email:${emailLower}`]
-        : undefined
-
-    const nextProfile = resolvedMode ? { ...profile, themeMode: resolvedMode } : profile
-
-    setLocalUser(nextProfile)
-    try {
-      sessionStorage.setItem(AUTH_USER_SESSION_KEY, JSON.stringify(nextProfile))
-      if (emailLower) {
-        sessionStorage.setItem(LAST_ACTIVE_ACCOUNT_KEY, `email:${emailLower}`)
-      }
-    } catch {
-      // Ignore storage errors
-    }
+    authRevision.current += 1
+    setLocalUser(profile)
+    setLocalLoading(false)
   }, [])
 
-  const handleLocalSignOut = useCallback((opts = {}) => {
+  const handleLocalSignOut = useCallback(async () => {
+    authRevision.current += 1
     setLocalUser(null)
-    logoutWorkspaceSession().catch(() => {})
+    setLocalLoading(false)
     try {
       sessionStorage.removeItem(AUTH_USER_SESSION_KEY)
       localStorage.removeItem('clubhub_auth_user_v1')
-      if (!opts?.silent) {
-        sessionStorage.removeItem(LAST_ACTIVE_ACCOUNT_KEY)
-        localStorage.removeItem(LAST_ACTIVE_ACCOUNT_KEY)
-      }
     } catch {
       // Ignore storage errors
     }
+    await logoutWorkspaceSession()
   }, [])
 
   if (hasClerkKey) {
     return (
       <ClerkAppWrapper
-        dark={dark}
-        setDark={setDark}
-        userSettings={userSettings}
-        onUpdateSettings={handleUpdateSettings}
+        legacySettingsEmail={legacySettingsEmail}
         localUser={localUser}
+        localLoading={localLoading}
         onLocalSignIn={handleLocalSignIn}
         onLocalSignOut={handleLocalSignOut}
-        onUpdateLocalUserTheme={updateLocalUserTheme}
       />
     )
   }
 
   return (
-    <FallbackApp
-      dark={dark}
-      setDark={setDark}
-      userSettings={userSettings}
-      onUpdateSettings={handleUpdateSettings}
+    <WorkspaceEntry
+      legacySettingsEmail={legacySettingsEmail}
       localUser={localUser}
+      localLoading={localLoading}
       onLocalSignIn={handleLocalSignIn}
       onLocalSignOut={handleLocalSignOut}
-      onUpdateLocalUserTheme={updateLocalUserTheme}
     />
   )
 }

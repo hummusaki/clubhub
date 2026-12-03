@@ -4,7 +4,10 @@
 
 import crypto from 'node:crypto';
 import { Router } from 'express';
-import { getClubById } from '../database.js';
+import { isPublishedRosterPerson } from '../../src/utils/publicRoster.js';
+import { formatAnnouncementRow, formatEventRow, getClubById, getDb } from '../database.js';
+import { mergePersonalFeed, normalizeAuthoredEvent, SUBSCRIPTION_CHANNELS, SUBSCRIPTION_MODES } from '../../src/utils/clubSubscriptions.js';
+import { getFeedSubscriptions, getOwnedPollEvents, getWorkspaceClubEvents } from '../services/personalFeed.js';
 import {
   privQueryAll,
   privQueryGet,
@@ -95,31 +98,32 @@ export async function buildClubPeopleAndShortcuts(rawClubId, requesterUser = nul
   const clubOfficialEmail = normalizeEmail(publicClub?.email || '');
 
   // 1. Private memberships joined with users
-  const membershipRows = await privQueryAll(
+  const membershipRows = perm.isMember ? await privQueryAll(
     `SELECT m.*, u.email, u.fullName, u.major, u.gradYear, u.avatarBg, u.verifiedEdu
        FROM club_memberships m
        JOIN users u ON u.id = m.userId
       WHERE m.clubId = ?
       ORDER BY CASE m.tier WHEN 'president' THEN 0 WHEN 'board' THEN 1 ELSE 2 END, m.joinedAt ASC`,
     [clubId]
-  );
+  ) : [];
 
   // 2. Approved & pending claims for this club
-  const claimRows = await privQueryAll(
+  const claimRows = requesterUser?.id ? await privQueryAll(
     `SELECT c.*, u.fullName AS claimerName, u.email AS claimerEmail, u.verifiedEdu AS claimerVerifiedEdu
        FROM roster_claims c
        JOIN users u ON u.id = c.userId
       WHERE c.clubId = ? AND c.status IN ('approved', 'pending')
+        AND (c.userId = ? OR ? = 1 OR (? = 1 AND c.status = 'approved'))
       ORDER BY c.createdAt DESC`,
-    [clubId]
-  );
+    [clubId, requesterUser.id, Number(perm.isBoard), Number(perm.isMember)]
+  ) : [];
 
   const approvedClaimByRosterId = new Map();
   const pendingClaims = [];
   let myActiveClaim = null;
   for (const cl of claimRows) {
     if (cl.status === 'approved') {
-      approvedClaimByRosterId.set(cl.rosterId, cl);
+      approvedClaimByRosterId.set(String(cl.rosterId).toLowerCase(), cl);
       if (requesterUser?.id && cl.userId === requesterUser.id) {
         myActiveClaim = {
           id: cl.id,
@@ -139,6 +143,7 @@ export async function buildClubPeopleAndShortcuts(rawClubId, requesterUser = nul
         requestedRole: cl.requestedRole,
         rosterName: cl.rosterName,
         claimerName: cl.claimerName,
+        isMine: cl.userId === requesterUser?.id,
         claimerEmail:
           canSeePrivateEmails || cl.userId === requesterUser?.id ? cl.claimerEmail : '',
         claimerVerifiedEdu: Boolean(cl.claimerVerifiedEdu),
@@ -185,24 +190,22 @@ export async function buildClubPeopleAndShortcuts(rawClubId, requesterUser = nul
   const enrichedPublicRoster = [];
 
   for (const r of publicRoster) {
-    if (!r?.id) continue;
-    const isSyntheticContact = String(r.id).endsWith('_official_contact');
-    const approvedClaim = approvedClaimByRosterId.get(r.id) || null;
+    if (!isPublishedRosterPerson(r)) continue;
+    const approvedClaim = approvedClaimByRosterId.get(String(r.id).toLowerCase()) || null;
     const isClaimedByYou = Boolean(
       approvedClaim && requesterUser?.id && approvedClaim.userId === requesterUser.id
     );
 
     enrichedPublicRoster.push({
-      ...r,
-      isSyntheticContact,
+      id: r.id,
+      name: r.name,
+      role: r.role,
+      personType: r.personType,
       claimed: Boolean(approvedClaim),
       claimedByUserId: approvedClaim?.userId || null,
-      claimedByName: approvedClaim?.claimerName || null,
       claimedRole: approvedClaim?.requestedRole || r.role,
       isClaimedByYou,
     });
-
-    if (isSyntheticContact) continue;
 
     if (r.personType === 'member') {
       if (!approvedClaim) {
@@ -214,7 +217,7 @@ export async function buildClubPeopleAndShortcuts(rawClubId, requesterUser = nul
             rosterId: r.id,
             name: r.name,
             initials: r.initials || toInitials(r.name),
-            email: r.email && normalizeEmail(r.email) !== clubOfficialEmail ? r.email : '',
+            email: '',
             roleTitle: r.role || 'Active Member',
             tier: 'member',
             major: r.major || '',
@@ -234,7 +237,7 @@ export async function buildClubPeopleAndShortcuts(rawClubId, requesterUser = nul
           rosterId: r.id,
           name: r.name,
           initials: r.initials || toInitials(r.name),
-          email: r.email || publicClub?.email || '',
+          email: clubOfficialEmail,
           roleTitle: r.role || 'Officer',
           tier: classifyLeadershipTier(r.role || 'Officer'),
           major: r.major || '',
@@ -248,14 +251,14 @@ export async function buildClubPeopleAndShortcuts(rawClubId, requesterUser = nul
   }
 
   // 4. Club groups & their members
-  const groupRows = await privQueryAll(
+  const groupRows = perm.isMember ? await privQueryAll(
     `SELECT * FROM club_groups WHERE clubId = ? ORDER BY createdAt ASC`,
     [clubId]
-  );
-  const groupMemberRows = await privQueryAll(
+  ) : [];
+  const groupMemberRows = perm.isMember ? await privQueryAll(
     `SELECT * FROM club_group_members WHERE clubId = ? ORDER BY addedAt ASC`,
     [clubId]
-  );
+  ) : [];
 
   const membersByGroup = new Map();
   for (const gm of groupMemberRows) {
@@ -681,7 +684,7 @@ router.post('/memberships/sync', requireAuth, async (req, res) => {
 router.get('/clubs/:clubId/people', optionalAuth, async (req, res) => {
   const clubId = normalizeClubKey(req.params.clubId);
   const data = await buildClubPeopleAndShortcuts(clubId, req.user);
-  res.json(data);
+  res.set('Cache-Control', 'private, no-store').json({ ok: true, ...data });
 });
 
 router.post('/clubs/:clubId/claims', requireAuth, async (req, res) => {
@@ -2374,23 +2377,15 @@ router.delete('/clubs/:clubId/tasks/:taskId', requireAuth, async (req, res) => {
 
 // ── 6. Board-Verified Club Announcements with Audience Shortcuts ──────
 
-router.get('/announcements', optionalAuth, async (req, res) => {
-  if (!req.user) {
-    return res.json({ announcements: [] });
-  }
-
-  const overview = await getUserWorkspaceOverview(req.user);
-  const perms = overview?.permissionsByClub || {};
-  const joinedClubKeys = Object.keys(perms).filter(cid => perms[cid]?.isMember);
-  if (joinedClubKeys.length === 0) {
-    return res.json({ announcements: [] });
-  }
-
+async function readWorkspaceAnnouncements(perms, clubIds) {
+  if (!clubIds.length) return [];
   const rows = await privQueryAll(
-    `SELECT * FROM club_announcements_private ORDER BY createdAt DESC LIMIT 100`
+    `SELECT * FROM club_announcements_private
+     WHERE clubId IN (SELECT value FROM json_each(?)) ORDER BY createdAt DESC`,
+    [JSON.stringify(clubIds)]
   );
 
-  const visible = rows
+  return rows
     .filter(r => {
       const p = perms[r.clubId];
       if (!p || !p.isMember) return false;
@@ -2409,6 +2404,8 @@ router.get('/announcements', optionalAuth, async (req, res) => {
       title: r.title,
       body: r.body,
       type: r.type || 'Update',
+      source: 'workspace',
+      important: Boolean(r.important),
       visibility: r.visibility || 'members',
       targetGroupIds: parseJsonSafe(r.targetGroupIdsJson, []),
       recipientsSummary: r.recipientsSummary || '',
@@ -2418,7 +2415,73 @@ router.get('/announcements', optionalAuth, async (req, res) => {
       createdAt: r.createdAt,
     }));
 
-  res.json({ announcements: visible });
+}
+
+router.get('/announcements', optionalAuth, async (req, res) => {
+  if (!req.user) return res.json({ announcements: [] });
+  const perms = (await getUserWorkspaceOverview(req.user))?.permissionsByClub || {};
+  const clubIds = Object.keys(perms).filter(id => perms[id].isMember);
+  res.json({ announcements: await readWorkspaceAnnouncements(perms, clubIds) });
+});
+
+router.get('/feed', requireAuth, async (req, res) => {
+  res.setHeader('Cache-Control', 'private, no-store');
+  const perms = (await getUserWorkspaceOverview(req.user))?.permissionsByClub || {};
+  const clubIds = Object.keys(perms).filter(id => perms[id].isMember);
+  const joined = new Set(clubIds);
+  const subscriptions = await getFeedSubscriptions(req.user.id);
+  const [workspaceAnnouncements, authoredEvents, bookings] = await Promise.all([
+    readWorkspaceAnnouncements(perms, clubIds),
+    getWorkspaceClubEvents(clubIds),
+    getOwnedPollEvents(req.user.id),
+  ]);
+  const workspaceEvents = [...authoredEvents, ...bookings];
+  const scope = 'WHERE lower(clubId) IN (SELECT value FROM json_each(?))';
+  const db = getDb();
+  const params = JSON.stringify(clubIds);
+  const events = db.prepare(`SELECT * FROM events ${scope}`).all(params).map(formatEventRow);
+  const notices = db.prepare(`SELECT * FROM announcements ${scope}`).all(params).map(formatAnnouncementRow);
+  res.json({
+    subscriptions,
+    boardClubIds: clubIds.filter(id => perms[id].isBoard),
+    events: mergePersonalFeed([...workspaceEvents, ...events], 'events', joined, subscriptions),
+    announcements: mergePersonalFeed([...workspaceAnnouncements, ...notices], 'announcements', joined, subscriptions),
+    workspaceAnnouncements,
+    workspaceEvents,
+  });
+});
+
+router.put('/clubs/:clubId/subscriptions/:channel', requireAuth, async (req, res) => {
+  const clubId = normalizeClubKey(req.params.clubId);
+  const { channel } = req.params;
+  const { mode } = req.body || {};
+  if (!SUBSCRIPTION_CHANNELS.includes(channel) || !SUBSCRIPTION_MODES.includes(mode)) {
+    return res.status(400).json({ error: 'Invalid subscription channel or mode.' });
+  }
+  const write = await privExecute(
+    `INSERT INTO club_subscriptions (userId, clubId, ${channel})
+     SELECT ?, ?, ? WHERE EXISTS (SELECT 1 FROM club_memberships WHERE userId = ? AND clubId = ?)
+     ON CONFLICT (userId, clubId) DO UPDATE SET ${channel} = excluded.${channel}`,
+    [req.user.id, clubId, mode, req.user.id, clubId]
+  );
+  if (!write.changes) return res.status(403).json({ code: 'NOT_CLUB_MEMBER', error: 'Join this club to manage subscriptions.' });
+  res.json({ ok: true, clubId, channel, mode });
+});
+
+router.post('/clubs/:clubId/events', requireAuth, async (req, res) => {
+  const clubId = normalizeClubKey(req.params.clubId);
+  const perm = await getClubPermission(req.user, clubId);
+  if (!perm.isBoard) return res.status(403).json({ error: 'Only verified board members can publish club events.' });
+  const event = normalizeAuthoredEvent(req.body);
+  if (!event) return res.status(400).json({ error: 'Enter a title and valid start and end dates.' });
+  const id = crypto.randomUUID();
+  const clubName = getClubById(clubId)?.name || clubId;
+  await privExecute(
+    `INSERT INTO club_events_private (id, clubId, clubName, title, start, end, allDay, location, important, authorUserId)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    [id, clubId, clubName, event.title, event.start, event.end, Number(event.allDay), event.location, Number(event.important), req.user.id]
+  );
+  res.status(201).json({ ok: true, event: { ...event, id, clubId, clubName, source: 'workspace', visibility: 'members' } });
 });
 
 router.post('/clubs/:clubId/announcements', requireAuth, async (req, res) => {
@@ -2434,6 +2497,7 @@ router.post('/clubs/:clubId/announcements', requireAuth, async (req, res) => {
     title,
     body = '',
     type = 'Update',
+    important = false,
     visibility: rawVisibility = 'members',
     targetGroupIds = [],
     shortcutTargets = [],
@@ -2475,10 +2539,10 @@ router.post('/clubs/:clubId/announcements', requireAuth, async (req, res) => {
 
   await privExecute(
     `INSERT INTO club_announcements_private (
-       id, clubId, clubName, title, body, type, visibility,
+       id, clubId, clubName, title, body, type, important, visibility,
        targetGroupIdsJson, recipientsSummary, permalink,
        authorUserId, authorName, authorRole, createdAt
-     ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+     ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     [
       id,
       clubId,
@@ -2486,6 +2550,7 @@ router.post('/clubs/:clubId/announcements', requireAuth, async (req, res) => {
       cleanTitle,
       String(body || '').trim().slice(0, 2000),
       String(type || 'Update').slice(0, 32),
+      Number(important === true),
       visibility,
       JSON.stringify(Array.from(grpIds)),
       recipientsSummary,
@@ -2506,6 +2571,7 @@ router.post('/clubs/:clubId/announcements', requireAuth, async (req, res) => {
       title: cleanTitle,
       body: String(body || '').trim(),
       type,
+      important: important === true,
       visibility,
       targetGroupIds: Array.from(grpIds),
       recipientsSummary,

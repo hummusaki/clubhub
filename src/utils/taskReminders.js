@@ -1,5 +1,7 @@
 // ── Task Board Persistent Preferences, Time-Aware Due Dates & Reminder Engine ──
 
+import { normalizeClubKey } from './calendarSync.js'
+
 export const TASK_BOARD_PREFS_KEY_PREFIX = 'clubhub_task_board_prefs_v1'
 export const SENT_TASK_REMINDERS_LEDGER_KEY = 'clubhub_sent_task_reminders_v1'
 
@@ -33,6 +35,10 @@ export const DEFAULT_REMINDER_PREFS = {
 
 export const DEFAULT_TASK_BOARD_PREFS = {
   selectedClubId: '',
+  favoriteClubIds: [],
+  joinedClubOrder: [],
+  clubStripMode: null,
+  clubStripIconsOnly: false,
   focusTab: 'all',
   viewTiersByClub: {},
   searchQuery: '',
@@ -68,6 +74,22 @@ function sanitizeTierMap(obj) {
     if (v === 'board' || v === 'member') out[k] = v
   }
   return out
+}
+
+export function normalizeFavoriteClubIds(ids) {
+  if (!Array.isArray(ids)) return []
+  return [...new Set(ids.filter(id => typeof id === 'string').map(normalizeClubKey).filter(Boolean))]
+}
+
+export function moveFavoriteClub(ids, clubId, beforeId) {
+  const source = ids.indexOf(clubId)
+  const target = beforeId == null ? ids.length : ids.indexOf(beforeId)
+  if (source < 0 || target < 0 || source === target || source + 1 === target) return ids
+
+  const reordered = ids.slice()
+  reordered.splice(source, 1)
+  reordered.splice(source < target ? target - 1 : target, 0, clubId)
+  return reordered
 }
 
 export function normalizeReminderPrefs(raw = {}) {
@@ -115,6 +137,10 @@ export function readTaskBoardPrefs(accountKey = 'guest', storage = globalThis?.l
     }
     return {
       selectedClubId: typeof parsed.selectedClubId === 'string' ? parsed.selectedClubId : '',
+      favoriteClubIds: normalizeFavoriteClubIds(parsed.favoriteClubIds),
+      joinedClubOrder: normalizeFavoriteClubIds(parsed.joinedClubOrder),
+      clubStripMode: parsed.clubStripMode === 'all' || parsed.clubStripMode === 'starred' ? parsed.clubStripMode : null,
+      clubStripIconsOnly: parsed.clubStripIconsOnly === true,
       focusTab: VALID_FOCUS_TABS.has(parsed.focusTab) ? parsed.focusTab : 'all',
       viewTiersByClub: sanitizeTierMap(parsed.viewTiersByClub),
       searchQuery: typeof parsed.searchQuery === 'string' ? parsed.searchQuery.slice(0, 120) : '',
@@ -150,6 +176,8 @@ export function writeTaskBoardPrefs(
     const merged = {
       ...prev,
       ...prefs,
+      favoriteClubIds: normalizeFavoriteClubIds(prefs.favoriteClubIds ?? prev.favoriteClubIds),
+      joinedClubOrder: normalizeFavoriteClubIds(prefs.joinedClubOrder ?? prev.joinedClubOrder),
       // Preserve last non-empty selectedClubId if caller hasn't hydrated memberClubs yet
       selectedClubId:
         prefs.selectedClubId !== undefined && prefs.selectedClubId !== ''

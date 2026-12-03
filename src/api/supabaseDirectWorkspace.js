@@ -11,6 +11,7 @@ import {
   isJwtSignatureError,
   bridgeClerkToSupabaseAuth,
 } from '../lib/supabaseClient.js'
+import { mergePersonalFeed, normalizeAuthoredEvent, subscriptionMap, SUBSCRIPTION_CHANNELS, SUBSCRIPTION_MODES } from '../utils/clubSubscriptions.js'
 import { resolveDeduplicatedTargets } from '../utils/leadershipShortcuts.js'
 
 const normalizeClub = id => String(id || '').trim().replace(/^@+/, '').toLowerCase()
@@ -24,7 +25,6 @@ const toInitials = name =>
     .slice(0, 2)
     .toUpperCase() || 'MB'
 
-let cachedProfile = null
 let inflightProfilePromise = null
 let usersHasExternalAuthId = true
 
@@ -42,7 +42,6 @@ export function isMissingExternalAuthIdError(err) {
 }
 
 export function clearDirectUserProfileCache() {
-  cachedProfile = null
   inflightProfilePromise = null
 }
 
@@ -313,7 +312,6 @@ async function loadDirectUserProfileInternal() {
               fullName: clerkFullName,
             })
             if (resolved?.id) {
-              cachedProfile = resolved
               return resolved
             }
           }
@@ -348,7 +346,6 @@ async function loadDirectUserProfileInternal() {
           authUserId: authUser.id,
         })
         if (resolved?.id) {
-          cachedProfile = resolved
           return resolved
         }
       }
@@ -368,21 +365,21 @@ async function loadDirectUserProfileInternal() {
       fullName: clerkFullName,
     })
     if (resolved?.id) {
-      cachedProfile = resolved
       return resolved
     }
   }
 
-  return cachedProfile
+  return null
 }
 
 export async function getDirectUserProfile() {
   if (!isSupabaseConfigured()) return null
   if (inflightProfilePromise) return inflightProfilePromise
-  inflightProfilePromise = loadDirectUserProfileInternal().finally(() => {
-    inflightProfilePromise = null
+  const request = loadDirectUserProfileInternal().finally(() => {
+    if (inflightProfilePromise === request) inflightProfilePromise = null
   })
-  return inflightProfilePromise
+  inflightProfilePromise = request
+  return request
 }
 
 async function buildDirectOverview(sb, profile) {
@@ -428,32 +425,45 @@ async function buildDirectOverview(sb, profile) {
   }
 }
 
-export async function buildDirectClubPeople(clubId) {
-  const sb = getActiveSupabaseClient()
-  const cid = normalizeClub(clubId)
-  const profile = await getDirectUserProfile().catch(() => null)
+export async function readDirectClubPeople(sb, clubId, viewerId) {
+  const empty = { meRow: null, isBoard: false, memRows: [], grpRows: [], gmRows: [] }
+  if (!viewerId) return empty
 
-  const [memRes, { data: grpRows }, gmRes] = await Promise.all([
-    sb.from('club_members').select('*, users!club_members_user_id_fkey(*)').eq('club_id', cid),
-    sb.from('club_groups').select('*').eq('club_id', cid).order('created_at', { ascending: true }),
-    sb.from('group_members').select('*, users!group_members_user_id_fkey(*)').eq('club_id', cid),
+  const membershipFields = 'id,user_id,role,role_title,claimed_position,claim_status,updated_at'
+  const own = await sb.from('club_members').select(membershipFields)
+    .eq('club_id', clubId).eq('user_id', viewerId).maybeSingle()
+  if (own.error) return { error: own.error }
+  const meRow = own.data
+  if (!meRow) return empty
+
+  const isBoard = ['board', 'president'].includes(meRow.role) && meRow.claim_status === 'approved'
+  const profileFields = isBoard ? 'full_name,email' : 'full_name'
+  const [members, groups, groupMembers] = await Promise.all([
+    sb.from('club_members').select(`${membershipFields},users!club_members_user_id_fkey(${profileFields})`).eq('club_id', clubId),
+    sb.from('club_groups').select('id,name,color,description').eq('club_id', clubId).order('created_at', { ascending: true }),
+    sb.from('group_members').select('id,group_id,user_id').eq('club_id', clubId),
   ])
-  let memRows = memRes.data
-  if (memRes.error) {
-    const plainMem = await sb.from('club_members').select('*').eq('club_id', cid)
-    memRows = plainMem.data
+  const error = members.error || groups.error || groupMembers.error
+  if (error) return { error }
+  // A concurrent leave may have removed access after the first read.
+  if (!members.data?.some(row => row.user_id === viewerId)) return empty
+  const memberProfiles = new Map(members.data.map(row => [row.user_id, row.users]))
+  return {
+    meRow,
+    isBoard,
+    memRows: members.data,
+    grpRows: groups.data || [],
+    gmRows: (groupMembers.data || []).map(row => ({ ...row, users: memberProfiles.get(row.user_id) })),
   }
-  let gmRows = gmRes.data
-  if (gmRes.error) {
-    const plainGm = await sb.from('group_members').select('*').eq('club_id', cid)
-    gmRows = plainGm.data
-  }
+}
 
-  const meRow = (memRows || []).find(m => m.user_id === profile?.id)
-  const isBoard =
-    Boolean(meRow) &&
-    (meRow.role === 'board' || meRow.role === 'president') &&
-    meRow.claim_status === 'approved'
+export async function buildDirectClubPeople(clubId) {
+  const cid = normalizeClub(clubId)
+  const profile = await getDirectUserProfile()
+  const sb = getActiveSupabaseClient()
+  const scope = await readDirectClubPeople(sb, cid, profile?.id)
+  if (scope.error) return { ok: false, status: 503, error: scope.error.message }
+  const { meRow, isBoard, memRows, grpRows, gmRows } = scope
   const myGroupIds = (gmRows || [])
     .filter(gm => gm.user_id === profile?.id)
     .map(gm => gm.group_id)
@@ -465,22 +475,25 @@ export async function buildDirectClubPeople(clubId) {
 
   for (const m of memRows || []) {
     const u = m.users || {}
+    const verifiedOfficer = ['board', 'president'].includes(m.role) && m.claim_status === 'approved'
+    const roleTitle = verifiedOfficer ? m.role_title || 'Officer' : 'Member'
     const entry = {
-      id: m.claimed_position || m.id,
+      id: m.id,
+      rosterId: m.claim_status === 'approved' ? m.claimed_position : null,
       memberKey: `uid:${m.user_id}`,
       userId: m.user_id,
       name: u.full_name || 'Club Member',
       initials: toInitials(u.full_name),
       email: isBoard ? u.email || '' : '',
-      role: m.role_title || 'Member',
-      roleTitle: m.role_title || 'Member',
-      tier: m.role,
+      role: roleTitle,
+      roleTitle,
+      tier: verifiedOfficer ? m.role : 'member',
       claimedByUserId: m.claim_status === 'approved' ? m.user_id : null,
       claimedByMe: m.user_id === profile?.id && m.claim_status === 'approved',
       claimId: m.id,
       verified: m.claim_status === 'approved',
     }
-    if ((m.role === 'board' || m.role === 'president') && m.claim_status === 'approved') {
+    if (verifiedOfficer) {
       board.push(entry)
     } else {
       members.push(entry)
@@ -491,8 +504,9 @@ export async function buildDirectClubPeople(clubId) {
         clubId: cid,
         rosterId: m.claimed_position || 'officer',
         userId: m.user_id,
-        applicantName: u.full_name || 'Applicant',
-        applicantEmail: isBoard ? u.email || '' : '',
+        claimerName: u.full_name || 'Applicant',
+        isMine: m.user_id === profile?.id,
+        claimerEmail: isBoard ? u.email || '' : '',
         requestedRole: m.role_title || 'Officer',
         status: 'pending',
         createdAt: m.updated_at,
@@ -546,7 +560,7 @@ export async function buildDirectClubPeople(clubId) {
     members,
     everyone: [...board, ...members],
     unclaimedPositions: [],
-    pendingClaims: isBoard ? pendingClaims : [],
+    pendingClaims: isBoard ? pendingClaims : pendingClaims.filter(claim => claim.isMine),
     myActiveClaim: myClaims.find(c => c.status === 'approved') || null,
     myClaims,
     groups,
@@ -596,7 +610,6 @@ export async function handleDirectWorkspaceAction(path, options = {}) {
             if (retry.data) updatedProfile = { ...retry.data, theme_mode: patch.theme_mode }
           }
         }
-        cachedProfile = updatedProfile
       }
       return buildDirectOverview(sb, updatedProfile)
     }
@@ -665,25 +678,27 @@ export async function handleDirectWorkspaceAction(path, options = {}) {
     if (revMatch && method === 'POST') {
       const cid = normalizeClub(decodeURIComponent(revMatch[1]))
       const claimId = decodeURIComponent(revMatch[2])
-      if (revMatch[3] === 'revoke') {
-        await sb
-          .from('club_members')
-          .update({ role: 'member', role_title: 'Member', claimed_position: null, claim_status: 'revoked' })
-          .eq('id', claimId)
-      } else {
-        const approve = body.decision === 'approve'
-        const { data: row } = await sb.from('club_members').select('*').eq('id', claimId).single()
-        const role = approve
-          ? /president|captain|founder|director/i.test(row?.role_title || '')
-            ? 'president'
-            : 'board'
-          : 'member'
-        const { error } = await sb
-          .from('club_members')
-          .update({ role, claim_status: approve ? 'approved' : 'rejected' })
-          .eq('id', claimId)
-        if (error) return { ok: false, status: 409, error: error.message }
+      const clubPeople = await buildDirectClubPeople(cid)
+      if (!clubPeople.ok) return clubPeople
+      const { permission, myActiveClaim, myClaims, pendingClaims } = clubPeople
+      const revoke = revMatch[3] === 'revoke'
+      const ownClaim = myActiveClaim?.id === claimId || myClaims.some(claim => claim.id === claimId)
+      if (revoke ? !ownClaim && !permission.isPresident : !permission.isBoard || ownClaim) {
+        return { ok: false, status: 403, error: 'You do not have permission to change this claim.' }
       }
+
+      const claim = pendingClaims.find(item => item.id === claimId)
+      if (!revoke && !claim) return { ok: false, status: 409, error: 'This claim is no longer pending.' }
+
+      const approve = !revoke && body.decision === 'approve'
+      const role = approve ? /president|captain|founder|director/i.test(claim.requestedRole) ? 'president' : 'board' : 'member'
+      const patch = approve ? { role, claim_status: 'approved' } : {
+        role, role_title: 'Member', claimed_position: null, claim_status: revoke ? 'revoked' : 'rejected',
+      }
+      let update = sb.from('club_members').update(patch).eq('club_id', cid).eq('id', claimId)
+      if (!revoke) update = update.eq('claim_status', 'pending')
+      const { data, error } = await update.select('id').maybeSingle()
+      if (error || !data) return { ok: false, status: 409, error: error?.message || 'This claim has changed.' }
       return { ok: true, clubPeople: await buildDirectClubPeople(cid) }
     }
 
@@ -692,12 +707,14 @@ export async function handleDirectWorkspaceAction(path, options = {}) {
       const profile = await getDirectUserProfile()
       const cid = normalizeClub(decodeURIComponent(grpMatch[1]))
       const gid = grpMatch[2] ? decodeURIComponent(grpMatch[2]) : null
-      if (method === 'GET') {
-        const cp = await buildDirectClubPeople(cid)
-        return { ok: true, clubId: cid, groups: cp.groups, permission: cp.permission }
+      const cp = await buildDirectClubPeople(cid)
+      if (!cp.ok) return cp
+      if (method === 'GET') return { ok: true, clubId: cid, groups: cp.groups, permission: cp.permission }
+      if (!cp.permission.isBoard) return { ok: false, status: 403, error: 'Club officer permissions required.' }
+      if (gid && !cp.groups.some(group => String(group.id) === gid)) {
+        return { ok: false, status: 404, error: 'Group not found in this club.' }
       }
       if (method === 'POST') {
-        const cp = await buildDirectClubPeople(cid)
         const people = resolveDeduplicatedTargets(cp, body.shortcutTargets, body.members)
         const { data: g, error } = await sb
           .from('club_groups')
@@ -716,60 +733,67 @@ export async function handleDirectWorkspaceAction(path, options = {}) {
         }
         for (const mk of body.removeMemberKeys || []) {
           if (String(mk).startsWith('uid:')) {
-            await sb.from('group_members').delete().eq('group_id', gid).eq('user_id', String(mk).slice(4))
+            await sb.from('group_members').delete().eq('club_id', cid).eq('group_id', gid).eq('user_id', String(mk).slice(4))
           }
         }
         return { ok: true, clubPeople: await buildDirectClubPeople(cid) }
       }
       if (method === 'DELETE' && gid) {
-        await sb.from('club_groups').delete().eq('id', gid)
+        const { error } = await sb.from('club_groups').delete().eq('club_id', cid).eq('id', gid)
+        if (error) return { ok: false, status: 409, error: error.message }
         return { ok: true, clubPeople: await buildDirectClubPeople(cid) }
       }
     }
 
-    if (path === '/announcements' && method === 'GET') {
+    if (['/announcements', '/feed'].includes(path) && method === 'GET') {
       const profile = await getDirectUserProfile()
-      if (!profile) {
-        return { ok: true, announcements: [] }
+      if (!profile) return { ok: false, status: 401, error: 'Sign in to load your club feed.' }
+      return await readDirectPersonalFeed(sb, profile.id, path === '/feed')
+    }
+
+    const subscriptionMatch = path.match(/^\/clubs\/([^/]+)\/subscriptions\/([^/]+)$/)
+    if (subscriptionMatch && method === 'PUT') {
+      const clubId = normalizeClub(decodeURIComponent(subscriptionMatch[1]))
+      const channel = subscriptionMatch[2]
+      if (!SUBSCRIPTION_CHANNELS.includes(channel) || !SUBSCRIPTION_MODES.includes(body.mode)) {
+        return { ok: false, status: 400, error: 'Invalid subscription channel or mode.' }
       }
-      const { data: memberships } = await sb
-        .from('club_members')
-        .select('club_id')
-        .eq('user_id', profile.id)
-      const joinedIds = Array.from(
-        new Set((memberships || []).map(m => normalizeClub(m.club_id)).filter(Boolean))
-      )
-      if (joinedIds.length === 0) {
-        return { ok: true, announcements: [] }
+      const profile = await getDirectUserProfile()
+      if (!profile) return { ok: false, status: 401, error: 'Sign in to change subscriptions.' }
+      const { error } = await sb.rpc('set_club_subscription', { club: clubId, channel, mode: body.mode })
+      if (isMissingFeedSchema(error)) {
+        return await saveBrowserSubscription(sb, profile.id, clubId, channel, body.mode)
       }
-      const { data } = await sb
-        .from('announcements')
-        .select('*')
-        .in('club_id', joinedIds)
-        .order('created_at', { ascending: false })
-        .limit(50)
-      return {
-        ok: true,
-        announcements: (data || []).map(a => ({
-          id: a.id,
-          clubId: a.club_id,
-          clubName: a.club_id,
-          title: a.title,
-          body: a.body,
-          type: a.type,
-          visibility: a.visibility,
-          createdAt: a.created_at,
-        })),
-      }
+      if (error) return { ok: false, status: error.status, error: error.message }
+      clearBrowserSubscription(profile.id, clubId, channel)
+      return { ok: true, clubId, channel, mode: body.mode }
+    }
+
+    const eventMatch = path.match(/^\/clubs\/([^/]+)\/events$/)
+    if (eventMatch && method === 'POST') {
+      const profile = await getDirectUserProfile()
+      const clubId = normalizeClub(decodeURIComponent(eventMatch[1]))
+      const event = normalizeAuthoredEvent(body)
+      if (!event) return { ok: false, status: 400, error: 'Enter a title and valid start and end dates.' }
+      const { data, error } = await sb.from('club_events').insert({
+        club_id: clubId, title: event.title, start_at: event.start, end_at: event.end,
+        all_day: event.allDay, location: event.location, important: event.important, author_id: profile?.id,
+      }).select('*').single()
+      if (error) return { ok: false, status: error.status, error: error.message }
+      return { ok: true, event: mapDirectClubEvent(data) }
     }
 
     const annPostMatch = path.match(/^\/clubs\/([^/]+)\/announcements$/)
     if (annPostMatch && method === 'POST') {
       const profile = await getDirectUserProfile()
       const cid = normalizeClub(decodeURIComponent(annPostMatch[1]))
+      const shortcuts = body.shortcutTargets || []
       const grpIds = (body.targetGroupIds || []).concat(
         (body.shortcutTargets || []).filter(s => String(s).startsWith('group:')).map(s => String(s).slice(6))
       )
+      let visibility = body.visibility || 'members'
+      if (visibility === 'members' && shortcuts.length === 1 && shortcuts[0] === 'all_board') visibility = 'board'
+      else if (visibility === 'members' && grpIds.length > 0 && !shortcuts.includes('all_members')) visibility = 'group'
       const { data, error } = await sb
         .from('announcements')
         .insert({
@@ -777,8 +801,10 @@ export async function handleDirectWorkspaceAction(path, options = {}) {
           title: body.title,
           body: body.body || '',
           type: body.type || 'Update',
-          visibility: body.visibility || 'members',
-          target_group_ids: grpIds,
+          visibility,
+          important: body.important === true,
+          permalink: String(body.permalink || '').trim().slice(0, 400),
+          target_group_ids: [...new Set(grpIds)],
           author_id: profile?.id,
         })
         .select('*')
@@ -795,5 +821,115 @@ export async function handleDirectWorkspaceAction(path, options = {}) {
       ...(err.code ? { code: err.code } : {}),
       error: err.message || 'Supabase request failed.',
     }
+  }
+}
+
+async function readAllDirectRows(query) {
+  const rows = []
+  const pageSize = 100
+  for (let offset = 0; ; offset += pageSize) {
+    const { data, error } = await query().range(offset, offset + pageSize - 1)
+    if (error) throw Object.assign(new Error(error.message), error)
+    rows.push(...(data || []))
+    if (!data || data.length < pageSize) return rows
+  }
+}
+
+function isMissingFeedSchema(error) {
+  return ['PGRST205', 'PGRST202', '42P01', '42883'].includes(error?.code)
+}
+
+async function readOptionalFeedRows(query) {
+  try {
+    return await readAllDirectRows(query)
+  } catch (error) {
+    if (isMissingFeedSchema(error)) return null
+    throw error
+  }
+}
+
+const subscriptionStorageKey = userId => `clubhub_direct_subscriptions_v1:${userId}`
+
+function readBrowserSubscriptions(userId) {
+  try {
+    const saved = JSON.parse(localStorage.getItem(subscriptionStorageKey(userId)) || '{}')
+    return saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : {}
+  } catch {
+    return {}
+  }
+}
+
+async function saveBrowserSubscription(sb, userId, clubId, channel, mode) {
+  const { data, error } = await sb.from('club_members').select('club_id')
+    .eq('user_id', userId).eq('club_id', clubId).maybeSingle()
+  if (error) return { ok: false, status: error.status, error: error.message }
+  if (!data) return { ok: false, status: 403, code: 'NOT_CLUB_MEMBER', error: 'Join the club to change its subscriptions.' }
+  const saved = readBrowserSubscriptions(userId)
+  const current = Object.hasOwn(saved, clubId) ? saved[clubId] : {}
+  localStorage.setItem(subscriptionStorageKey(userId), JSON.stringify({ ...saved, [clubId]: { ...current, [channel]: mode } }))
+  return { ok: true, clubId, channel, mode, subscriptionsBrowserOnly: true }
+}
+
+function clearBrowserSubscription(userId, clubId, channel) {
+  try {
+    const saved = readBrowserSubscriptions(userId)
+    if (!Object.hasOwn(saved, clubId)) return
+    delete saved[clubId][channel]
+    if (!Object.keys(saved[clubId]).length) delete saved[clubId]
+    if (Object.keys(saved).length) localStorage.setItem(subscriptionStorageKey(userId), JSON.stringify(saved))
+    else localStorage.removeItem(subscriptionStorageKey(userId))
+  } catch {
+    // The server save already succeeded.
+  }
+}
+
+function mapDirectClubEvent(row) {
+  return {
+    id: row.id, clubId: row.club_id, clubName: row.club_id, title: row.title,
+    start: row.start_at, end: row.end_at, allDay: row.all_day, location: row.location,
+    important: row.important, source: 'workspace', visibility: 'members', kind: 'event',
+  }
+}
+
+export async function readDirectPersonalFeed(sb, userId, includeFeed = true) {
+  const memberships = await readAllDirectRows(() =>
+    sb.from('club_members').select('club_id,role,claim_status').eq('user_id', userId).order('club_id'))
+  const joinedIds = [...new Set(memberships.map(row => normalizeClub(row.club_id)).filter(Boolean))]
+  const [notices, eventRows, preferenceRows, ownedPolls] = await Promise.all([
+    joinedIds.length ? readAllDirectRows(() => sb.from('announcements').select('*').in('club_id', joinedIds)
+      .order('created_at', { ascending: false }).order('id')) : [],
+    includeFeed && joinedIds.length ? readOptionalFeedRows(() => sb.from('club_events').select('*').in('club_id', joinedIds)
+      .order('start_at').order('id')) : [],
+    includeFeed ? readOptionalFeedRows(() => sb.from('club_subscriptions').select('*').eq('user_id', userId)
+      .order('club_id')) : [],
+    includeFeed ? readAllDirectRows(() => sb.from('polls').select('id,booked_events').eq('created_by', userId).order('id')) : [],
+  ])
+  // RLS controls each announcement's audience before it is returned by PostgREST.
+  const workspaceAnnouncements = notices.map(row => ({
+    id: row.id, clubId: row.club_id, clubName: row.club_id, title: row.title, body: row.body,
+    type: row.type, visibility: row.visibility, important: row.important ?? String(row.type || '').toLowerCase() === 'urgent', createdAt: row.created_at,
+    targetGroupIds: row.target_group_ids, permalink: row.permalink, source: 'workspace',
+  }))
+  if (!includeFeed) return { ok: true, announcements: workspaceAnnouncements }
+  const bookings = ownedPolls.flatMap(poll => Array.isArray(poll.booked_events) ? poll.booked_events : [])
+    .filter(event => event?.id && event.start)
+    .map(event => ({ ...event, isBookedCollab: true, source: 'scheduler' }))
+  const workspaceEvents = [...(eventRows || []).map(mapDirectClubEvent), ...bookings]
+  const saved = subscriptionMap((preferenceRows || []).map(row => ({ ...row, clubId: row.club_id })))
+  const browserSubscriptions = Object.entries(readBrowserSubscriptions(userId))
+    .filter(([id]) => joinedIds.includes(id))
+  const subscriptions = subscriptionMap(Object.entries({
+    ...saved,
+    ...Object.fromEntries(browserSubscriptions.map(([id, modes]) => [id, { ...saved[id], ...modes }])),
+  }).map(([clubId, modes]) => ({ clubId, ...modes })))
+  const joined = new Set(joinedIds)
+  return {
+    ok: true, subscriptions, workspaceAnnouncements, workspaceEvents,
+    subscriptionsBrowserOnly: preferenceRows === null || browserSubscriptions.length > 0,
+    boardClubIds: eventRows === null ? [] : memberships.filter(row => ['board', 'president'].includes(row.role) && row.claim_status === 'approved')
+      .map(row => normalizeClub(row.club_id)),
+    events: mergePersonalFeed(workspaceEvents, 'events', joined, subscriptions),
+    announcements: mergePersonalFeed(workspaceAnnouncements, 'announcements', joined, subscriptions),
+    usePublicSnapshot: true,
   }
 }

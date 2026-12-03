@@ -1,5 +1,7 @@
 import { useState, useEffect, useId, useRef } from 'react'
 import { X, Check, Search, ChevronDown, MoreHorizontal, LoaderCircle, Users } from 'lucide-react'
+import { useMenuHitTarget } from './useMenuHitTarget'
+import { getClubCategoryMeta } from '../utils/clubCategories'
 
 /**
  * Google Material Design 3 (M3) & Google Workspace UI Primitives for ClubHub.
@@ -78,7 +80,7 @@ export function ClubHubLogo({ size = 36, className = '' }) {
 // ── Material 3 Button Primitive ──
 // Variants: 'filled' | 'tonal' | 'outlined' | 'text' | 'danger' | 'danger-tonal'
 // Sizes: 'sm' (32px) | 'md' (40px) | 'lg' (44px)
-// Keep pending labels in the same centered space as the idle label.
+// Keep each visible icon and label together inside the width reserved for longer states.
 // pendingLabel and reserveLabels participate in sizing while hidden from assistive technology.
 export function Button({
   children,
@@ -101,41 +103,11 @@ export function Button({
   const leading = icon || leadingIcon
   const hasLeading = Boolean(leading)
   const hasTrailing = Boolean(trailingIcon)
-  const hasLabel = children != null
   const labelSpinner = pending !== undefined && !hasLeading && !hasTrailing
-
-  let sizeClasses = ''
-  if (size === 'sm') {
-    const pad =
-      variant === 'text'
-        ? 'px-3'
-        : hasLabel && hasLeading && !hasTrailing
-          ? 'pl-3 pr-4'
-          : hasLabel && !hasLeading && hasTrailing
-            ? 'pl-4 pr-3'
-            : 'px-4'
-    sizeClasses = `h-8 min-h-[32px] text-xs gap-1.5 ${pad}`
-  } else if (size === 'lg') {
-    const pad =
-      variant === 'text'
-        ? 'px-4'
-        : hasLabel && hasLeading && !hasTrailing
-          ? 'pl-5 pr-6'
-          : hasLabel && !hasLeading && hasTrailing
-            ? 'pl-6 pr-5'
-            : 'px-6'
-    sizeClasses = `h-11 min-h-[44px] text-sm gap-2 ${pad}`
-  } else {
-    const pad =
-      variant === 'text'
-        ? 'px-3.5'
-        : hasLabel && hasLeading && !hasTrailing
-          ? 'pl-4 pr-6'
-          : hasLabel && !hasLeading && hasTrailing
-            ? 'pl-6 pr-4'
-            : 'px-6'
-    sizeClasses = `min-h-9 py-1.5 text-sm gap-2 ${pad}`
-  }
+  const visibleLabel = pending && pendingLabel ? pendingLabel : children
+  const measuredLabels = [...new Set([...reserveLabels, pendingLabel, pending && pendingLabel ? children : null].filter(label => typeof label === 'string' && label))]
+  const sizeClasses = size === 'sm' ? 'min-h-8 px-3.5 py-1 text-[13px] gap-1.5'
+    : size === 'lg' ? 'min-h-11 px-5 py-2 text-sm gap-2' : 'min-h-10 px-4 py-1.5 text-sm gap-2'
 
   const variantMap = {
     filled:
@@ -172,37 +144,36 @@ export function Button({
       title={title}
       aria-label={ariaLabel}
       aria-busy={pending || undefined}
+      data-button-variant={variant}
       data-button-padding={labelSpinner && size !== 'sm' && !variant.startsWith('text') ? 'wide' : undefined}
       aria-disabled={pending || undefined}
-      className={`ui-touch md-state-layer inline-flex items-center justify-center rounded-full font-medium tracking-[0.01em] select-none shrink-0 transition-[box-shadow,border-color,background-color,color] duration-150 ${
+      className={`ui-touch md-state-layer inline-flex max-w-full items-center justify-center rounded-full font-medium leading-tight tracking-[0.01em] select-none shrink-0 transition-[box-shadow,border-color,background-color,color] duration-150 ${
         disabled ? 'opacity-40 cursor-not-allowed pointer-events-none' : 'cursor-pointer'
       } ${sizeClasses} ${variantClasses} ${className} ${labelSpinner ? 'async-label-button' : ''}`}
       {...rest}
     >
-      {hasLeading && (
-        <span className="relative inline-grid place-items-center shrink-0">
-          <span className={`col-start-1 row-start-1 inline-flex ${pending ? 'invisible' : ''}`}>{leading}</span>
-          {pending && <LoaderCircle aria-hidden="true" size={14} className="absolute motion-safe:animate-spin" />}
-        </span>
-      )}
-      {children != null && (pendingLabel || reserveLabels.length ? (
-        <span className="inline-grid min-w-0 place-items-center">
-          {pendingLabel && <span aria-hidden="true" className="invisible col-start-1 row-start-1">{pendingLabel}</span>}
-          {reserveLabels.map(label => (
-            <span aria-hidden="true" key={label} className="invisible col-start-1 row-start-1">{label}</span>
-          ))}
-          <span className={`col-start-1 row-start-1 ${pending && pendingLabel ? 'invisible' : ''}`} aria-hidden={pending && pendingLabel ? true : undefined}>
-            {children}
+      <span className="button-layout">
+        {measuredLabels.map(label => (
+          <span key={label} aria-hidden="true" className="button-content invisible">
+            {hasLeading && <span className="button-icon" />}
+            <span>{label}</span>
+            {hasTrailing && <span className="button-icon" />}
           </span>
-          {pending && pendingLabel && <span className="col-start-1 row-start-1">{pendingLabel}</span>}
+        ))}
+        <span className="button-content">
+          {hasLeading && (
+            <span className="button-icon" aria-hidden="true">
+              {pending ? <LoaderCircle size={14} className="motion-safe:animate-spin" /> : leading}
+            </span>
+          )}
+          {visibleLabel != null && <span className="button-label">{visibleLabel}</span>}
+          {hasTrailing && (
+            <span className="button-icon" aria-hidden="true">
+              {pending && !hasLeading ? <LoaderCircle size={14} className="motion-safe:animate-spin" /> : trailingIcon}
+            </span>
+          )}
         </span>
-      ) : <span>{children}</span>)}
-      {trailingIcon && (
-        <span className="relative inline-grid place-items-center shrink-0">
-          <span className={`inline-flex ${pending && !hasLeading ? 'invisible' : ''}`}>{trailingIcon}</span>
-          {pending && !hasLeading && <LoaderCircle aria-hidden="true" size={14} className="absolute motion-safe:animate-spin" />}
-        </span>
-      )}
+      </span>
       {pending && labelSpinner && (
         <LoaderCircle aria-hidden="true" size={12} className="async-label-spinner motion-safe:animate-spin" />
       )}
@@ -271,7 +242,7 @@ export function SegmentedControl({
   className = '',
   ariaLabel,
 }) {
-  const heightClass = size === 'sm' ? 'h-8 min-h-[32px] px-3 text-xs' : 'h-10 min-h-[40px] px-4 text-sm'
+  const heightClass = size === 'sm' ? 'min-h-8 px-3 py-1.5 text-[13px]' : 'min-h-10 px-4 py-2 text-sm'
 
   return (
     <div
@@ -287,7 +258,7 @@ export function SegmentedControl({
             type="button"
             aria-pressed={isSelected}
             onClick={() => onChange && onChange(opt.value)}
-            className={`ui-touch md-state-layer flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 font-medium border-none cursor-pointer transition-colors duration-150 whitespace-nowrap ${heightClass} ${
+            className={`ui-touch md-state-layer flex-auto sm:flex-initial inline-flex items-center justify-center gap-1.5 font-medium leading-tight text-center border-none cursor-pointer transition-colors duration-150 ${heightClass} ${
               isSelected
                 ? 'bg-[var(--secondary-container)] text-[var(--on-secondary-container)]'
                 : 'bg-transparent text-[var(--text-muted)] hover:text-[var(--text)]'
@@ -319,11 +290,28 @@ export function SegmentedControl({
 
 // ── Material 3 Primary Underline Tabs ──
 export function Tabs({ tabs = [], activeId, onChange, ariaLabel, className = '' }) {
+  function navigateTabs(event) {
+    const index = tabs.findIndex(tab => tab.id === activeId)
+    let next
+    switch (event.key) {
+      case 'ArrowLeft': next = (index + tabs.length - 1) % tabs.length; break
+      case 'ArrowRight': next = (index + 1) % tabs.length; break
+      case 'Home': next = 0; break
+      case 'End': next = tabs.length - 1; break
+      default: return
+    }
+    if (!tabs[next]) return
+    event.preventDefault()
+    onChange?.(tabs[next].id)
+    event.currentTarget.querySelectorAll('[role="tab"]')[next]?.focus({ preventScroll: true })
+  }
+
   return (
     <div
       role="tablist"
       aria-label={ariaLabel}
-      className={`flex items-center gap-1 overflow-x-auto no-scrollbar border-b border-[var(--border)] select-none ${className}`}
+      onKeyDown={navigateTabs}
+      className={`flex items-center gap-1 select-none ${className}`}
     >
       {tabs.map(tab => {
         const isActive = activeId === tab.id
@@ -333,8 +321,9 @@ export function Tabs({ tabs = [], activeId, onChange, ariaLabel, className = '' 
             type="button"
             role="tab"
             aria-selected={isActive}
+            tabIndex={isActive ? 0 : -1}
             onClick={() => onChange && onChange(tab.id)}
-            className={`md-state-layer relative inline-flex items-center gap-2 px-4 h-11 min-h-[44px] text-sm font-medium bg-transparent border-none cursor-pointer shrink-0 whitespace-nowrap transition-colors ${
+            className={`md-state-layer relative inline-flex items-center gap-2 px-3 h-11 min-h-[44px] rounded-lg text-sm font-medium bg-transparent border-none cursor-pointer shrink-0 whitespace-nowrap transition-colors ${
               isActive
                 ? 'text-[var(--blue)]'
                 : 'text-[var(--text-muted)] hover:text-[var(--text)]'
@@ -363,7 +352,7 @@ export function Tabs({ tabs = [], activeId, onChange, ariaLabel, className = '' 
             {isActive && (
               <span
                 aria-hidden="true"
-                className="absolute bottom-0 left-3 right-3 h-[3px] rounded-t-full bg-[var(--blue)]"
+                className="absolute bottom-0 inset-x-3 h-[2px] rounded-full bg-[var(--blue)]"
               />
             )}
           </button>
@@ -415,21 +404,23 @@ export function FilterChip({
 export function PageToolbar({ title, context, actions }) {
   return (
     <div className="page-toolbar">
-      <div className="min-w-0">
+      <div className="page-toolbar-heading">
         <h1 tabIndex={-1} className="page-title">{title}</h1>
         {context}
       </div>
-      {actions && <div className="flex flex-wrap items-center gap-2 min-w-0">{actions}</div>}
+      {actions && <div className="page-toolbar-actions">{actions}</div>}
     </div>
   )
 }
 
 export function ActionDisclosure({
   label, count, pending, pendingLabel, icon, iconOnly = false, children, className = '', panelClassName = '',
+  variant = 'outlined-neutral',
 }) {
   const [open, setOpen] = useState(false)
   const root = useRef(null)
   const id = useId()
+  const menuHitTarget = useMenuHitTarget()
 
   function close({ restoreFocus = true } = {}) {
     setOpen(false)
@@ -457,25 +448,26 @@ export function ActionDisclosure({
       }}
     >
       {iconOnly ? (
-        <IconButton variant="outlined" size="sm" selected={Boolean(count)} ariaLabel={label} title={label} aria-controls={id} aria-expanded={open} onClick={() => setOpen(value => !value)}>
+        <IconButton variant="outlined" size="sm" className="menu-trigger" selected={Boolean(count)} ariaLabel={label} title={label} aria-controls={id} aria-expanded={open} onClick={() => setOpen(value => !value)}>
           {icon || <MoreHorizontal size={18} />}
         </IconButton>
       ) : (
-        <Button variant="outlined-neutral" size="sm"
+        <Button variant={variant} size="sm" className="menu-trigger"
           icon={pending ? <LoaderCircle size={14} className="motion-safe:animate-spin" /> : icon}
           trailingIcon={<ChevronDown size={14} />}
           reserveLabels={pendingLabel ? [label, pendingLabel] : undefined}
           aria-busy={pending || undefined}
           aria-controls={id} aria-expanded={open} onClick={() => setOpen(value => !value)}>
           {pending && pendingLabel ? pendingLabel : label}
-          {count !== undefined && (
-            <span className={`ml-1 inline-block min-w-[2ch] tabular-nums ${count ? '' : 'invisible'}`}>
+          {count > 0 && (
+            <span className="ml-1 tabular-nums">
               {count > 99 ? '99+' : count}
             </span>
           )}
         </Button>
       )}
-      <div id={id} hidden={!open} className={`action-disclosure absolute right-0 top-full z-30 mt-1 min-w-44 rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-1 shadow-[var(--shadow-md)] ${panelClassName}`}>
+      <div id={id} hidden={!open} {...menuHitTarget}
+        className={`menu-surface menu-list action-disclosure absolute right-0 top-full z-30 mt-1 min-w-44 border border-[var(--border)] bg-[var(--bg-card)] shadow-[var(--shadow-md)] ${panelClassName}`}>
         {open && children(close)}
       </div>
     </div>
@@ -486,7 +478,7 @@ export function ActionItem({ children, icon, onClick, disabled, pending, pending
   return (
     <button
       type="button"
-      className={`ui-touch flex min-h-9 w-full items-center gap-2 rounded-lg px-3 py-1.5 text-left text-sm hover:bg-[var(--bg-subtle)] disabled:opacity-45 ${danger ? 'text-[var(--red-ink)]' : 'text-[var(--text)]'}`}
+      className={`menu-item flex w-full items-center gap-2 py-1.5 text-left text-sm hover:bg-[var(--bg-subtle)] disabled:opacity-45 ${danger ? 'text-[var(--red-ink)]' : 'text-[var(--text)]'}`}
       onClick={event => {
         if (!pending) onClick?.(event)
       }}
@@ -659,9 +651,15 @@ export function IconBadge({
 }
 
 // ── Official Club Logo Avatar (Clean Flat Fallback — Zero Glossy Bevels) ──
+export function ClubCategoryChip({ club }) {
+  const category = getClubCategoryMeta(club?.category || club)
+  return <span className="club-category-chip" data-tone={category.color}>{category.label}</span>
+}
+
 export function ClubAvatar({ club, size = 40, className = '' }) {
-  const bg = club?.avatarBg || '#1A73E8'
-  const iconSize = Math.round(size * 0.54)
+  const category = getClubCategoryMeta(club?.category || club)
+  const words = cleanText(club?.name || '').split(/\s+/).filter(Boolean)
+  const initials = words.slice(0, 2).map(word => Array.from(word)[0]).join('').toLocaleUpperCase()
   const rawUrl =
     club?.discordIconUrl ||
     club?.logoUrl ||
@@ -682,24 +680,22 @@ export function ClubAvatar({ club, size = 40, className = '' }) {
 
   return (
     <div
-      className={`rounded-xl overflow-hidden flex items-center justify-center text-white shrink-0 select-none border border-[var(--border)] ${className}`}
-      style={{
-        width: size,
-        height: size,
-        background: bg,
-      }}
+      className={`club-avatar rounded-xl overflow-hidden flex items-center justify-center shrink-0 select-none border border-[var(--border)] ${className}`}
+      data-tone={category.color}
+      aria-hidden="true"
+      style={{ width: size, height: size, fontSize: Math.round(size * 0.31) }}
     >
       {effectiveSrc ? (
         <img
           src={effectiveSrc}
-          alt={cleanText(club?.name || 'Club logo')}
+          alt=""
           referrerPolicy="no-referrer"
           loading="lazy"
           onError={() => setImgStage(prev => prev + 1)}
           className="w-full h-full object-cover rounded-[inherit]"
         />
       ) : (
-        <Users size={iconSize} aria-hidden="true" />
+        initials || <Users size={Math.round(size * 0.5)} />
       )}
     </div>
   )
@@ -819,7 +815,7 @@ export function SearchBox({
     <div
       className={`flex items-center gap-3 rounded-full transition-all duration-150 max-w-full min-w-0 ${
         isTopbar
-          ? 'px-4 h-11 sm:h-12 bg-[var(--md-surface-container)] border border-transparent focus-within:bg-[var(--bg-card)] focus-within:border-[var(--border)] focus-within:shadow-[var(--shadow-md)]'
+          ? 'topbar-search-field px-4 h-11 sm:h-12 bg-[var(--md-surface-container-high)] border hover:border-[var(--md-outline)] focus-within:bg-[var(--bg-card)] focus-within:border-[var(--blue)] focus-within:shadow-[var(--shadow-md)]'
           : 'px-3.5 h-11 sm:h-10 bg-[var(--bg-card)] border border-[var(--md-outline-variant)] hover:border-[var(--md-outline)] focus-within:border-[var(--blue)] focus-within:shadow-[0_0_0_1px_var(--blue)]'
       } ${className}`}
       style={{ width }}
@@ -998,7 +994,7 @@ export function SectionHeader({
           )}
         </div>
       </div>
-      {action && <div className="shrink-0 flex items-center gap-2">{action}</div>}
+      {action && <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">{action}</div>}
     </div>
   )
 }

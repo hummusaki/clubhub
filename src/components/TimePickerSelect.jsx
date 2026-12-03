@@ -1,7 +1,8 @@
 import Select, { useAnchoredPopup } from './Select'
 import { useState, useEffect, useMemo, useRef, useId } from 'react'
-import { Calendar, Clock, ChevronDown, Check, X } from 'lucide-react'
+import { Clock, ChevronDown, Check, X } from 'lucide-react'
 import { normalizeTime24h, formatClockTime } from '../utils/taskReminders'
+import { useMenuHitTarget } from './useMenuHitTarget'
 
 const HALF_HOUR_SLOTS_24H = (() => {
   const slots = []
@@ -13,6 +14,7 @@ const HALF_HOUR_SLOTS_24H = (() => {
   slots.push('23:59')
   return slots
 })()
+const EXACT_TIME_SELECT = 'menu-select bg-[var(--bg-card)] text-xs font-medium text-[var(--text)] border border-[var(--border)]'
 
 function parseParts(hhmm, is24h) {
   const clean = normalizeTime24h(hhmm) || '17:00'
@@ -57,7 +59,8 @@ export function TimePickerSelect({
   const triggerRef = useRef(null)
   const listRef = useRef(null)
   const popupRef = useRef(null)
-  useAnchoredPopup(open, rootRef, popupRef, { minWidth: 260 })
+  const menuHitTarget = useMenuHitTarget()
+  useAnchoredPopup(open, rootRef, popupRef, { minWidth: 280, preferredHeight: 248 })
   const activeOptionRef = useRef(null)
   const optionsId = useId()
 
@@ -102,7 +105,8 @@ export function TimePickerSelect({
     if (onChange) onChange(next24)
   }
 
-  const scrollTargetSlot = cleanVal || '09:00'
+  const scrollTargetSlot = !cleanVal ? '09:00' : HALF_HOUR_SLOTS_24H.includes(cleanVal)
+    ? cleanVal : `${cleanVal.slice(0, 2)}:${Number(cleanVal.slice(3)) < 30 ? '00' : '30'}`
 
   return (
     <div ref={rootRef} className="relative w-full" onKeyDown={e => {
@@ -122,7 +126,8 @@ export function TimePickerSelect({
           ref={triggerRef}
           type="button"
           aria-label={ariaLabel}
-          aria-controls={optionsId}
+          aria-controls={open ? optionsId : undefined}
+          aria-haspopup="dialog"
           aria-expanded={open}
           onClick={() => setOpen(v => !v)}
           className="ui-touch flex-1 min-w-0 flex items-center gap-2 py-1.5 bg-transparent border-none text-left cursor-pointer"
@@ -142,7 +147,7 @@ export function TimePickerSelect({
             className={`ml-auto shrink-0 transition-transform ${open ? 'rotate-180 text-[var(--blue)]' : 'text-[var(--text-light)]'}`} />
         </button>
 
-        <div className="flex items-center gap-1 shrink-0">
+        {cleanVal && (
             <button
               type="button"
               onClick={e => {
@@ -150,14 +155,12 @@ export function TimePickerSelect({
                 if (onChange) onChange('')
               }}
               aria-label="Clear due time"
-              aria-hidden={!cleanVal || undefined}
-              disabled={!cleanVal}
               title="Clear time (set to All day)"
-              className="ui-touch w-5 h-5 rounded-md bg-transparent hover:bg-[var(--bg-subtle)] text-[var(--text-light)] hover:text-[var(--text)] border-none flex items-center justify-center cursor-pointer disabled:invisible"
+              className="ui-touch w-6 h-6 shrink-0 rounded-md bg-transparent hover:bg-[var(--bg-subtle)] text-[var(--text-light)] hover:text-[var(--text)] border-none flex items-center justify-center cursor-pointer"
             >
               <X size={12} />
             </button>
-        </div>
+        )}
       </div>
 
       {open && (
@@ -165,14 +168,16 @@ export function TimePickerSelect({
           ref={popupRef}
           id={optionsId}
           popover="manual"
-          className="anchored-popup dense-controls rounded-xl bg-[var(--bg-card)] border border-[var(--border-strong)] shadow-[var(--shadow-md)]"
+          role="dialog" aria-label="Choose due time"
+          {...menuHitTarget}
+          className="anchored-popup time-picker-panel menu-surface bg-[var(--bg-card)] border border-[var(--border)] shadow-[var(--shadow-md)]"
         >
           {/* 1. All-Day Option */}
-          <div className="p-1.5 border-b border-[var(--border-subtle)]">
+          <div className="shrink-0 pb-1 border-b border-[var(--border)]">
             <button
               type="button"
               onClick={() => handleSelectSlot('')}
-              className={`w-full px-2.5 py-2 rounded-lg text-xs font-semibold flex items-center justify-between cursor-pointer border-none transition-colors ${
+              className={`menu-item w-full py-1.5 text-xs font-semibold flex items-center justify-between cursor-pointer border-none transition-colors ${
                 !cleanVal
                   ? 'bg-[var(--blue-light)] text-[var(--blue-ink)]'
                   : 'bg-transparent text-[var(--text)] hover:bg-[var(--bg-surface)]'
@@ -184,11 +189,10 @@ export function TimePickerSelect({
           </div>
 
           {/* 2. Quick Scrollable Time List */}
-          <div ref={listRef} className="max-h-[208px] overflow-y-auto p-1.5 space-y-0.5">
+          <div ref={listRef} className="menu-list time-picker-slots">
             {HALF_HOUR_SLOTS_24H.map(slot => {
               const selected = cleanVal === slot
-              const isScrollAnchor =
-                selected || (!HALF_HOUR_SLOTS_24H.includes(cleanVal) && slot === scrollTargetSlot)
+              const isScrollAnchor = slot === scrollTargetSlot
               const slotLabel =
                 slot === '23:59'
                   ? `${formatClockTime(slot, timeFormat)} (End of day)`
@@ -200,7 +204,7 @@ export function TimePickerSelect({
                   ref={isScrollAnchor ? activeOptionRef : null}
                   type="button"
                   onClick={() => handleSelectSlot(slot)}
-                  className={`w-full px-2.5 py-1.5 rounded-lg text-xs flex items-center justify-between cursor-pointer border-none transition-colors ${
+                  className={`menu-item w-full py-1.5 text-xs flex items-center justify-between cursor-pointer border-none transition-colors ${
                     selected
                       ? 'bg-[var(--blue-light)] text-[var(--blue-ink)] font-bold'
                       : 'bg-transparent text-[var(--text)] hover:bg-[var(--bg-surface)] font-medium'
@@ -214,27 +218,24 @@ export function TimePickerSelect({
           </div>
 
           {/* 3. Exact Custom Hour : Minute Controls */}
-          <div className="p-2 bg-[var(--bg-surface)] border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-1.5">
-            <div className="flex flex-wrap items-center gap-1 min-w-0">
-              <span className="text-[10.5px] font-semibold text-[var(--text-muted)] mr-0.5 shrink-0">
-                Exact:
-              </span>
+          <div className="time-picker-footer">
+            <div className="time-picker-custom" role="group" aria-label="Exact time">
               <Select
                 aria-label="Hour"
                 value={parts.hour}
                 onValueChange={nextValue => handlePartChange({ hour: nextValue })}
-                className="min-h-[28px] px-1.5 rounded-lg bg-[var(--bg-card)] text-xs font-semibold font-mono-num text-[var(--text)] border border-[var(--border)] cursor-pointer [--select-width:3.5rem]"
+                className={EXACT_TIME_SELECT}
                 options={(is24h
                   ? Array.from({ length: 24 }, (_, hour) => String(hour).padStart(2, '0'))
                   : ['12', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11']
                 ).map(hour => ({ value: hour, label: hour }))}
               />
-              <span className="text-xs font-bold text-[var(--text-muted)]">:</span>
+              <span aria-hidden="true" className="text-xs font-medium text-[var(--text-muted)]">:</span>
               <Select
                 aria-label="Minute"
                 value={parts.minute}
                 onValueChange={nextValue => handlePartChange({ minute: nextValue })}
-                className="min-h-[28px] px-1.5 rounded-lg bg-[var(--bg-card)] text-xs font-semibold font-mono-num text-[var(--text)] border border-[var(--border)] cursor-pointer [--select-width:3.5rem]"
+                className={EXACT_TIME_SELECT}
                 options={minuteChoices.map(m => ({ value: m, label: String(m) }))}
               />
               {!is24h && (
@@ -242,7 +243,7 @@ export function TimePickerSelect({
                   aria-label="AM or PM"
                   value={parts.period}
                   onValueChange={nextValue => handlePartChange({ period: nextValue })}
-                  className="min-h-[28px] px-1.5 rounded-lg bg-[var(--bg-card)] text-xs font-semibold text-[var(--text)] border border-[var(--border)] cursor-pointer [--select-width:3.75rem]"
+                  className={EXACT_TIME_SELECT}
                   options={[
                     { value: "AM", label: String("AM") },
                     { value: "PM", label: String("PM") },
@@ -260,76 +261,12 @@ export function TimePickerSelect({
                 setOpen(false)
                 triggerRef.current?.focus({ preventScroll: true })
               }}
-              className="px-2.5 min-h-[28px] rounded-lg bg-[var(--blue)] text-[var(--on-blue)] text-[11px] font-medium border-none cursor-pointer shrink-0 hover:opacity-90"
+              className="menu-item bg-[var(--blue)] text-[var(--on-blue)] text-[11px] font-medium border-none cursor-pointer shrink-0 hover:opacity-90"
             >
               Done
             </button>
           </div>
         </div>
-      )}
-    </div>
-  )
-}
-
-/**
- * Clean, full-box-clickable Date Picker Input with 1-click clear button.
- */
-export function DateInputField({
-  value = '',
-  onChange,
-  compact = false,
-  ariaLabel = 'Due date',
-}) {
-  const inputRef = useRef(null)
-
-  function handleOpenNativeCalendar() {
-    const el = inputRef.current
-    if (!el) return
-    try {
-      if (typeof el.showPicker === 'function') {
-        el.showPicker()
-      }
-    } catch {
-      // Ignore if browser disallows programmatic showPicker
-    }
-  }
-
-  return (
-    <div
-      className={`relative w-full ${
-        compact ? 'min-h-[38px]' : 'min-h-[40px]'
-      } px-3 rounded-lg bg-[var(--bg-surface)] border border-[var(--md-outline)] focus-within:border-[var(--blue)] focus-within:ring-2 focus-within:ring-[var(--blue)]/15 flex items-center gap-2 transition-colors`}
-    >
-      <Calendar
-        size={14}
-        onClick={handleOpenNativeCalendar}
-        className={
-          value
-            ? 'text-[var(--blue)] shrink-0 cursor-pointer'
-            : 'text-[var(--text-light)] shrink-0 cursor-pointer'
-        }
-      />
-      <input
-        ref={inputRef}
-        type="date"
-        value={value || ''}
-        onClick={handleOpenNativeCalendar}
-        onChange={e => onChange && onChange(e.target.value)}
-        aria-label={ariaLabel}
-        className={`flex-1 min-w-0 bg-transparent border-none outline-none cursor-pointer ${
-          compact ? 'text-xs' : 'text-sm'
-        } ${value ? 'font-semibold text-[var(--text)]' : 'text-[var(--text-muted)]'} py-1.5`}
-      />
-      {value && (
-        <button
-          type="button"
-          onClick={() => onChange && onChange('')}
-          aria-label="Clear due date"
-          title="Clear date"
-          className="w-5 h-5 rounded-md bg-transparent hover:bg-[var(--bg-subtle)] text-[var(--text-light)] hover:text-[var(--text)] border-none flex items-center justify-center cursor-pointer shrink-0"
-        >
-          <X size={12} />
-        </button>
       )}
     </div>
   )
