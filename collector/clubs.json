@@ -256,7 +256,7 @@
     "category": "tech & science",
     "email": null,
     "description": "We are a student run organization that strives to create a supportive and inclusive community for people of all backgrounds and skill levels who are passionate about computer science to learn and network.",
-    "discord": "https://discord.gg/zxexESCz8N",
+    "discord": "https://discord.gg/fhzvdq8c5E",
     "discordGuildId": "893648956372971552",
     "discordServerName": "UCSC ACM",
     "discordFollowable": false,
@@ -758,12 +758,12 @@
     "discordFollowable": true,
     "discordMemberCount": 394,
     "discordOnlineCount": 74,
+    "discordIconUrl": "https://cdn.discordapp.com/icons/1302471380754763797/3b98ef19436376043e36623fa2e9088f.png?size=128",
     "iconUrl": "https://scontent-sjc3-1.cdninstagram.com/v/t51.2885-19/472733867_975712094421269_2584838070520844917_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby41MTIuYzIifQ&_nc_ht=scontent-sjc3-1.cdninstagram.com&_nc_cat=105&_nc_oc=Q6cZ2gGeuMdjOlmk-jHg5iMBQmwDrMj4IzyU3pIYoumFk4EUi7cPQge_mJWdAeOqEO7-wpY&_nc_ohc=BkhHgl4w2fMQ7kNvwH4keVQ&_nc_gid=CDjomsRvzX7M4utNk-542w&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GKtYLRwVgcqsZ3cDAHUSTbOHMN8jbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQTDQt1WU_TPsV11eqM3NoMGxHz5Pt3FekQCD55parZ_vA&oe=6B0A912E&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery",
       "someca"
-    ],
-    "discordIconUrl": "https://cdn.discordapp.com/icons/1302471380754763797/3b98ef19436376043e36623fa2e9088f.png?size=128"
+    ]
   },
   {
     "name": "Cowell Student Senate",
@@ -1912,7 +1912,7 @@
     "category": "service & advocacy",
     "email": "portersenatechair@ucsc.edu",
     "description": "Porter Student Senate : All Porter students are welcome. Senate funds creative projects and events, and offers additional grants through the Creative & Innovative Project Grant.",
-    "discord": "https://discord.gg/xMkchjNS7M",
+    "discord": "https://discord.gg/vZYKafSQB4",
     "discordGuildId": "695571084325421137",
     "discordServerName": "Porter Activities",
     "discordFollowable": true,
@@ -2270,9 +2270,9 @@
     "category": "media & arts",
     "email": "sluganime@ucsc.edu",
     "description": "The Slug Anime and Manga Association (SAMA) is UCSC’s anime club! Our goal is to create a warm, fun space for anybody with an interest in Japanese media. We also aim to promote artists creating inspired original works and host events quarterly where artists can showcase their work!",
-    "discord": "https://discord.gg/aTeeAAH",
+    "discord": "https://discord.gg/allstar",
     "discordGuildId": "710745950380884009",
-    "discordServerName": "Slug Anime & Manga Association",
+    "discordServerName": "All Star",
     "discordFollowable": true,
     "discordMemberCount": 2256,
     "discordOnlineCount": 340,
