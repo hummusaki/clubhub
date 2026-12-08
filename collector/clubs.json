@@ -1,5 +1,15 @@
 [
   {
+    "name": "180 Degrees Consulting",
+    "instagram": "ucsc180dc",
+    "category": "pre-professional",
+    "email": "snettam@180dc.org",
+    "description": "180 Degrees Consulting is committed to providing high-quality management consulting services to socially conscious non-profit organizations and social enterprises.",
+    "sources": [
+      "someca"
+    ]
+  },
+  {
     "name": "3D Animated Short Film Club",
     "instagram": "ucsc.3danimationclub",
     "category": "media & arts",
@@ -10,7 +20,7 @@
     "discordFollowable": false,
     "discordMemberCount": 40,
     "discordOnlineCount": 3,
-    "iconUrl": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-19/825466661_18116831881864346_8147476868665764035_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby41NDAuYzIifQ&_nc_ht=scontent-sea5-2.cdninstagram.com&_nc_cat=102&_nc_oc=Q6cZ2gHeJ7ZTnpnAN4kj9XLRkR81j4nfHij5avuuSyV38Gr329uoi6DG-I_qtmzgBjXFEAw&_nc_ohc=MqbBgf8515cQ7kNvwGCfRKD&_nc_gid=5oMYJw1lDyusrTIjZkPjFw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GCWfMzGaJMagKV1AAMPoiHwLpxFxbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQXL99KWGDXospoSPK7ECvgmrTEx4m1WTO7-68zDGebD4A&oe=6B1D1DF3&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.82787-19/825466661_18116831881864346_8147476868665764035_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby41NDAuYzIifQ&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=102&_nc_oc=Q6cZ2gFG0ktROsN3AJdJfbSEvQjdvsuuMiH-ekEIm4VLHZO9akUo2mYcbqI1fAbh8YQ8fO0&_nc_ohc=MqbBgf8515cQ7kNvwGoq-W2&_nc_gid=EMiXPCCwoOQEiILw5uQe0w&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GCWfMzGaJMagKV1AAMPoiHwLpxFxbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQU_lXwXKgvGz0n4LiojLvjNoS-LR0T_88PNTmIozZe2Gw&oe=6B1E3733&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -33,6 +43,16 @@
     "category": "tech & science",
     "email": "ucsc.women.in.physics@gmail.com",
     "description": "An organization dedicated to supporting gender minorities in physics. We strive to support and build community in our members.",
+    "sources": [
+      "someca"
+    ]
+  },
+  {
+    "name": "ACE Pre-PhD Club",
+    "instagram": "aceprephd",
+    "category": "pre-professional",
+    "email": "aceprephd@gmail.com",
+    "description": "The Ace Pre-PhD club supports and empowers UCSC undergraduates interested in pursuing a PhD, particularly in STEM fields, through skill-building workshops, mentorship, guest speaker events, and application preparation.",
     "sources": [
       "someca"
     ]
@@ -139,11 +159,31 @@
     ]
   },
   {
+    "name": "American Society for Microbiology Student Chapter at UC Santa Cruz (ASM Slugs)",
+    "instagram": "asm.slugs",
+    "category": "community",
+    "email": "asmslugs@gmail.com",
+    "description": "The purpose of ASM Slugs is to build a community and interest around microbiology for students at all levels and from all majors. Come for talks by researchers about what they actually do, and stay for the hands-on experiments!",
+    "sources": [
+      "someca"
+    ]
+  },
+  {
+    "name": "Anakbayan Santa Cruz",
+    "instagram": "anakbayansc",
+    "category": "community",
+    "email": "anakbayansc@protonmail.com",
+    "description": "Promoting and uplifting Pilipinx/Filipino youth and students to fight for national democracy in the Philippines",
+    "sources": [
+      "someca"
+    ]
+  },
+  {
     "name": "Anti-Imperialist South Asian Association",
     "instagram": "aisaa_ucsc",
     "category": "cultural",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.2885-19/427714975_7108544602514842_5649583440559167297_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby42MjkuYzIifQ&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=110&_nc_oc=Q6cZ2gHAw62bToWBJZau3q-JW3hT5EaJuVHQYBR5jNOP0w1Yagm33WBkG5el3Qioms-KgE0&_nc_ohc=EfwXhw6lHDcQ7kNvwGYBhNT&_nc_gid=Pq_WaJNjF7qTbXck4U65Kg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GJ9pfhmaJecDL0EZAEFXddc0WmdObkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQVcozAFgVCf8g0tm7nvBvv9tGYDFKlq6fk_4jO5N7mayg&oe=6B1D1E8E&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.2885-19/427714975_7108544602514842_5649583440559167297_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby42MjkuYzIifQ&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=110&_nc_oc=Q6cZ2gFnu47e2GIvIbkVe53nuGoBqjDSPqBWp6dVRjnnSkfMbbZUfBYPSaWdbb9q-WTcwq8&_nc_ohc=EfwXhw6lHDcQ7kNvwE422z8&_nc_gid=dtx51aG8Qaii3ZCA7VM-Qw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GJ9pfhmaJecDL0EZAEFXddc0WmdObkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQVeqoun_uIiN701cz8qxCCfXF182BqjFOgjT3vnqzYNaQ&oe=6B1E37CE&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -159,13 +199,15 @@
     ]
   },
   {
-    "name": "Arab Student Union",
+    "name": "Arab Student Union (ASU)",
     "instagram": "ucsc.asu",
     "category": "service & advocacy",
-    "email": null,
+    "email": "arabstudentunion.ucsc@gmail.com",
+    "description": "The Arab Student Union is a cultural club that promotes Arab culture. Our goal is to support Arab students and create a welcoming community at UCSC!",
     "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.2885-19/460033256_1608731553041837_3095225623013298720_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby45NTIuYzIifQ&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=105&_nc_oc=Q6cZ2gFXFMStzXfbnLx3gIcdKj-dQL0t89wL1-6y58P-U2pjGbUDb1jyynl1D3Oq1woshfc&_nc_ohc=6LZXrMM39sYQ7kNvwG5jzl1&_nc_gid=kno8bypwaJlpfRCeP7TlpQ&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GOiMaxutDcIAIrcFACASZQ9Oc-QqbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQWfbXU7snMY5WkeUUZNOBHNrUusZTDGbGDlcyqZqFIk8Q&oe=6B1D0F0B&_nc_sid=10d13b",
     "sources": [
-      "instagram_discovery"
+      "instagram_discovery",
+      "someca"
     ]
   },
   {
@@ -173,7 +215,7 @@
     "instagram": "archaeology_club_at_ucsc",
     "category": "tech & science",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-19/629990696_17863436154584964_5308861855164616649_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDAzLmMyIn0&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=100&_nc_oc=Q6cZ2gEILGcUDF4U1BKnxmefOe-81XRhHjyynn8hwN_vQRm2yt19KZIWhNK5magxcWcus6s&_nc_ohc=ofQ9bvbb6ysQ7kNvwEMNuGk&_nc_gid=a2qaasM8Z_6NrSA_JGOpZA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GCjljCWEP3ZWs3Y-AMlPtc663axJbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQVW5QBSaZHFHJR2Sj5zYa-CNnp2yWrmeniwe-IbMKgIQQ&oe=6B1D3370&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.82787-19/629990696_17863436154584964_5308861855164616649_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDAzLmMyIn0&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=100&_nc_oc=Q6cZ2gGaDoowj-zRRNpN4NzqSlnGOHRWfSEzboDKNuc0x2vbR-kN_u-GfTKN4fIhViC77ok&_nc_ohc=sOF_sY9fAiYQ7kNvwGJK8Ar&_nc_gid=YE-UxWe9AfgCHUOGBPGyYA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GCjljCWEP3ZWs3Y-AMlPtc663axJbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQXkhWJzwARxOwxXdSpZXm6vVwv0tr8rzGPZyKjvcTcuyQ&oe=6B1E4CB0&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -211,6 +253,16 @@
     "category": "cultural",
     "email": "apisa.slugs@gmail.com",
     "description": "The Asian Pacific Islander Student Alliance (APISA) emphasizes unity and empowerment through celebrating the diverse cultures and customs of the AA/PI (Asian/Pacific Islander) communities in higher education and beyond.",
+    "sources": [
+      "someca"
+    ]
+  },
+  {
+    "name": "Asili",
+    "instagram": "asiliucsc",
+    "category": "tech & science",
+    "email": "aymays@ucsc.edu",
+    "description": "Asili is a student run organization whose goal is to build community among Black students interested in natural and marine sciences. We help students stay connected through weekly community hours, peer mentoring, and events.",
     "sources": [
       "someca"
     ]
@@ -256,7 +308,7 @@
     "category": "tech & science",
     "email": null,
     "description": "We are a student run organization that strives to create a supportive and inclusive community for people of all backgrounds and skill levels who are passionate about computer science to learn and network.",
-    "discord": "https://discord.gg/fhzvdq8c5E",
+    "discord": "https://discord.com/invite/zxexESCz8N",
     "discordGuildId": "893648956372971552",
     "discordServerName": "UCSC ACM",
     "discordFollowable": false,
@@ -274,9 +326,19 @@
     "instagram": "awm.am.ucsc",
     "category": "tech & science",
     "email": null,
-    "iconUrl": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-19/619595546_17847662910634627_238024448314100356_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-sea5-2.cdninstagram.com&_nc_cat=107&_nc_oc=Q6cZ2gHAw62bToWBJZau3q-JW3hT5EaJuVHQYBR5jNOP0w1Yagm33WBkG5el3Qioms-KgE0&_nc_ohc=ZXUB1Oj_79kQ7kNvwER5WAt&_nc_gid=Pq_WaJNjF7qTbXck4U65Kg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GBpH7iSD_tvXWmg-AITKnoH5oU0DbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQXev_AczlvH56k5JDhD8u7OJCUn28i3zGiRtyXQk22twQ&oe=6B1D0638&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.82787-19/619595546_17847662910634627_238024448314100356_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=107&_nc_oc=Q6cZ2gFnu47e2GIvIbkVe53nuGoBqjDSPqBWp6dVRjnnSkfMbbZUfBYPSaWdbb9q-WTcwq8&_nc_ohc=ZXUB1Oj_79kQ7kNvwEDNtg3&_nc_gid=dtx51aG8Qaii3ZCA7VM-Qw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GBpH7iSD_tvXWmg-AITKnoH5oU0DbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQV1W1_8gcU9NhzaAs2WLOFisxC0DJbp-vIhEdzb-PzZuQ&oe=6B1E57B8&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
+    ]
+  },
+  {
+    "name": "Association of Muslims in Politics and Law",
+    "instagram": "amplucsc",
+    "category": "pre-professional",
+    "email": "afarkhan@ucsc.edu",
+    "description": "Our mission is to foster a supportive community for students interested in professional development, particularly in politics, law, and related fields. While we focus in these areas, we also aim to serve all who are interested in building a strong professional network.",
+    "sources": [
+      "someca"
     ]
   },
   {
@@ -309,16 +371,6 @@
     ]
   },
   {
-    "name": "Banana Slug",
-    "instagram": "banana.slug.club",
-    "category": "community",
-    "email": null,
-    "iconUrl": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-19/549199825_17848580361561299_999719902128630274_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-sea5-2.cdninstagram.com&_nc_cat=111&_nc_oc=Q6cZ2gEO3pn7TpAE-jqhXf6VvKC83LGo-qYvr0JbF_JcYANDf-Ai-ciqGV47_FT1aeXqsL4&_nc_ohc=mW9QH6gg8qcQ7kNvwFf0vdh&_nc_gid=VsJXWO6vLJjmDbSBlVUbWQ&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GNEfvCDTJDJ0MGk-AALqQ0n0t98NbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQX49YUEsm3v6cbYoLn2KbZsNsLObcad6GfDa_0VJlqb6A&oe=6B1CFFB9&_nc_sid=10d13b",
-    "sources": [
-      "instagram_discovery"
-    ]
-  },
-  {
     "name": "Banana Wugs Lingusitics Club",
     "instagram": "ucscbananawugs",
     "category": "pre-professional",
@@ -333,7 +385,7 @@
     "instagram": "bgsa_ucsc",
     "category": "cultural",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-19/943356985_17959145979039848_7869278422800305642_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=108&_nc_oc=Q6cZ2gHAw62bToWBJZau3q-JW3hT5EaJuVHQYBR5jNOP0w1Yagm33WBkG5el3Qioms-KgE0&_nc_ohc=WxZWuv1R9qwQ7kNvwERsALK&_nc_gid=Pq_WaJNjF7qTbXck4U65Kg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GDl8Ojho0IyEv80-AOqNqEUISzVtbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQXhJpTpeNziL7rtdu9JCMUjq3eGpXAy7Y28bL3jOloRMg&oe=6B1D2594&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.82787-19/943356985_17959145979039848_7869278422800305642_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=108&_nc_oc=Q6cZ2gFnu47e2GIvIbkVe53nuGoBqjDSPqBWp6dVRjnnSkfMbbZUfBYPSaWdbb9q-WTcwq8&_nc_ohc=yQO9S36B6OkQ7kNvwGgJUN7&_nc_gid=dtx51aG8Qaii3ZCA7VM-Qw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GDl8Ojho0IyEv80-AOqNqEUISzVtbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQU9MHnGvPuAoJToNeN4BquP0z6U_zysetsgkiN3Edghsg&oe=6B1E3ED4&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -429,7 +481,7 @@
     "discordMemberCount": 66,
     "discordOnlineCount": 5,
     "discordIconUrl": "https://cdn.discordapp.com/icons/1518003413269348433/5c1fc1799d37805a2aef2eacd6f649f5.png?size=128",
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-19/788304596_18096235727097345_334431227480543203_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=109&_nc_oc=Q6cZ2gEILGcUDF4U1BKnxmefOe-81XRhHjyynn8hwN_vQRm2yt19KZIWhNK5magxcWcus6s&_nc_ohc=ceJBO0v1bMUQ7kNvwFQ-rWQ&_nc_gid=a2qaasM8Z_6NrSA_JGOpZA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GNSS-C4BDkk2bkpAAOOPxvNtI6QEbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQXKIKeLQy8Lyo7DCYtATCgrL0O-KEppQqjCy34XihRU4w&oe=6B1D3324&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.82787-19/788304596_18096235727097345_334431227480543203_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=109&_nc_oc=Q6cZ2gGaDoowj-zRRNpN4NzqSlnGOHRWfSEzboDKNuc0x2vbR-kN_u-GfTKN4fIhViC77ok&_nc_ohc=6nCfvMd29DYQ7kNvwG8uAW0&_nc_gid=YE-UxWe9AfgCHUOGBPGyYA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GNSS-C4BDkk2bkpAAOOPxvNtI6QEbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQVkz-jhXvJX8f3xS6w4XOD4Pk5YnttJW11EwRpk0gYuPw&oe=6B1E4C64&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -451,7 +503,7 @@
     "instagram": "ucsc_bugclub",
     "category": "community",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-19/813733902_18090039461479947_1675122509609355863_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=103&_nc_oc=Q6cZ2gFLiX_EBY4Dqp5rdfo0zYz-kU2iAXDEAZlOO0vyuE7A0Z5fjv0JCWSxuUIsKJLuDmc&_nc_ohc=baLgAGhZs1oQ7kNvwG0lOix&_nc_gid=31Q8RjB-U5hjzy6nLpjAXA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GA6YgDALBhOIy0RAAFfKhhwMOz8XbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQXErM0nc2YhwxhoCPVA0_gXl-LJLEFb5vNzQmba7zzYXQ&oe=6B1D01CD&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.82787-19/813733902_18090039461479947_1675122509609355863_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=103&_nc_oc=Q6cZ2gGGvXLyFbFwHUMVTrxB7sL4WGxuVQ1U1OceL_Uz5gxN8Z1VOxqtg8kBF3DyfypG14M&_nc_ohc=baLgAGhZs1oQ7kNvwFfvhJg&_nc_gid=ZY_0N39qTEjBi7oBO_6P9A&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GA6YgDALBhOIy0RAAFfKhhwMOz8XbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQUHzWhTjcU45NGRvb-1R-f55zOTH7dzq4ws8_1IUjg_Ag&oe=6B1E534D&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -469,6 +521,16 @@
     "discordMemberCount": 340,
     "discordOnlineCount": 14,
     "discordIconUrl": "https://cdn.discordapp.com/icons/1309026182364135445/f0ea217ef1e6d4cbd7ab75bdcf05b02b.png?size=128",
+    "sources": [
+      "someca"
+    ]
+  },
+  {
+    "name": "California Public Interest Research Group (CALPIRG)",
+    "instagram": "calpirgucsc",
+    "category": "community",
+    "email": "abrodets@ucsc.edu",
+    "description": "We are a nonprofit student group that fights for social and environmental justice.",
     "sources": [
       "someca"
     ]
@@ -494,6 +556,24 @@
     ]
   },
   {
+    "name": "Campus Sustainability Council",
+    "instagram": "enviroslug",
+    "category": "service & advocacy",
+    "email": "csc2003@ucsc.edu",
+    "extraEmails": [
+      "sec2001@ucsc.edu",
+      "eslp@ucsc.edu"
+    ],
+    "alsoKnownAs": [
+      "Student Environmental Center (SEC)",
+      "Education for Sustainable Living Program (ESLP)"
+    ],
+    "description": "The role of the Campus Sustainability Council (CSC) is to provide funding to registered student organizations at the University of California at Santa Cruz (UCSC) for programs and events that create, implement, and monitor environmental practices on cam",
+    "sources": [
+      "someca"
+    ]
+  },
+  {
     "name": "Central Americans For Empowerment (CAFE)",
     "instagram": "cafeucsc",
     "category": "cultural",
@@ -508,7 +588,7 @@
     "instagram": "suachair_ucsc",
     "category": "service & advocacy",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.2885-19/477406451_1275259827035778_6795155634607363087_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=106&_nc_oc=Q6cZ2gFXFMStzXfbnLx3gIcdKj-dQL0t89wL1-6y58P-U2pjGbUDb1jyynl1D3Oq1woshfc&_nc_ohc=5eHpBgYuEF4Q7kNvwEgIexV&_nc_gid=kno8bypwaJlpfRCeP7TlpQ&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GPOkdByCnvyQ14cEAA8URCIMPk1ebkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQV4w6TybjzlWBc74FdBYGmDDderFiwp5suT64f5Eg7WZQ&oe=6B1D1616&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.2885-19/477406451_1275259827035778_6795155634607363087_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=106&_nc_oc=Q6cZ2gGM0lwaes_QT2_0D6AJy1wLMmLPUNEIgISeAA7ZleawtrxybJui4v3ktMYw5-DPddQ&_nc_ohc=5eHpBgYuEF4Q7kNvwEmb3JO&_nc_gid=9m4np1X0b5dOVr4_yxJqvA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GPOkdByCnvyQ14cEAA8URCIMPk1ebkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQWMrpkQUgD6Ed572bWVm6xjsepw8zq5WFJ33Tw5m3_l5Q&oe=6B1E6796&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -715,10 +795,11 @@
     ]
   },
   {
-    "name": "Communication Club UCSC",
+    "name": "Communication Club",
     "instagram": "slugcommunication",
     "category": "pre-professional",
-    "email": null,
+    "email": "jwan855@ucsc.edu",
+    "description": "We are a group of individuals dedicated to improving our communication skills and confidence in social situations, from conversations to public speaking.",
     "discord": "https://discord.gg/chappellroan",
     "discordGuildId": "1123614912007110769",
     "discordServerName": "✧ Popstars Only ✧",
@@ -726,7 +807,8 @@
     "discordOnlineCount": 0,
     "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-19/823153286_18107592377028978_1733695155893763858_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby42NDIuYzIifQ&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=106&_nc_oc=Q6cZ2gEILGcUDF4U1BKnxmefOe-81XRhHjyynn8hwN_vQRm2yt19KZIWhNK5magxcWcus6s&_nc_ohc=h9sAXBj0atwQ7kNvwHzIPAv&_nc_gid=a2qaasM8Z_6NrSA_JGOpZA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GIZSEDFy0V5jwlRAABL-3AuPUg8YbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQViIzK7tbGsznyEVXC7bh7mK4YGb8uRFXwuAauMIHgFRQ&oe=6B1D3392&_nc_sid=10d13b",
     "sources": [
-      "instagram_discovery"
+      "instagram_discovery",
+      "someca"
     ]
   },
   {
@@ -835,9 +917,19 @@
     "discordMemberCount": 1188,
     "discordOnlineCount": 151,
     "discordIconUrl": "https://cdn.discordapp.com/icons/1019323213634875493/d1214721e90eca2cf83bb49435ae397b.png?size=128",
-    "iconUrl": "https://scontent-sea5-2.cdninstagram.com/v/t51.2885-19/402623034_3889204754699387_7514370344736106870_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDUzLmMyIn0&_nc_ht=scontent-sea5-2.cdninstagram.com&_nc_cat=111&_nc_oc=Q6cZ2gF_OxuEsg0Q8zavy2fQrdcMleb74GwKWFjkJba8jVFCXTcNnHsWpYEkJ2gin_rSr5c&_nc_ohc=E2sguIk6t9kQ7kNvwHjf5Wb&_nc_gid=lixFDDUcIRxhvFK6JAUOCA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GDqK-xd71NwLNtENAHapuQQEaEhobkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQU7c8uKD-b9q2wvcqaOzuRrKULYKhdRCTLzMQjIX3OoxA&oe=6B1D050D&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.2885-19/402623034_3889204754699387_7514370344736106870_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDUzLmMyIn0&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=111&_nc_oc=Q6cZ2gG_NkqwV_kkQ7YGgDsRUWQ31hsif0G0WsCcdVj-RdBXT8TKM1k_d9GIEyRCkk9IwBw&_nc_ohc=E2sguIk6t9kQ7kNvwGNXAh1&_nc_gid=Bb75hevqj1UMCzhrt6qLlA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GDqK-xd71NwLNtENAHapuQQEaEhobkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQXuqaUw4PLJgp6i40U8JYWEsicN84Z9Ansb4kdFC-N6Hg&oe=6B1E568D&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
+    ]
+  },
+  {
+    "name": "D'ART History",
+    "instagram": "d.art.history_ucsc",
+    "category": "pre-professional",
+    "email": "d.art.historymag@gmail.com",
+    "description": "D'ART History is a student led club and creative space for students can expand on their knowlege of art history, find community, and express themselves creatively.",
+    "sources": [
+      "someca"
     ]
   },
   {
@@ -867,7 +959,7 @@
     "instagram": "dreamteam_ucsc",
     "category": "community",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-19/883416028_17910879273333821_5317691905094601234_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDI0LmMyIn0&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=105&_nc_oc=Q6cZ2gGxJ7GvxZxPn4zPxUm3dxdB7sdbY2ZKfLTvvI7OCfjK9L-tkLY_kci7uAOSJkr9qUk&_nc_ohc=te1gZdnTihcQ7kNvwFs3ful&_nc_gid=ESsbj8ekrgKsS7FIkLxa0Q&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GNzbpzQ9tLOM2aE-ABJKIgSdPMxJbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQWO_A8y_t9v5mMLSs3NxoSAY-0Y1kBkwIN5MK3-vSoZMg&oe=6B1D19CE&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.82787-19/883416028_17910879273333821_5317691905094601234_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDI0LmMyIn0&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=105&_nc_oc=Q6cZ2gE_HndA3fGamjYszAybseCeInldtqk6N5zRtM4XrqPD7PL8djvFu96yweClspaQbFM&_nc_ohc=te1gZdnTihcQ7kNvwF63T0_&_nc_gid=8Y96211HZLRparhhQ7emaQ&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GNzbpzQ9tLOM2aE-ABJKIgSdPMxJbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQXF3jqFI3HOm9CIEWEmgiMqxAP2BOoqOPOo4cF9ZLRyNg&oe=6B1E6B4E&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -877,25 +969,9 @@
     "instagram": "dgssc_ucsc",
     "category": "tech & science",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.2885-19/498932105_17843265135495732_708318168353716942_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby45NjkuYzIifQ&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=100&_nc_oc=Q6cZ2gHE8YdMGEZKLUDO3XVf-0hcmz74m69hBx3HOidrpkoELkNKTh8zFprLAIXj4pcfyRc&_nc_ohc=VPnPf6HPYU8Q7kNvwFKdr0-&_nc_gid=gxoA2w3wlHMwPPxC76MRag&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GIkZvR00ygjoWmQ-AM66rQyfc9QJbvEnAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQUj_WA8p_Lqr9o4jjt1CY43UFsGci2IyojjVqBA6mRqgw&oe=6B1CFF9C&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.2885-19/498932105_17843265135495732_708318168353716942_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby45NjkuYzIifQ&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=100&_nc_oc=Q6cZ2gEv6xNOFtPWDf2p-KEdmWs3xIBJUYHxaAIeRRrm6IHrefAtaPbLGunTExpt5T7s0hg&_nc_ohc=VPnPf6HPYU8Q7kNvwFO-6Ia&_nc_gid=_1LrmiDqpeVWKl-Jm6bmkw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GIkZvR00ygjoWmQ-AM66rQyfc9QJbvEnAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQVJHcvd-pxgI4q1QQmqOa2GUwXRh9LYM-6BRcvi4fsQ2w&oe=6B1E511C&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
-    ]
-  },
-  {
-    "name": "Education for Sustainable Living Program (ESLP)",
-    "instagram": "enviroslug",
-    "category": "service & advocacy",
-    "email": "eslp@ucsc.edu",
-    "extraEmails": [
-      "sec2001@ucsc.edu"
-    ],
-    "alsoKnownAs": [
-      "Student Environmental Center (SEC)"
-    ],
-    "description": "The Education for Sustainable Living Program (ESLP) is a student-led organization committed to empowering students to take action in the climate crisis. Our program creates collaborative learning environments through UCSC-accredited courses for students.",
-    "sources": [
-      "someca"
     ]
   },
   {
@@ -953,16 +1029,6 @@
     ]
   },
   {
-    "name": "Fight club UCSC",
-    "instagram": "ucscfightclub",
-    "category": "community",
-    "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.2885-19/315107545_1081452495885058_187737344497462866_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby41MDAuYzIifQ&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=110&_nc_oc=Q6cZ2gEILGcUDF4U1BKnxmefOe-81XRhHjyynn8hwN_vQRm2yt19KZIWhNK5magxcWcus6s&_nc_ohc=P5s-qqfo25kQ7kNvwFjobcQ&_nc_gid=a2qaasM8Z_6NrSA_JGOpZA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GNkoyBIC09tHk9cDAFKu2MEe_poCbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQWoJrC2Dy3mKylSDdHeQhuFyCxCScgRquIYY2AE_0jVVw&oe=6B1D0478&_nc_sid=10d13b",
-    "sources": [
-      "instagram_discovery"
-    ]
-  },
-  {
     "name": "Film Production Coalition (FPC)",
     "instagram": "filmproductioncoalition",
     "category": "media & arts",
@@ -977,7 +1043,7 @@
     "instagram": "filmsociety.ucsc",
     "category": "media & arts",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.2885-19/409378499_736025111722935_2322622545936536473_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby45ODcuYzIifQ&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=103&_nc_oc=Q6cZ2gHE8YdMGEZKLUDO3XVf-0hcmz74m69hBx3HOidrpkoELkNKTh8zFprLAIXj4pcfyRc&_nc_ohc=BTiwO4YYPYMQ7kNvwG_aMos&_nc_gid=gxoA2w3wlHMwPPxC76MRag&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GMOeZhi3e1QzaZ0CAJlT3FXmnDsgbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQUdTkSsv1kXxkNDxWDibCDUEeSdFVyyHR6X3VOnwNOG8Q&oe=6B1D1F47&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.2885-19/409378499_736025111722935_2322622545936536473_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby45ODcuYzIifQ&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=103&_nc_oc=Q6cZ2gEv6xNOFtPWDf2p-KEdmWs3xIBJUYHxaAIeRRrm6IHrefAtaPbLGunTExpt5T7s0hg&_nc_ohc=BTiwO4YYPYMQ7kNvwGrXY0i&_nc_gid=_1LrmiDqpeVWKl-Jm6bmkw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GMOeZhi3e1QzaZ0CAJlT3FXmnDsgbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQUmeZMWKo2uFYa_Br-hDiI1-5wtiKJ4QRtjD_FXuBU0Vw&oe=6B1E3887&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -993,11 +1059,21 @@
     ]
   },
   {
+    "name": "Fluffy Slugs",
+    "instagram": "fluffyslugsucsc",
+    "category": "community",
+    "email": "fluffyslugs@ucsc.edu",
+    "description": "We are an organization keen on building a community for students interested in anthropomorphic animals, known as furries. We aim to create a safe space for students to explore the furry fandom and form connections.",
+    "sources": [
+      "someca"
+    ]
+  },
+  {
     "name": "Food Equity & Agroecological Systems Team",
     "instagram": "ucsc.feast",
     "category": "service & advocacy",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-19/587609784_17970786161967291_4094799954719426043_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby41MDAuYzIifQ&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=103&_nc_oc=Q6cZ2gGxJ7GvxZxPn4zPxUm3dxdB7sdbY2ZKfLTvvI7OCfjK9L-tkLY_kci7uAOSJkr9qUk&_nc_ohc=i9QXhtrjUXoQ7kNvwH-xIAJ&_nc_gid=ESsbj8ekrgKsS7FIkLxa0Q&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GLg2BiO7wIS1Vdg-APtFVhfdptM4bmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQVRL4Doo1iG1JC1RqOfiHRaojhe6mrugO6sCciI4Hj2QA&oe=6B1D1AED&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.82787-19/587609784_17970786161967291_4094799954719426043_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby41MDAuYzIifQ&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=103&_nc_oc=Q6cZ2gE_HndA3fGamjYszAybseCeInldtqk6N5zRtM4XrqPD7PL8djvFu96yweClspaQbFM&_nc_ohc=i9QXhtrjUXoQ7kNvwFH8w1J&_nc_gid=8Y96211HZLRparhhQ7emaQ&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GLg2BiO7wIS1Vdg-APtFVhfdptM4bmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQV23qY7p9IWW6gPdDf61Qs7B8U_eJeTMV-67cNjvnVCYg&oe=6B1E6C6D&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -1007,7 +1083,7 @@
     "instagram": "forestreadingucsc",
     "category": "community",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-19/862882582_17926946394242441_4740890175652997014_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=105&_nc_oc=Q6cZ2gEILGcUDF4U1BKnxmefOe-81XRhHjyynn8hwN_vQRm2yt19KZIWhNK5magxcWcus6s&_nc_ohc=_0xR5O9vw8IQ7kNvwE44cIv&_nc_gid=a2qaasM8Z_6NrSA_JGOpZA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GBaLbjOJfbx3drA-AJan7xZ-BstBbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQUjsKDbt3S-LGan4WByp0ZJfqgK79-MEKJ4q2z6VeZRJg&oe=6B1D0769&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.82787-19/862882582_17926946394242441_4740890175652997014_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=105&_nc_oc=Q6cZ2gGaDoowj-zRRNpN4NzqSlnGOHRWfSEzboDKNuc0x2vbR-kN_u-GfTKN4fIhViC77ok&_nc_ohc=_0xR5O9vw8IQ7kNvwHXaLSd&_nc_gid=YE-UxWe9AfgCHUOGBPGyYA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GBaLbjOJfbx3drA-AJan7xZ-BstBbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQXhf2jqJqlIYieNhZbOKDT91zr4yKqN1Hm28Ky2JoaO0w&oe=6B1E58E9&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -1030,7 +1106,7 @@
     "instagram": "freethinkersucsc",
     "category": "faith",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.2885-19/309587669_1199602767293337_9033535871215847894_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=109&_nc_oc=Q6cZ2gHE8YdMGEZKLUDO3XVf-0hcmz74m69hBx3HOidrpkoELkNKTh8zFprLAIXj4pcfyRc&_nc_ohc=VnHI4JpdtVQQ7kNvwEV8Val&_nc_gid=gxoA2w3wlHMwPPxC76MRag&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GNXucxKZ69BICEMEANbJkV0DkV19bkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQU2_MO8-gEtDxQMuFL0_mvWrR6IKNkf6fWOhI1bUzULyg&oe=6B1D2824&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.2885-19/309587669_1199602767293337_9033535871215847894_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=109&_nc_oc=Q6cZ2gEv6xNOFtPWDf2p-KEdmWs3xIBJUYHxaAIeRRrm6IHrefAtaPbLGunTExpt5T7s0hg&_nc_ohc=VnHI4JpdtVQQ7kNvwE7BSgi&_nc_gid=_1LrmiDqpeVWKl-Jm6bmkw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GNXucxKZ69BICEMEANbJkV0DkV19bkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQWdXgyMze1rT1awlWlSolxP1wCV5RtFrLKvyfvxfNJPdg&oe=6B1E4164&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -1092,6 +1168,16 @@
     ]
   },
   {
+    "name": "Gesher Group Consulting",
+    "instagram": "gesherconsultinggroup",
+    "category": "pre-professional",
+    "email": "geshergroupconsulting@gmail.com",
+    "description": "Gesher Group Consulting is a student-led consulting organization that partners with local Santa Cruz businesses and nonprofit organizations to address their unique goals and challenges. In addition to providing hands-on consulting experience, the club offers professional skills.",
+    "sources": [
+      "someca"
+    ]
+  },
+  {
     "name": "Girls in Gaming UCSC",
     "instagram": "girlsingamingucsc",
     "category": "gaming",
@@ -1103,7 +1189,7 @@
     "discordMemberCount": 125,
     "discordOnlineCount": 18,
     "discordIconUrl": "https://cdn.discordapp.com/icons/1066832243177291807/12e010bc8dd1eabb1d4d529e429d189a.png?size=128",
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.2885-19/327265747_1624183088003994_5233192746016114102_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby41MTIuYzIifQ&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=106&_nc_oc=Q6cZ2gFF8LtmBed7llUtDX5GT-q7-gD946Ek2VZRxQDE52Mub7hb1tszepbp78NP6NbXVr4&_nc_ohc=ZPbMbtmAZ1AQ7kNvwFZTz2H&_nc_gid=nXaQn7R3aNAxnHxXWcWP1Q&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GNOtgROauwKYL8UFALYFcWsTCaBIbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQVFl5-E0i4zUVSVAfKcQzh7PeZDvCox7ZMbljjIEtFqbw&oe=6B1D2AAB&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.2885-19/327265747_1624183088003994_5233192746016114102_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby41MTIuYzIifQ&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=106&_nc_oc=Q6cZ2gEAs2fEUmjLjJpmDQDddj4ITur2tfp9XNC1wpd628sTqPxenItyoGfES4lUpi18KgM&_nc_ohc=Xhx0p1enoqUQ7kNvwHWz1mx&_nc_gid=FoWeaBy-zNDKFt3ME0HA0Q&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GNOtgROauwKYL8UFALYFcWsTCaBIbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQUy7ACAFlXtts0mas_l6Th0GHzpP5Pc5aywIzUI3bsiEg&oe=6B1E43EB&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -1114,7 +1200,7 @@
     "category": "tech & science",
     "email": null,
     "description": "Girls Who Code — Baskin Engineering student organization at UC Santa Cruz.",
-    "discord": "https://discord.gg/ZhfPbNssF6",
+    "discord": "https://discord.com/invite/ZhfPbNssF6",
     "discordGuildId": "1143345399508238436",
     "discordServerName": "UCSC Girls Who Code",
     "discordFollowable": true,
@@ -1169,7 +1255,7 @@
     "category": "tech & science",
     "email": null,
     "description": "Check out Google Developer Groups GDG on Campus University of California Santa Cruz - Santa Cruz, United States events, learn more or contact this organizer.",
-    "discord": "https://discord.gg/6Ac3rPt",
+    "discord": "http://discord.gg/6Ac3rPt",
     "discordGuildId": "765439019122163733",
     "discordServerName": "Google DGC at UCSC!",
     "discordFollowable": false,
@@ -1256,7 +1342,7 @@
     "instagram": "hsa_ucsc",
     "category": "cultural",
     "email": null,
-    "iconUrl": "https://scontent-sea5-2.cdninstagram.com/v/t51.2885-19/313847578_207626318377435_6872534526316887431_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4zNjAuYzIifQ&_nc_ht=scontent-sea5-2.cdninstagram.com&_nc_cat=107&_nc_oc=Q6cZ2gHAw62bToWBJZau3q-JW3hT5EaJuVHQYBR5jNOP0w1Yagm33WBkG5el3Qioms-KgE0&_nc_ohc=axXh8vqnHQkQ7kNvwG_pmVh&_nc_gid=Pq_WaJNjF7qTbXck4U65Kg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GBrvtBLb8fPE1bwAAIe9uUu9JWBfbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQUKMiX73CeKORjThxFZHuyGce2mPBz00Q5o8X3ZniwMIQ&oe=6B1D12C2&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.2885-19/313847578_207626318377435_6872534526316887431_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4zNjAuYzIifQ&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=107&_nc_oc=Q6cZ2gFnu47e2GIvIbkVe53nuGoBqjDSPqBWp6dVRjnnSkfMbbZUfBYPSaWdbb9q-WTcwq8&_nc_ohc=Y2lMrrq501cQ7kNvwHxjuA-&_nc_gid=dtx51aG8Qaii3ZCA7VM-Qw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GBrvtBLb8fPE1bwAAIe9uUu9JWBfbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQU4VVh9msDa27SGFikVMt_Abkj-gu2RqPHIf0-EeA0I2w&oe=6B1E6442&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -1267,6 +1353,18 @@
     "category": "performing arts",
     "email": "hforcefive@gmail.com",
     "description": "Long Form Improv Troupe.",
+    "sources": [
+      "someca"
+    ]
+  },
+  {
+    "id": "noig_hypurr_misfits",
+    "noInstagram": true,
+    "name": "Hypurr Misfits",
+    "instagram": "",
+    "category": "community",
+    "email": "sng85@ucsc.edu",
+    "description": "Community for crypto interested people",
     "sources": [
       "someca"
     ]
@@ -1328,10 +1426,12 @@
     "name": "Iranian Student Union",
     "instagram": "ucscisu",
     "category": "service & advocacy",
-    "email": null,
+    "email": "ndaneshk@ucsc.edu",
+    "description": "A social club that hosts bi-weekly meetings and cultural events to create a positive welcoming community for the Iranian students at UCSC.",
     "iconUrl": "https://scontent-sea5-2.cdninstagram.com/v/t51.2885-19/320834026_458527499820715_4533583069343402789_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-sea5-2.cdninstagram.com&_nc_cat=107&_nc_oc=Q6cZ2gFXFMStzXfbnLx3gIcdKj-dQL0t89wL1-6y58P-U2pjGbUDb1jyynl1D3Oq1woshfc&_nc_ohc=J3wAXAHuPNEQ7kNvwHgiIeA&_nc_gid=kno8bypwaJlpfRCeP7TlpQ&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GOqJHxOrHr9AB6EBACVL8BfIheo_bkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQXdziOShn1kHoz3jzL0-z0rpw6CITf7GOgbxI1oyAdObA&oe=6B1D228E&_nc_sid=10d13b",
     "sources": [
-      "instagram_discovery"
+      "instagram_discovery",
+      "someca"
     ]
   },
   {
@@ -1349,7 +1449,7 @@
     "instagram": "madrasa.ucsc",
     "category": "faith",
     "email": null,
-    "iconUrl": "https://scontent-sea5-2.cdninstagram.com/v/t51.2885-19/469503809_1234608077819342_9106673486416701688_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-sea5-2.cdninstagram.com&_nc_cat=102&_nc_oc=Q6cZ2gHAw62bToWBJZau3q-JW3hT5EaJuVHQYBR5jNOP0w1Yagm33WBkG5el3Qioms-KgE0&_nc_ohc=ySyy4ZbZnnwQ7kNvwFh8XhO&_nc_gid=Pq_WaJNjF7qTbXck4U65Kg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GEEP-BvOTeqX3mIEAPjoVWNJZ2F_bkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQXL5UT7JQWSGFH-bh8QrLaz8z3SBMi5xK8k-aRkTK8Ffw&oe=6B1D2EBD&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.2885-19/469503809_1234608077819342_9106673486416701688_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=102&_nc_oc=Q6cZ2gFnu47e2GIvIbkVe53nuGoBqjDSPqBWp6dVRjnnSkfMbbZUfBYPSaWdbb9q-WTcwq8&_nc_ohc=ySyy4ZbZnnwQ7kNvwHSVnXA&_nc_gid=dtx51aG8Qaii3ZCA7VM-Qw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GEEP-BvOTeqX3mIEAPjoVWNJZ2F_bkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQVmtS8SmDnVYj5_wcSDwFh_7sUyh2k--DzDFJ0g7IJyjA&oe=6B1E47FD&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -1359,7 +1459,7 @@
     "instagram": "mdi.ucsc",
     "category": "faith",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-19/530241283_17844873981549721_409169611326367607_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby42NTcuYzIifQ&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=101&_nc_oc=Q6cZ2gHAw62bToWBJZau3q-JW3hT5EaJuVHQYBR5jNOP0w1Yagm33WBkG5el3Qioms-KgE0&_nc_ohc=CBVPTjO9jHMQ7kNvwEOHD8G&_nc_gid=Pq_WaJNjF7qTbXck4U65Kg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GAPXmh_ZXLt_0WU-AHcn-veXqa0FbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQU49zULRihmESQSnIZQrX-UQ1pRPi3pQGLoh4eiaZemgw&oe=6B1D2848&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.82787-19/530241283_17844873981549721_409169611326367607_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby42NTcuYzIifQ&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=101&_nc_oc=Q6cZ2gFnu47e2GIvIbkVe53nuGoBqjDSPqBWp6dVRjnnSkfMbbZUfBYPSaWdbb9q-WTcwq8&_nc_ohc=CBVPTjO9jHMQ7kNvwGEwgyh&_nc_gid=dtx51aG8Qaii3ZCA7VM-Qw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GAPXmh_ZXLt_0WU-AHcn-veXqa0FbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQW5PKKacG9WGyhL5vRtkm_RvIctRhLOI2duJR778I8N9A&oe=6B1E4188&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -1369,7 +1469,7 @@
     "instagram": "itsociety_ucsc",
     "category": "tech & science",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.2885-19/470797059_1606165907001629_2971512822754385279_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby41NjguYzIifQ&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=105&_nc_oc=Q6cZ2gHE8YdMGEZKLUDO3XVf-0hcmz74m69hBx3HOidrpkoELkNKTh8zFprLAIXj4pcfyRc&_nc_ohc=QQiUL8Ni9YEQ7kNvwEcWwEq&_nc_gid=gxoA2w3wlHMwPPxC76MRag&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GAPLDxwdUVakzLQFAH8dyyUr7zwpbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQX1-VkL5a6CJz25Z4Aaljd_11Qymuy9baSFUBW9HHdiDA&oe=6B1D066D&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.2885-19/470797059_1606165907001629_2971512822754385279_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby41NjguYzIifQ&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=105&_nc_oc=Q6cZ2gEv6xNOFtPWDf2p-KEdmWs3xIBJUYHxaAIeRRrm6IHrefAtaPbLGunTExpt5T7s0hg&_nc_ohc=QQiUL8Ni9YEQ7kNvwGSiOsl&_nc_gid=_1LrmiDqpeVWKl-Jm6bmkw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GAPLDxwdUVakzLQFAH8dyyUr7zwpbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQWwPiuMwHlNtrw9DVwbh4252-HR4axk_HLkqqOMtcABoQ&oe=6B1E57ED&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -1563,7 +1663,7 @@
     "discordMemberCount": 1286,
     "discordOnlineCount": 95,
     "discordIconUrl": "https://cdn.discordapp.com/icons/1445915582825369631/e720a219c037140bc6729fffbba70365.png?size=128",
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-19/517408063_18515105236040652_1042716786791625599_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDE5LmMyIn0&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=100&_nc_oc=Q6cZ2gH82FwkrssmTSjR-ukOC968rZt5jlE1q9z5Of8v_AImzNjCVwohmQkKN8k4_UmbSdk&_nc_ohc=CsXcwSay2ZQQ7kNvwHNtvfb&_nc_gid=ez6UBwACBcvpb-DapTEfgw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GD8F1x7Mu5LeY8dBAH8zDZ5keXgObmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQX3vOGTg400G6hnA8mbUVaYhhnMlsRIW6-BsPbLJpGDPQ&oe=6B1D00FE&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.82787-19/517408063_18515105236040652_1042716786791625599_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDE5LmMyIn0&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=100&_nc_oc=Q6cZ2gFcgXbJ1SEMMLxwYAgIzMs8ZVhPZ_0at-q6QplsmWujbGSSi6xBAD15v86oNq__4tE&_nc_ohc=kY_TI0nQZqYQ7kNvwHbuMSO&_nc_gid=LK8spuBl6aycJSuDhoGHbQ&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GD8F1x7Mu5LeY8dBAH8zDZ5keXgObmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQXjTJX2sDFmDDMeaHwno0qQTqIfubdQUtq7Y3YAwcglcA&oe=6B1E527E&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -1605,7 +1705,7 @@
     "instagram": "ucsc_living_poets_society",
     "category": "media & arts",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.2885-19/254126739_3065956077026712_419451883773806728_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4zMjAuYzIifQ&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=100&_nc_oc=Q6cZ2gHE8YdMGEZKLUDO3XVf-0hcmz74m69hBx3HOidrpkoELkNKTh8zFprLAIXj4pcfyRc&_nc_ohc=ZuONakWGKJcQ7kNvwE4zgWA&_nc_gid=gxoA2w3wlHMwPPxC76MRag&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GJOqJQ_YPd6GeOQKAIjItBREMdIFbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQVbymCTyt6BBS7Vc8Rk89xbTvZPitFUse3O1gUVnPieSQ&oe=6B1D22AB&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.2885-19/254126739_3065956077026712_419451883773806728_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4zMjAuYzIifQ&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=100&_nc_oc=Q6cZ2gEv6xNOFtPWDf2p-KEdmWs3xIBJUYHxaAIeRRrm6IHrefAtaPbLGunTExpt5T7s0hg&_nc_ohc=piGAG4KFlc0Q7kNvwH0j8qi&_nc_gid=_1LrmiDqpeVWKl-Jm6bmkw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GJOqJQ_YPd6GeOQKAIjItBREMdIFbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQXn0-4FHJZ-NbyjhjzqzqZ8u96s40C84h8lUt2tjEFs5g&oe=6B1E3BEB&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -1615,7 +1715,7 @@
     "instagram": "ucsc.lovethrough_music",
     "category": "performing arts",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.2885-19/212103981_1178122459357911_3958249590285127489_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=103&_nc_oc=Q6cZ2gEONIlswSE5oTnZRk1ES0FaWVbKXGfC1q8mVPU6zf_cRJ3FC4zv5MuBdOL-PWBAD0A&_nc_ohc=jm1uy3fzqaMQ7kNvwHe32SB&_nc_gid=4eGSrcXsSKHB1Uyv6dbjsg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GC1zpAzXIrECfy8EAEHPR9kHh_42bkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQV7aJZsITrQu7kaT-C6wONMYUtc6QxLzta4Uz68SMu7oQ&oe=6B1D21C2&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.2885-19/212103981_1178122459357911_3958249590285127489_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=103&_nc_oc=Q6cZ2gGcp3VfhqubQoebdutZq8ii2npX7rEir-C67TiKGMJJ32b4d5VHsg07Xf4almkYpv0&_nc_ohc=jm1uy3fzqaMQ7kNvwGGkgsf&_nc_gid=M0Swtlc2e9-W5AGdv75o4A&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GC1zpAzXIrECfy8EAEHPR9kHh_42bkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQW4ljHro5OAzU-o_dYbJe9Trd_H1xFJamUAPoHydpM1dA&oe=6B1E3B02&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -1624,10 +1724,12 @@
     "name": "Mahjong at UCSC",
     "instagram": "mahjongatucsc",
     "category": "gaming",
-    "email": null,
+    "email": "mahjongatucsc@gmail.com",
+    "description": "Learn, play, and talk mahjong in a chill and welcoming environment for all! Twice-weekly meetings, beginner-friendly, riichi-focused but committed to playing all types of mahjong.",
     "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-19/588990157_17844039519629112_7949633223743354808_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=100&_nc_oc=Q6cZ2gFoIGJZt3q7nie_5y-rkDV4zJkumYcBJXDw44kCHene8FnBouZXqlAK_GN44TIsksE&_nc_ohc=aBN1fpHCG4UQ7kNvwEY_IaE&_nc_gid=DlW525eiS9HcTs-xBPwPgg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GM1GGyM47_w0D2U-ALi33UtMxVJubmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQVJPwDIfzaDB3n-qySOMXmEpNqweAfw2avmh1FdCtPYzw&oe=6B1D3791&_nc_sid=10d13b",
     "sources": [
-      "instagram_discovery"
+      "instagram_discovery",
+      "someca"
     ]
   },
   {
@@ -1635,7 +1737,7 @@
     "instagram": "ucscmeditation",
     "category": "community",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-19/549684035_17941117182055935_6655428498028715007_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby41MDAuYzIifQ&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=103&_nc_oc=Q6cZ2gFLiX_EBY4Dqp5rdfo0zYz-kU2iAXDEAZlOO0vyuE7A0Z5fjv0JCWSxuUIsKJLuDmc&_nc_ohc=EZrQhtwkSykQ7kNvwG4KbQY&_nc_gid=31Q8RjB-U5hjzy6nLpjAXA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GEODwyD-lYLcWb0-AP9bA-301FxcbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQWMdNVZXMS7BBj4Ic7BwlFYT79XsAY0PVbruASymlsyWg&oe=6B1D1215&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.82787-19/549684035_17941117182055935_6655428498028715007_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby41MDAuYzIifQ&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=103&_nc_oc=Q6cZ2gGGvXLyFbFwHUMVTrxB7sL4WGxuVQ1U1OceL_Uz5gxN8Z1VOxqtg8kBF3DyfypG14M&_nc_ohc=6IgATImaUaoQ7kNvwH5kZzb&_nc_gid=ZY_0N39qTEjBi7oBO_6P9A&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GEODwyD-lYLcWb0-AP9bA-301FxcbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQUqisr88Z8WecsAIa9gSq5exivcK636GDK3K4nv-SLMXQ&oe=6B1E6395&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -1681,6 +1783,16 @@
     ]
   },
   {
+    "name": "MENt to Talk",
+    "instagram": "menttotalk",
+    "category": "community",
+    "email": "menttotalk@gmail.com",
+    "description": "A space for students to freely talk about mental health, with a special focus on equity for men's mental health",
+    "sources": [
+      "someca"
+    ]
+  },
+  {
     "name": "Merrill Student Government",
     "instagram": "ucscmerrillcollege",
     "category": "service & advocacy",
@@ -1702,6 +1814,18 @@
     ]
   },
   {
+    "id": "noig_moot_court_at_ucsc",
+    "noInstagram": true,
+    "name": "Moot Court at UCSC",
+    "instagram": "",
+    "category": "pre-professional",
+    "email": "mootcourtatucsc@gmail.com",
+    "description": "We're an argument writing focused legal club that prepares and performs moot Supreme Court cases created by AMCA.",
+    "sources": [
+      "someca"
+    ]
+  },
+  {
     "name": "Music Club at UCSC",
     "instagram": "ucsc_music_club",
     "category": "performing arts",
@@ -1713,7 +1837,7 @@
     "discordMemberCount": 120,
     "discordOnlineCount": 11,
     "discordIconUrl": "https://cdn.discordapp.com/icons/1454358333938073774/c98c256cba4d1e3593163ef0dba4788c.png?size=128",
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-19/860589831_18150310330491621_6369038911515663925_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=109&_nc_oc=Q6cZ2gEONIlswSE5oTnZRk1ES0FaWVbKXGfC1q8mVPU6zf_cRJ3FC4zv5MuBdOL-PWBAD0A&_nc_ohc=WpVwNHTSc_gQ7kNvwEhO126&_nc_gid=4eGSrcXsSKHB1Uyv6dbjsg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GAePSzPl4s9vnHtAADUeiDklX2NYbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQV0bWuk3ehH7sbOVODDdfA8THOXGagRzMRHx455dpjsRg&oe=6B1D32FE&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.82787-19/860589831_18150310330491621_6369038911515663925_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=109&_nc_oc=Q6cZ2gGaDoowj-zRRNpN4NzqSlnGOHRWfSEzboDKNuc0x2vbR-kN_u-GfTKN4fIhViC77ok&_nc_ohc=_nPufsJrY-kQ7kNvwEo9jqI&_nc_gid=YE-UxWe9AfgCHUOGBPGyYA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GAePSzPl4s9vnHtAADUeiDklX2NYbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQV6_mWKzo6UUlllFf9Wn_LQQzUl2SG6ne9o25x7gXFlNA&oe=6B1E4C3E&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -1723,7 +1847,7 @@
     "instagram": "ucscmtc",
     "category": "performing arts",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.2885-19/475553221_602147002457158_2994014243330385150_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby44MjUuYzIifQ&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=110&_nc_oc=Q6cZ2gEONIlswSE5oTnZRk1ES0FaWVbKXGfC1q8mVPU6zf_cRJ3FC4zv5MuBdOL-PWBAD0A&_nc_ohc=axbBltfm0hcQ7kNvwFRnFfH&_nc_gid=4eGSrcXsSKHB1Uyv6dbjsg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GMVdWBxGHC9GpiMCAP7kKmIX4IwpbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQUiQezNqzYFEfmyE_-DBy6oyybvWNjFHWb4DK9F4GLGfA&oe=6B1D36B4&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.2885-19/475553221_602147002457158_2994014243330385150_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby44MjUuYzIifQ&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=110&_nc_oc=Q6cZ2gGcp3VfhqubQoebdutZq8ii2npX7rEir-C67TiKGMJJ32b4d5VHsg07Xf4almkYpv0&_nc_ohc=axbBltfm0hcQ7kNvwFVWBla&_nc_gid=M0Swtlc2e9-W5AGdv75o4A&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GMVdWBxGHC9GpiMCAP7kKmIX4IwpbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQUmRJCXZh6WwUsNbnFulptR39cTqVGdZcgEyODnW5OOCg&oe=6B1E4FF4&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -1756,7 +1880,7 @@
     "instagram": "nsls.ucsc",
     "category": "pre-professional",
     "email": null,
-    "iconUrl": "https://scontent-sea5-2.cdninstagram.com/v/t51.2885-19/323079853_3477887839164379_7202253333669062384_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-sea5-2.cdninstagram.com&_nc_cat=107&_nc_oc=Q6cZ2gHE8YdMGEZKLUDO3XVf-0hcmz74m69hBx3HOidrpkoELkNKTh8zFprLAIXj4pcfyRc&_nc_ohc=TY748F6gK9AQ7kNvwGSRTqe&_nc_gid=gxoA2w3wlHMwPPxC76MRag&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GK3OQRPb1zjdHlsMAPCmt28-i-NjbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQUkjLpwHmY53e0Xe0ZtUbr9OBRbXoUkWOoo-tZfeeLS3g&oe=6B1D1D35&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.2885-19/323079853_3477887839164379_7202253333669062384_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=107&_nc_oc=Q6cZ2gEv6xNOFtPWDf2p-KEdmWs3xIBJUYHxaAIeRRrm6IHrefAtaPbLGunTExpt5T7s0hg&_nc_ohc=TY748F6gK9AQ7kNvwFaHmyz&_nc_gid=_1LrmiDqpeVWKl-Jm6bmkw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GK3OQRPb1zjdHlsMAPCmt28-i-NjbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQWYBuOnYWiXXhF-Ro9XS5ITWqeozybS0XtPiS511SBtZg&oe=6B1E3675&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -1767,7 +1891,7 @@
     "category": "tech & science",
     "email": null,
     "description": "NeurotechSC — Baskin Engineering student organization at UC Santa Cruz.",
-    "discord": "https://discord.gg/xq8q8wrAEc",
+    "discord": "https://discord.com/invite/xq8q8wrAEc",
     "discordGuildId": "848248845418758185",
     "discordServerName": "NeuroTechSC",
     "discordFollowable": true,
@@ -1807,6 +1931,16 @@
     "sources": [
       "someca",
       "instagram_discovery"
+    ]
+  },
+  {
+    "name": "Not-So-Slow-Slugs",
+    "instagram": "ucschpc",
+    "category": "tech & science",
+    "email": "hmarti24@ucsc.edu",
+    "description": "Here at Not So Slow Slugs we focus on HPC (High Peformance Computing)!",
+    "sources": [
+      "someca"
     ]
   },
   {
@@ -1852,7 +1986,7 @@
     "instagram": "ucsc.outdoor.yoga",
     "category": "gaming",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-19/614886158_17853058698603385_6237720136932564289_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby42MTguYzIifQ&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=101&_nc_oc=Q6cZ2gGk9j9XiyXt830tXWcq5yMHXh0c9HOZ-tj1XyKT41IyVUuzlxcZ4jE01zcRwKXIuk4&_nc_ohc=Gt7WpeyEvfkQ7kNvwHD1Zcr&_nc_gid=9SppiSQh0d3C8Jt3TcGXtw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GA5rpiR5a_IlQ20-AEGdKmpq1ZBWbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQWrzcC_ZxpOuvOsc8v1rYbKnMkwPqABvoXRXNDLR5T5vQ&oe=6B1D2EEE&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.82787-19/614886158_17853058698603385_6237720136932564289_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby42MTguYzIifQ&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=101&_nc_oc=Q6cZ2gHnA_22tiF9c3VahEGgwE4MTUwl3vuQ2iR9CunrQIAjrE_TISP3FYhZ7mAXZBgN5MY&_nc_ohc=Gt7WpeyEvfkQ7kNvwEivF7o&_nc_gid=3gcWwwnVgqLkjsn31AHs6w&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GA5rpiR5a_IlQ20-AEGdKmpq1ZBWbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQUZVRTtvZmAgRmeWaLiCYxN-z6x2eGCaPn1J5KFoSz4pA&oe=6B1E482E&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -1870,11 +2004,23 @@
     ]
   },
   {
+    "name": "Pakistani Student Association",
+    "instagram": "ucsc.psa",
+    "category": "cultural",
+    "email": "psa.ucsc23@gmail.com",
+    "description": "Pakistani Student Association is a cultural club, that welcomes students of Pakistani origin whether born internationally or nationally! We host events, game nights and social to connect people and create life long memories, friendships and community!",
+    "iconUrl": "https://scontent-sea5-2.cdninstagram.com/v/t51.2885-19/483246872_1543349649634439_1756524380194270975_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby40NjEuYzIifQ&_nc_ht=scontent-sea5-2.cdninstagram.com&_nc_cat=111&_nc_oc=Q6cZ2gFoIGJZt3q7nie_5y-rkDV4zJkumYcBJXDw44kCHene8FnBouZXqlAK_GN44TIsksE&_nc_ohc=qFmgglF1BhcQ7kNvwFsQgJ9&_nc_gid=DlW525eiS9HcTs-xBPwPgg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GBjDzRyHdKEXq3sFAP-uygiebWAYbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQWI7FKqU1BZbl6Hw3DcmKNYwhignJP1l34VFi4-Bz2vXw&oe=6B1D308E&_nc_sid=10d13b",
+    "sources": [
+      "instagram_discovery",
+      "someca"
+    ]
+  },
+  {
     "name": "PBSE Graduate Council UCSC",
     "instagram": "pbsegradcouncil",
     "category": "community",
     "email": null,
-    "iconUrl": "https://scontent-sea5-2.cdninstagram.com/v/t51.2885-19/393978238_983134162759783_9047969510932250855_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-sea5-2.cdninstagram.com&_nc_cat=107&_nc_oc=Q6cZ2gHcwPGBQWE54En3V7YUXa2KoCq2p_8XbfYB16AfACdDpu3qFWufVVURvUXchFgpgYc&_nc_ohc=l1MD4Dpw2yUQ7kNvwF9VywE&_nc_gid=VsxMssRGXHbZV_BGieQheA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GH6hexdnsInCJ34DAOeArv1U2JB9bkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQVZbM9u-s83sBHJvAdUNSPVIwR5Foi1n1_8IKxS-h-BGg&oe=6B1D090F&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.2885-19/393978238_983134162759783_9047969510932250855_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=107&_nc_oc=Q6cZ2gEvP3AvW1znw3vBVm4El2j_dnH9FgI2-l1OhRFIljhKVQQx5WH3AU2xQBYB5q-g6Nc&_nc_ohc=cG7gHdPTX54Q7kNvwHIiaeR&_nc_gid=GcL7KIpp5aVuPJEFxyVD-w&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GH6hexdnsInCJ34DAOeArv1U2JB9bkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQXLRaqMLByC91rFgRcd3Wal9M2ZEx16JH8TdEoVVcaGqw&oe=6B1E5A8F&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -1922,7 +2068,7 @@
     "category": "service & advocacy",
     "email": "portersenatechair@ucsc.edu",
     "description": "Porter Student Senate : All Porter students are welcome. Senate funds creative projects and events, and offers additional grants through the Creative & Innovative Project Grant.",
-    "discord": "https://discord.gg/vZYKafSQB4",
+    "discord": "https://discord.com/invite/xMkchjNS7M",
     "discordGuildId": "695571084325421137",
     "discordServerName": "Porter Activities",
     "discordFollowable": true,
@@ -1951,7 +2097,7 @@
     "instagram": "ucscprelaw",
     "category": "pre-professional",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.2885-19/26864509_174954876608151_1085745742196244480_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby41NDEuYzIifQ&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=103&_nc_oc=Q6cZ2gHE8YdMGEZKLUDO3XVf-0hcmz74m69hBx3HOidrpkoELkNKTh8zFprLAIXj4pcfyRc&_nc_ohc=VtXj-NpPuYwQ7kNvwEe0zK-&_nc_gid=gxoA2w3wlHMwPPxC76MRag&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GH3rmQGXnkXbHp8AAAAAAAAAWBEPbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQVITQ8sltAXEIfpoaPunO9MLLF8CHp1WZqJUyHzSUJjRA&oe=6B1D0265&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.2885-19/26864509_174954876608151_1085745742196244480_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby41NDEuYzIifQ&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=103&_nc_oc=Q6cZ2gEv6xNOFtPWDf2p-KEdmWs3xIBJUYHxaAIeRRrm6IHrefAtaPbLGunTExpt5T7s0hg&_nc_ohc=rLtyT8PCMQ0Q7kNvwFeEB3y&_nc_gid=_1LrmiDqpeVWKl-Jm6bmkw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GH3rmQGXnkXbHp8AAAAAAAAAWBEPbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQUzHVewVMWlYx7tnUgqePEzcOHlTsP_iw3wh3T3DXP4Qw&oe=6B1E53E5&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -2028,16 +2174,6 @@
     ]
   },
   {
-    "name": "PSA at UCSC",
-    "instagram": "ucsc.psa",
-    "category": "cultural",
-    "email": null,
-    "iconUrl": "https://scontent-sea5-2.cdninstagram.com/v/t51.2885-19/483246872_1543349649634439_1756524380194270975_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby40NjEuYzIifQ&_nc_ht=scontent-sea5-2.cdninstagram.com&_nc_cat=111&_nc_oc=Q6cZ2gFoIGJZt3q7nie_5y-rkDV4zJkumYcBJXDw44kCHene8FnBouZXqlAK_GN44TIsksE&_nc_ohc=qFmgglF1BhcQ7kNvwFsQgJ9&_nc_gid=DlW525eiS9HcTs-xBPwPgg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GBjDzRyHdKEXq3sFAP-uygiebWAYbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQWI7FKqU1BZbl6Hw3DcmKNYwhignJP1l34VFi4-Bz2vXw&oe=6B1D308E&_nc_sid=10d13b",
-    "sources": [
-      "instagram_discovery"
-    ]
-  },
-  {
     "name": "Pupcycled at UCSC",
     "instagram": "pupcycleducsc",
     "category": "service & advocacy",
@@ -2100,7 +2236,17 @@
     "instagram": "ucsc.rss",
     "category": "pre-professional",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.2885-19/126882298_138394817639612_7572414539600346914_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby41MTIuYzIifQ&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=108&_nc_oc=Q6cZ2gHE8YdMGEZKLUDO3XVf-0hcmz74m69hBx3HOidrpkoELkNKTh8zFprLAIXj4pcfyRc&_nc_ohc=Qu5dL5fXsRUQ7kNvwFiVhUY&_nc_gid=gxoA2w3wlHMwPPxC76MRag&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GPoRkAe8tPGN3n0AACK-4UTnnhZpbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQU11Z3sITOJkz7D55MM_pVtImSZy4vWAatn7YUQAA5hHg&oe=6B1D2636&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.2885-19/126882298_138394817639612_7572414539600346914_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby41MTIuYzIifQ&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=108&_nc_oc=Q6cZ2gEv6xNOFtPWDf2p-KEdmWs3xIBJUYHxaAIeRRrm6IHrefAtaPbLGunTExpt5T7s0hg&_nc_ohc=Qu5dL5fXsRUQ7kNvwF97vCv&_nc_gid=_1LrmiDqpeVWKl-Jm6bmkw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GPoRkAe8tPGN3n0AACK-4UTnnhZpbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQVM-rnqIjy5MQ2HVeOVOPRgp3PSpB9nMu8205GBRIHkVQ&oe=6B1E3F76&_nc_sid=10d13b",
+    "sources": [
+      "instagram_discovery"
+    ]
+  },
+  {
+    "name": "Rotaract Club of UCSC",
+    "instagram": "rac_ucsc",
+    "category": "service & advocacy",
+    "email": null,
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.2885-19/449785591_849880993719039_3189700352568402347_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=103&_nc_oc=Q6cZ2gGaDoowj-zRRNpN4NzqSlnGOHRWfSEzboDKNuc0x2vbR-kN_u-GfTKN4fIhViC77ok&_nc_ohc=P29RdSbk5UkQ7kNvwFNEyL9&_nc_gid=YE-UxWe9AfgCHUOGBPGyYA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GPcuzxr-YrtW9gQDAKshxyaSF0QsbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQWcYeVCJIFFcQpEE6zjK8ZPjd1QmkKXUh1eLyWNG8SrtQ&oe=6B1E4CB7&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -2110,7 +2256,7 @@
     "instagram": "ucsc.sankofaskyfarm",
     "category": "service & advocacy",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.2885-19/361075005_112411208588202_8661311639698858336_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby41MDAuYzIifQ&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=106&_nc_oc=Q6cZ2gHmc2XVQX9tVd9MzaB2mK6Bgg5-3IDJfjFZh9_eS3ngW5BZzvGy2odbDlcY8-XjxZ4&_nc_ohc=a5QZF5-2XAwQ7kNvwE7Sejb&_nc_gid=Nx5yDplefd4u3ZWnhDwZdw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GD2RhRWqGyjGPGYAAGDhNPULKTN4bkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQWGzXxN2IbEn4uxoNe4a8Z9pxHcVh-S1poSxHm6-_ddkQ&oe=6B1D00DE&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.2885-19/361075005_112411208588202_8661311639698858336_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby41MDAuYzIifQ&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=106&_nc_oc=Q6cZ2gElosmO-IyevBPVaObCM_EZYmWfAZFz-Gpw6vzOqfpKTxVVhS2V1ekab80lH1orMaU&_nc_ohc=a5QZF5-2XAwQ7kNvwG5q_Ys&_nc_gid=Yabw2Pe9UoCcFwnUa-Ftbw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GD2RhRWqGyjGPGYAAGDhNPULKTN4bkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQWzdkFVOtfm25rkGtdrVx3RcnLNIK3jsEUcG371G8e6Ew&oe=6B1E525E&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -2160,7 +2306,7 @@
     "discordMemberCount": 1286,
     "discordOnlineCount": 95,
     "discordIconUrl": "https://cdn.discordapp.com/icons/1445915582825369631/e720a219c037140bc6729fffbba70365.png?size=128",
-    "iconUrl": "https://scontent-sea5-2.cdninstagram.com/v/t51.2885-19/246430402_106269098513731_6979738422301155985_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby43NTAuYzIifQ&_nc_ht=scontent-sea5-2.cdninstagram.com&_nc_cat=107&_nc_oc=Q6cZ2gFyN2mm3lCxBxaSrwreUpkRmtq8mDDjE-ArAIdifmwxYqffKlOSxkQdAmHPhUUea5E&_nc_ohc=fwS8HuFS4yAQ7kNvwF5Wmrf&_nc_gid=n0sbLA7U3k2QJ0wxoJdGoQ&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GMI6sA5DFd6zpmAAAJHiZ2YdA91gbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQVsiey729UOBefVhlpklSiVjlUnNZ2ISjwOtnbwMfRdnA&oe=6B1D2269&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.2885-19/246430402_106269098513731_6979738422301155985_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby43NTAuYzIifQ&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=107&_nc_oc=Q6cZ2gGStSrKgUeySyJWlgvJEgETOq6UNkp-hmbCmG4vdMcue1VljLoQw8Eok6YP_OJJRQ4&_nc_ohc=fwS8HuFS4yAQ7kNvwEgn2UR&_nc_gid=XfxuAiOybBNV0wUap_z77A&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GMI6sA5DFd6zpmAAAJHiZ2YdA91gbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQVeXvkEnkp0HsflqLcCCpunRC3KaOKSUATLoZczjoh-CA&oe=6B1E3BA9&_nc_sid=10d13b",
     "sources": [
       "mention_discovery",
       "instagram_discovery"
@@ -2257,7 +2403,7 @@
     "instagram": "skyatucsc",
     "category": "service & advocacy",
     "email": null,
-    "iconUrl": "https://scontent-sea5-2.cdninstagram.com/v/t51.2885-19/274019975_2022494701259147_8988539356870183247_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby43NTYuYzIifQ&_nc_ht=scontent-sea5-2.cdninstagram.com&_nc_cat=111&_nc_oc=Q6cZ2gHmc2XVQX9tVd9MzaB2mK6Bgg5-3IDJfjFZh9_eS3ngW5BZzvGy2odbDlcY8-XjxZ4&_nc_ohc=nlq1oxqD4eoQ7kNvwHolw7d&_nc_gid=Nx5yDplefd4u3ZWnhDwZdw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GIc2VRCLiTq_ci8HAE_J3ffrtL18bkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQWqOSepx3XDVQDWFJZCPbkMh1V7PC66eXhLtHeGzHr8ww&oe=6B1D20E1&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.2885-19/274019975_2022494701259147_8988539356870183247_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby43NTYuYzIifQ&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=111&_nc_oc=Q6cZ2gElosmO-IyevBPVaObCM_EZYmWfAZFz-Gpw6vzOqfpKTxVVhS2V1ekab80lH1orMaU&_nc_ohc=nlq1oxqD4eoQ7kNvwEdpckB&_nc_gid=Yabw2Pe9UoCcFwnUa-Ftbw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GIc2VRCLiTq_ci8HAE_J3ffrtL18bkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQW9RUGKBDe68vmtaxdXAexxKoS6ExQn01zabjyp4-0Opw&oe=6B1E3A21&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -2308,7 +2454,7 @@
     "instagram": "ucscdiscgolfclub",
     "category": "gaming",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.2885-19/426007090_1141268523692645_5119456281250575657_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=105&_nc_oc=Q6cZ2gEO3pn7TpAE-jqhXf6VvKC83LGo-qYvr0JbF_JcYANDf-Ai-ciqGV47_FT1aeXqsL4&_nc_ohc=Ztfugdx2tHQQ7kNvwG6r2M5&_nc_gid=VsJXWO6vLJjmDbSBlVUbWQ&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GDJaZBllsvJI_g0EACk1FR9d9gtHbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQWcl2IwDcMcvMjr5Ut6NtzK82KpWZnt2oMSw8Qf1jyJ6Q&oe=6B1D1499&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.2885-19/426007090_1141268523692645_5119456281250575657_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=105&_nc_oc=Q6cZ2gG9gPpLsGOAM47waYEpxEIWjO54BW_VMx2NPQNd8ZgODbBSYo4HCKtF-Swltx_5oGg&_nc_ohc=amxKh2qKm4AQ7kNvwGZ19wH&_nc_gid=xbsdPYsENEnVswkc7yR55A&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GDJaZBllsvJI_g0EACk1FR9d9gtHbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQXk5KbSJEiaH6GzdtQEMjFw_G2Birv4BrUYrkHTtfylOQ&oe=6B1E6619&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -2476,7 +2622,7 @@
     "discordMemberCount": 334,
     "discordOnlineCount": 22,
     "discordIconUrl": "https://cdn.discordapp.com/icons/843590781079519283/91994f46f81ac6faef75f9ca52f5ea00.png?size=128",
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.2885-19/458977235_1043520197776768_5161834699162280630_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby42NzguYzIifQ&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=104&_nc_oc=Q6cZ2gExHMTZ5bXZ6QW8UeO5GADElNRjet9Rgc5y2btVw5THQ1YBj7Spwytu3XdsoiWqtZY&_nc_ohc=ArYdtsFFWIsQ7kNvwH4aeVw&_nc_gid=aircnAOB26_zPITk70_h0A&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GNNvWxuAVbR6E7UDALZi2nBPhaJHbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQWvuAjz2HHHs9x39Qz9cbFx2VLQd6Tm5I0rvbBcM3TT9g&oe=6B1D2C3D&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.2885-19/458977235_1043520197776768_5161834699162280630_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby42NzguYzIifQ&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=104&_nc_oc=Q6cZ2gELxdkloOsSe7gUe1KdUKFlDk2drn4SjiZTLKIVnEPLA4mZmgqON5syELj4oeEHIds&_nc_ohc=TSpd03PNNR0Q7kNvwFfPfD2&_nc_gid=jXHFGTOyqZRJy4oppecbxA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GNNvWxuAVbR6E7UDALZi2nBPhaJHbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQX4rmDxvD3VSqSS6jkMF6okyP7bxY2OcQKah2UlVC6fyw&oe=6B1E457D&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -2493,7 +2639,7 @@
     "discordMemberCount": 351,
     "discordOnlineCount": 55,
     "discordIconUrl": "https://cdn.discordapp.com/icons/892883524984659989/33752403b0c91f7447bddddfe134ea54.png?size=128",
-    "iconUrl": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-19/621559855_18070146686529955_8964849507737047408_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-sea5-2.cdninstagram.com&_nc_cat=107&_nc_oc=Q6cZ2gFQV6B3l8qLHRce-6O8KY6ooi22sUPmtr6SyRebfmRq4H2fDHI6dFAUJX1x-e8Gp5g&_nc_ohc=1v24C58th00Q7kNvwFT_Wju&_nc_gid=ZVsXy7ObcIKtCUkFrmnSew&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GC9ADCWjMUriszJAAHCRgCUhi2l8bmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQVvOAxfKIyrtqkyRMliKsvTUt-MWp8WqdVUNq3ywrT0Ew&oe=6B1D1B80&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.82787-19/621559855_18070146686529955_8964849507737047408_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=107&_nc_oc=Q6cZ2gFv76ANkOXsl_alK1LRI6Emzb1MuZVc3CCupswzpBEMog8Y7jjhDJjEx7VOyPZrqhU&_nc_ohc=1v24C58th00Q7kNvwHwp8KY&_nc_gid=hRwWJC0eXaX0TVpJh_HgSw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GC9ADCWjMUriszJAAHCRgCUhi2l8bmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQVebnuYGrqwJGnrsgaaBLXMOBU0x8r4C429p8snRlLumg&oe=6B1E6D00&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -2504,7 +2650,7 @@
     "category": "tech & science",
     "email": null,
     "description": "SlugSat — Baskin Engineering student organization at UC Santa Cruz.",
-    "discord": "https://discord.gg/Tt6Aa3P",
+    "discord": "https://discord.com/invite/Tt6Aa3P",
     "discordGuildId": "713234185204138065",
     "discordServerName": "SlugSat",
     "discordFollowable": false,
@@ -2533,16 +2679,6 @@
     "discordIconUrl": "https://cdn.discordapp.com/icons/1272670303138615326/98feb68e7a95c0048de3ecbe30dcaaeb.png?size=128",
     "sources": [
       "someca"
-    ]
-  },
-  {
-    "name": "Smith Society",
-    "instagram": "smithsocietyucsc",
-    "category": "pre-professional",
-    "email": null,
-    "iconUrl": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-19/641750077_18054587555480711_6710277571796312701_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-sea5-2.cdninstagram.com&_nc_cat=111&_nc_oc=Q6cZ2gHE8YdMGEZKLUDO3XVf-0hcmz74m69hBx3HOidrpkoELkNKTh8zFprLAIXj4pcfyRc&_nc_ohc=qUjb8Ov-4nIQ7kNvwHN4al9&_nc_gid=gxoA2w3wlHMwPPxC76MRag&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GD1UQCaHhM89jSRAAH2iMCPmsR9dbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQWLyIRqwmUpFLvxq53SO9m9yxpIEPclkTO-98Ft35VcgA&oe=6B1D22EA&_nc_sid=10d13b",
-    "sources": [
-      "instagram_discovery"
     ]
   },
   {
@@ -2611,7 +2747,7 @@
     "instagram": "societyofstemsisters_ucsc",
     "category": "community",
     "email": null,
-    "iconUrl": "https://scontent-sea5-2.cdninstagram.com/v/t51.2885-19/50693392_318709968755123_5698620156599599104_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby45NjAuYzIifQ&_nc_ht=scontent-sea5-2.cdninstagram.com&_nc_cat=111&_nc_oc=Q6cZ2gHE8YdMGEZKLUDO3XVf-0hcmz74m69hBx3HOidrpkoELkNKTh8zFprLAIXj4pcfyRc&_nc_ohc=dj-UhiF0VRUQ7kNvwHFCHMR&_nc_gid=gxoA2w3wlHMwPPxC76MRag&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GBCFBQOzWXly3SEBAAAAAADXkBVPbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQWbXaK7QEPgMBfwkerSCgMGMKwi4-smzMTEtrCxFAqm4A&oe=6B1D027D&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.2885-19/50693392_318709968755123_5698620156599599104_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby45NjAuYzIifQ&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=111&_nc_oc=Q6cZ2gEv6xNOFtPWDf2p-KEdmWs3xIBJUYHxaAIeRRrm6IHrefAtaPbLGunTExpt5T7s0hg&_nc_ohc=tIZel4vwkjEQ7kNvwGBYZdf&_nc_gid=_1LrmiDqpeVWKl-Jm6bmkw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GBCFBQOzWXly3SEBAAAAAADXkBVPbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQUzqiAYkS4cDjvEJWVNcWPRBkheix2tjvfzNrBCca91Ug&oe=6B1E53FD&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -2662,7 +2798,7 @@
     "instagram": "ucsc_sea",
     "category": "pre-professional",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.2885-19/357647118_258289410264157_6683462985438464061_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby40MDAuYzIifQ&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=101&_nc_oc=Q6cZ2gHAw62bToWBJZau3q-JW3hT5EaJuVHQYBR5jNOP0w1Yagm33WBkG5el3Qioms-KgE0&_nc_ohc=PpuKCU6f5K0Q7kNvwGV7dr2&_nc_gid=Pq_WaJNjF7qTbXck4U65Kg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GA5DURVdTIyw6eoAAD0IiLwsbsBcbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQV-rfI5q5_jtd-R3hivgh_lqaXLCU9Vay6EBwMstQZd2A&oe=6B1D369A&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.2885-19/357647118_258289410264157_6683462985438464061_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby40MDAuYzIifQ&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=101&_nc_oc=Q6cZ2gFnu47e2GIvIbkVe53nuGoBqjDSPqBWp6dVRjnnSkfMbbZUfBYPSaWdbb9q-WTcwq8&_nc_ohc=PpuKCU6f5K0Q7kNvwG9AFBR&_nc_gid=dtx51aG8Qaii3ZCA7VM-Qw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GA5DURVdTIyw6eoAAD0IiLwsbsBcbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQWOSDdvTkGHIqqRWY3nirqJXFxUnEYOlsTl0yjdFpMK8A&oe=6B1E4FDA&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -2709,6 +2845,16 @@
     ]
   },
   {
+    "name": "Student Media at UCSC",
+    "instagram": "studentmediaucsc",
+    "category": "media & arts",
+    "email": null,
+    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.2885-19/18160429_247547409053718_6199078305799340032_a.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby41MDQuYzIifQ&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=106&_nc_oc=Q6cZ2gEopbDyw143wjw-2BI31dirc7T6BvOpUPuZa9qrOmug18uRIAt3jrXs-W60Afd4Pko&_nc_ohc=Sl1Q1V4hubYQ7kNvwFo5ZR6&_nc_gid=I8KfYsq-01zzhgOmNyeFLA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GC0bFQEWuGGfJOEAAAAAAADgjAdWYUULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQVnzKcy-eSfiNN-JQVO4qXrha5qYBhHJ2Yj_HD7KPv-Mw&oe=6B1E4260&_nc_sid=10d13b",
+    "sources": [
+      "instagram_discovery"
+    ]
+  },
+  {
     "name": "Student Organization Leadership (SOL) Council",
     "instagram": "solatucsc",
     "category": "service & advocacy",
@@ -2725,7 +2871,7 @@
     "instagram": "ucsc_camping_society",
     "category": "community",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.2885-19/419319120_1290733245662085_4340232750888379353_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=109&_nc_oc=Q6cZ2gHvcO1vh-Dza1UCHfAET1HVHkJs5PEgyS3qMi3fMPTW-Jvl5TZ6guEIZYdFySG-rvs&_nc_ohc=20qFUJKhfdYQ7kNvwHkB0NM&_nc_gid=-NcVizRVe_hUSIOKRGUk6A&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GFBN-hiFg5tA6pUEANnjN-_wmjs8bkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQW_aOWzG8zstmHhXNN-kB6gxnM_Iy0cAVxXTmOykQg7cA&oe=6B1D0F61&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.2885-19/419319120_1290733245662085_4340232750888379353_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=109&_nc_oc=Q6cZ2gF8moosBG2NKG70IRCQRh8EAU36H1DPZ4L50zUqgisuMDmBR1f9AWns9E0J7T7RovY&_nc_ohc=mQrNG3w7DRoQ7kNvwE05Q_V&_nc_gid=34s_P9EADQx9Q1jmkyy6Kg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GFBN-hiFg5tA6pUEANnjN-_wmjs8bkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQUDeJnZwqCuQNlJsokqGIGmsZ2Hf7DBe1YZTm5crJIcgQ&oe=6B1E60E1&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -2735,7 +2881,7 @@
     "instagram": "sugbucsc",
     "category": "service & advocacy",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.2885-19/93795352_919139951861589_4127010095923986432_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=109&_nc_oc=Q6cZ2gFXFMStzXfbnLx3gIcdKj-dQL0t89wL1-6y58P-U2pjGbUDb1jyynl1D3Oq1woshfc&_nc_ohc=IE8dmT0mTfUQ7kNvwEqqNdJ&_nc_gid=kno8bypwaJlpfRCeP7TlpQ&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GBg0lwVVX1Ty80MDAAAAAADRFUY5bkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQWrUNrmgGxvI7ZLtNt1m_-kOmWB0ILnDMGCp1cX_LC1Mg&oe=6B1D1198&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.2885-19/93795352_919139951861589_4127010095923986432_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=109&_nc_oc=Q6cZ2gGM0lwaes_QT2_0D6AJy1wLMmLPUNEIgISeAA7ZleawtrxybJui4v3ktMYw5-DPddQ&_nc_ohc=IE8dmT0mTfUQ7kNvwEgFblj&_nc_gid=9m4np1X0b5dOVr4_yxJqvA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GBg0lwVVX1Ty80MDAAAAAADRFUY5bkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQVIpYpg5iFzis7YcoPo_wvavO2G-M13t-ZouxrHuqzisw&oe=6B1E6318&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -2745,7 +2891,7 @@
     "instagram": "ucscswana",
     "category": "cultural",
     "email": null,
-    "iconUrl": "https://scontent-sea5-2.cdninstagram.com/v/t51.2885-19/460271846_1566393087314018_3038226320668585820_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDAzLmMyIn0&_nc_ht=scontent-sea5-2.cdninstagram.com&_nc_cat=102&_nc_oc=Q6cZ2gFoIGJZt3q7nie_5y-rkDV4zJkumYcBJXDw44kCHene8FnBouZXqlAK_GN44TIsksE&_nc_ohc=cTJczJIy3hYQ7kNvwHl7AXe&_nc_gid=DlW525eiS9HcTs-xBPwPgg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GOYwbxtiSIxPoJAFAFxvsc698ikqbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQUgUbOxNnOEwvPPEJvXjFOAoyhH6FhwdGtzMnqCrnGARg&oe=6B1D2A6C&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.2885-19/460271846_1566393087314018_3038226320668585820_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDAzLmMyIn0&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=102&_nc_oc=Q6cZ2gEopbDyw143wjw-2BI31dirc7T6BvOpUPuZa9qrOmug18uRIAt3jrXs-W60Afd4Pko&_nc_ohc=cTJczJIy3hYQ7kNvwHse27C&_nc_gid=I8KfYsq-01zzhgOmNyeFLA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GOYwbxtiSIxPoJAFAFxvsc698ikqbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQXUQqSEH5XySHLKfPEMdZetKpgHEQCrSsk3ZCjNIcV57A&oe=6B1E43AC&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -2774,10 +2920,10 @@
     "discordFollowable": true,
     "discordMemberCount": 284,
     "discordOnlineCount": 35,
+    "discordIconUrl": "https://cdn.discordapp.com/icons/1024532931173163118/c8bf52712994671a906d762dd656c106.png?size=128",
     "sources": [
       "someca"
-    ],
-    "discordIconUrl": "https://cdn.discordapp.com/icons/1024532931173163118/c8bf52712994671a906d762dd656c106.png?size=128"
+    ]
   },
   {
     "id": "noig_tau_beta_pi_tbp",
@@ -2808,7 +2954,7 @@
     "instagram": "tbh_ucsc",
     "category": "service & advocacy",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-19/731133481_18146931460470718_7062557819840696682_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby45ODUuYzIifQ&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=110&_nc_oc=Q6cZ2gFoIGJZt3q7nie_5y-rkDV4zJkumYcBJXDw44kCHene8FnBouZXqlAK_GN44TIsksE&_nc_ohc=UoP7YWj1I_kQ7kNvwGkuPhR&_nc_gid=DlW525eiS9HcTs-xBPwPgg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GCk2lCu_93a7iXhAAGoRQwnrPgNibmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQWN4NnUJQVGktpKcagXQY7qa5FQlq4_no1NG8-BsmgRlg&oe=6B1D165E&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.82787-19/731133481_18146931460470718_7062557819840696682_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby45ODUuYzIifQ&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=110&_nc_oc=Q6cZ2gEopbDyw143wjw-2BI31dirc7T6BvOpUPuZa9qrOmug18uRIAt3jrXs-W60Afd4Pko&_nc_ohc=QnTkWiS0_oUQ7kNvwGMP3z1&_nc_gid=I8KfYsq-01zzhgOmNyeFLA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GCk2lCu_93a7iXhAAGoRQwnrPgNibmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQUkiBLWGsL_kkQD8yn8pQUQ2pGbRzTLg7QX8bucMljDiA&oe=6B1E67DE&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -2818,7 +2964,17 @@
     "instagram": "tac_ucsc",
     "category": "service & advocacy",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-19/925302208_18072398195716601_159415544215379655_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=105&_nc_oc=Q6cZ2gFzzq-RbnTmThj3ZqjZJWHcv7S7s8sc-ItbmabqiUAy98toptxMx4u2-UfcYUXx8YE&_nc_ohc=racSVOEOL8EQ7kNvwFNVJ-M&_nc_gid=rtnFgO2NBkRqSBro8c95fw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GMD9Jjf58bEawDRAAMceosSXWzYCbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQW4zqS75Izc35XxJ9_CYmo8-YtEqVeoc9JOebCVzF2flg&oe=6B1D0FE5&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.82787-19/925302208_18072398195716601_159415544215379655_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=105&_nc_oc=Q6cZ2gEYnQ1Qpfp-q0ZPfAYR8Tpz8MW21hHNlvgzFct3-0JZVSnKYjd5IpQT5nAN6GdNlug&_nc_ohc=racSVOEOL8EQ7kNvwFIbBrZ&_nc_gid=ZQmsbgBhYGme5x1ZsjOrpg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GMD9Jjf58bEawDRAAMceosSXWzYCbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQWavlx-W1o8JEdfwZgZMtJlcKKcvtiAyR3J-R7bQf9tVw&oe=6B1E6165&_nc_sid=10d13b",
+    "sources": [
+      "instagram_discovery"
+    ]
+  },
+  {
+    "name": "The Ecology and Marine Sciences Club UCSC",
+    "instagram": "emsc.ucsc",
+    "category": "tech & science",
+    "email": null,
+    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.2885-19/324916687_166452889425268_5394584796992528503_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby44MzMuYzIifQ&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=104&_nc_oc=Q6cZ2gGGvXLyFbFwHUMVTrxB7sL4WGxuVQ1U1OceL_Uz5gxN8Z1VOxqtg8kBF3DyfypG14M&_nc_ohc=balyNLWoF9wQ7kNvwECUpG1&_nc_gid=ZY_0N39qTEjBi7oBO_6P9A&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GM-VXRN0lVhVY5cAAHdgdodKat1KbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQUTExztfJUli3X4UjPe4PFTpWgBEYBldzOIzgGN4vuZAg&oe=6B1E3A77&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -2833,7 +2989,7 @@
     "discordServerName": "The Esoteric Collective",
     "discordFollowable": true,
     "discordOnlineCount": 0,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.2885-19/461225019_3799567080255684_718163274529302586_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby44NzYuYzIifQ&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=100&_nc_oc=Q6cZ2gFzzq-RbnTmThj3ZqjZJWHcv7S7s8sc-ItbmabqiUAy98toptxMx4u2-UfcYUXx8YE&_nc_ohc=4e6K4N3EhysQ7kNvwFWkfcs&_nc_gid=rtnFgO2NBkRqSBro8c95fw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GDu8fRvEcB6mr38NADroDHWxbfcJbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQVsxtepK_sSiwfwgK-saPbE-mEtS5XIP16k6C_Xo2tkDg&oe=6B1D3237&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.2885-19/461225019_3799567080255684_718163274529302586_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby44NzYuYzIifQ&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=100&_nc_oc=Q6cZ2gEYnQ1Qpfp-q0ZPfAYR8Tpz8MW21hHNlvgzFct3-0JZVSnKYjd5IpQT5nAN6GdNlug&_nc_ohc=4e6K4N3EhysQ7kNvwFLJOX7&_nc_gid=ZQmsbgBhYGme5x1ZsjOrpg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GDu8fRvEcB6mr38NADroDHWxbfcJbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQUDOrjwe85HSgl7RioxRW6d-iTPBv5sN5xkuHJ_HUydSA&oe=6B1E4B77&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -2843,7 +2999,7 @@
     "instagram": "slugstyle",
     "category": "media & arts",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.2885-19/11202630_1608541932767769_292876606_a.jpg?stp=dst-webp&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xNTAuYzIifQ&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=109&_nc_oc=Q6cZ2gGxJ7GvxZxPn4zPxUm3dxdB7sdbY2ZKfLTvvI7OCfjK9L-tkLY_kci7uAOSJkr9qUk&_nc_ohc=FIrH5-QfKUYQ7kNvwHHsHTL&_nc_gid=ESsbj8ekrgKsS7FIkLxa0Q&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GEbwqgAZSoLa9bYFAD7xdBEAAAAAYUULAAAB0w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQUgRvJCUOH4eqYHWUWFYr2sLQL_79DNFSnBlG5_BA1wig&oe=6B1D07E5&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.2885-19/11202630_1608541932767769_292876606_a.jpg?stp=dst-webp&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xNTAuYzIifQ&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=109&_nc_oc=Q6cZ2gE_HndA3fGamjYszAybseCeInldtqk6N5zRtM4XrqPD7PL8djvFu96yweClspaQbFM&_nc_ohc=GGHEFqhAeO0Q7kNvwG4UGrJ&_nc_gid=8Y96211HZLRparhhQ7emaQ&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GEbwqgAZSoLa9bYFAD7xdBEAAAAAYUULAAAB0w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQUR1u6JS4ooUB_f8yLjSE5P0HEQy41nPcoZiFz-Ck0eqQ&oe=6B1E5965&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -2871,6 +3027,16 @@
     ]
   },
   {
+    "name": "The Smith Society",
+    "instagram": "ucscsmithsociety",
+    "category": "pre-professional",
+    "email": null,
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.2885-19/186367309_465457024519107_7154409992859875389_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby43MzkuYzIifQ&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=103&_nc_oc=Q6cZ2gEv6xNOFtPWDf2p-KEdmWs3xIBJUYHxaAIeRRrm6IHrefAtaPbLGunTExpt5T7s0hg&_nc_ohc=3eOrOiyRTfIQ7kNvwGWUrbu&_nc_gid=_1LrmiDqpeVWKl-Jm6bmkw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GE29GwvDy5qoVKcBAD346pn7kUljbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQUNejxDm4ixsmlBQsrgxvtJZojPkb6ELfCrNLUNdz0Bhg&oe=6B1E5283&_nc_sid=10d13b",
+    "sources": [
+      "instagram_discovery"
+    ]
+  },
+  {
     "name": "Transgender Student Union",
     "instagram": "tsu.ucsc",
     "category": "service & advocacy",
@@ -2894,7 +3060,7 @@
     "instagram": "ucscdivest",
     "category": "service & advocacy",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.2885-19/403319143_1025390342028138_7248781550305372413_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby44NjUuYzIifQ&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=106&_nc_oc=Q6cZ2gFoIGJZt3q7nie_5y-rkDV4zJkumYcBJXDw44kCHene8FnBouZXqlAK_GN44TIsksE&_nc_ohc=Gkn8tvSqX_AQ7kNvwFc_pg5&_nc_gid=DlW525eiS9HcTs-xBPwPgg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GGcpChhquxdLlqQDAP1oWxBq2JhkbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQU13Kj16rkxsk0_ms0oggmqfRtepYkZLz9d0n009bTEvQ&oe=6B1D3772&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.2885-19/403319143_1025390342028138_7248781550305372413_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby44NjUuYzIifQ&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=106&_nc_oc=Q6cZ2gEopbDyw143wjw-2BI31dirc7T6BvOpUPuZa9qrOmug18uRIAt3jrXs-W60Afd4Pko&_nc_ohc=_W35lEQ7KhsQ7kNvwFUvVK-&_nc_gid=I8KfYsq-01zzhgOmNyeFLA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GGcpChhquxdLlqQDAP1oWxBq2JhkbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQU8CDgjd0d2U90LATY8s4wXtIIdlCG-kmz4E4sfWH_kAA&oe=6B1E50B2&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -2904,7 +3070,7 @@
     "instagram": "ucsc.bcycle.racing",
     "category": "gaming",
     "email": null,
-    "iconUrl": "https://scontent-sea5-2.cdninstagram.com/v/t51.2885-19/419567485_931610885195083_282190008753384684_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-sea5-2.cdninstagram.com&_nc_cat=107&_nc_oc=Q6cZ2gGxJ7GvxZxPn4zPxUm3dxdB7sdbY2ZKfLTvvI7OCfjK9L-tkLY_kci7uAOSJkr9qUk&_nc_ohc=Y_LHU4FlXUYQ7kNvwGDZ-3g&_nc_gid=ESsbj8ekrgKsS7FIkLxa0Q&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GH0XAhlLheGPS08DAOzs6F5RiuoDbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQX_CldDxahJWSU-IzGZCh3iFWDhkg8co5OsHYV549SNzw&oe=6B1D2E2C&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.2885-19/419567485_931610885195083_282190008753384684_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=107&_nc_oc=Q6cZ2gE_HndA3fGamjYszAybseCeInldtqk6N5zRtM4XrqPD7PL8djvFu96yweClspaQbFM&_nc_ohc=SZsZLANPiZ0Q7kNvwFlHp52&_nc_gid=8Y96211HZLRparhhQ7emaQ&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GH0XAhlLheGPS08DAOzs6F5RiuoDbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQV1zE_UAHTNvLTWABCHK_aBzU59T3k8kp5ru2t6sZR9eA&oe=6B1E476C&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -2921,7 +3087,7 @@
     "discordMemberCount": 1286,
     "discordOnlineCount": 77,
     "discordIconUrl": "https://cdn.discordapp.com/icons/1445915582825369631/e720a219c037140bc6729fffbba70365.png?size=128",
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-19/706780525_17892290724471286_7057442316136693104_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDYxLmMyIn0&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=110&_nc_oc=Q6cZ2gENli9ALbN3G9Sb2gZoPpaJL2RfHSvkdk4Vu8y4jicOwFZAjQwPBWnASmV5RbAx1YI&_nc_ohc=fHTMOntrcVkQ7kNvwGlGjye&_nc_gid=otVFI71y7cVk_SjrALp7Qw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GG2dICr2odmQ8ZA-AHA9IwRlEvFhbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQXTQU-rs890YrtE9TcLDzYsbsToVT-82MWG_EH9-kmGpA&oe=6B1D0A37&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.82787-19/706780525_17892290724471286_7057442316136693104_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDYxLmMyIn0&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=110&_nc_oc=Q6cZ2gHCr3JmZSFFPeG9lFN47atct0uB3rR1EV8wPa4G4M8gZzetLuCuS_vdJwS_yqI_pkU&_nc_ohc=9J5yr7PMvecQ7kNvwE9t9qp&_nc_gid=sXXqJWraFwCkeK5OKYEkFQ&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GG2dICr2odmQ8ZA-AHA9IwRlEvFhbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQUSBsTU6JhL93VBU8EJLllf3IGEtMDVW7lGYgaF7UGiYQ&oe=6B1E5BB7&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -2931,7 +3097,7 @@
     "instagram": "ucsc.rotc",
     "category": "service & advocacy",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-19/634850600_17851839654673833_5850924516220726353_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby45ODUuYzIifQ&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=109&_nc_oc=Q6cZ2gHAw62bToWBJZau3q-JW3hT5EaJuVHQYBR5jNOP0w1Yagm33WBkG5el3Qioms-KgE0&_nc_ohc=dFKoORoYQ74Q7kNvwF50p_5&_nc_gid=Pq_WaJNjF7qTbXck4U65Kg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GCgN1yWpPTRRJ2w-AFHs9RTZqDJRbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQWrVVeidJnli5yT02KIlRiB87k0c1nQECcVieVffRSb7Q&oe=6B1D2D17&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.82787-19/634850600_17851839654673833_5850924516220726353_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby45ODUuYzIifQ&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=109&_nc_oc=Q6cZ2gFnu47e2GIvIbkVe53nuGoBqjDSPqBWp6dVRjnnSkfMbbZUfBYPSaWdbb9q-WTcwq8&_nc_ohc=GYyX53W88JMQ7kNvwHnsAMR&_nc_gid=dtx51aG8Qaii3ZCA7VM-Qw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GCgN1yWpPTRRJ2w-AFHs9RTZqDJRbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQUuuWe00hMdSzdyltaASnwwwYs_X9cqXNSyCshGuq5UGw&oe=6B1E4657&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -2941,7 +3107,7 @@
     "instagram": "ucscskimboardclub",
     "category": "gaming",
     "email": null,
-    "iconUrl": "https://scontent-sea5-2.cdninstagram.com/v/t51.2885-19/121407773_152929646503991_2266244777990891643_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby42MjUuYzIifQ&_nc_ht=scontent-sea5-2.cdninstagram.com&_nc_cat=111&_nc_oc=Q6cZ2gFyN2mm3lCxBxaSrwreUpkRmtq8mDDjE-ArAIdifmwxYqffKlOSxkQdAmHPhUUea5E&_nc_ohc=eUcsLT8i-vcQ7kNvwHgodqa&_nc_gid=n0sbLA7U3k2QJ0wxoJdGoQ&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GB2JPAc3aEG1FosAAHsoO1aeUXMfbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQUJPYk04Ts_qnufYcjG6T49f_obGG191fjaOcVsUJdIrg&oe=6B1D360C&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.2885-19/121407773_152929646503991_2266244777990891643_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby42MjUuYzIifQ&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=111&_nc_oc=Q6cZ2gGStSrKgUeySyJWlgvJEgETOq6UNkp-hmbCmG4vdMcue1VljLoQw8Eok6YP_OJJRQ4&_nc_ohc=eUcsLT8i-vcQ7kNvwFqzDpp&_nc_gid=XfxuAiOybBNV0wUap_z77A&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GB2JPAc3aEG1FosAAHsoO1aeUXMfbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQVcW-e2YXMPGT3jYRtLlMKrRxhefNx2-3q3imfrPOThCw&oe=6B1E4F4C&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -2952,7 +3118,7 @@
     "category": "media & arts",
     "email": null,
     "description": "UCSC Amateur Radio Club — Baskin Engineering student organization at UC Santa Cruz.",
-    "discord": "https://discord.gg/yGrXvgUX9H",
+    "discord": "https://discord.com/invite/yGrXvgUX9H",
     "discordGuildId": "1159590773885513799",
     "discordServerName": "UCSC Amateur Radio Club",
     "discordFollowable": false,
@@ -2969,7 +3135,7 @@
     "instagram": "ucscanthrosociety",
     "category": "tech & science",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.2885-19/26185587_142751426400688_1863404718517125120_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=104&_nc_oc=Q6cZ2gHE8YdMGEZKLUDO3XVf-0hcmz74m69hBx3HOidrpkoELkNKTh8zFprLAIXj4pcfyRc&_nc_ohc=t272JylVtiwQ7kNvwE2xk5x&_nc_gid=gxoA2w3wlHMwPPxC76MRag&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GHOPjwGw0Q-o1IEAAAAAAAC4JNwZbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQVOh5kUFbqhwUc-Jztl_x266cWHK-Zt5OqlyEbe7AbXEw&oe=6B1D0C9C&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.2885-19/26185587_142751426400688_1863404718517125120_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=104&_nc_oc=Q6cZ2gEv6xNOFtPWDf2p-KEdmWs3xIBJUYHxaAIeRRrm6IHrefAtaPbLGunTExpt5T7s0hg&_nc_ohc=a0gYAIPnpw4Q7kNvwFUnsFe&_nc_gid=_1LrmiDqpeVWKl-Jm6bmkw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GHOPjwGw0Q-o1IEAAAAAAAC4JNwZbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQWoi_cqHSycwI2ZOpNUB_nSY4p75n9xr6r4iSxyYN5bpA&oe=6B1E5E1C&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -2979,17 +3145,7 @@
     "instagram": "ansaucsc",
     "category": "pre-professional",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.2885-19/136688247_1010067692850521_108497785766737907_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=105&_nc_oc=Q6cZ2gHAw62bToWBJZau3q-JW3hT5EaJuVHQYBR5jNOP0w1Yagm33WBkG5el3Qioms-KgE0&_nc_ohc=cg-nDt7z2hsQ7kNvwFSeBIv&_nc_gid=Pq_WaJNjF7qTbXck4U65Kg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GHeyJQhZDQi2ppYDAPP3ikspdoEBbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQWLS8Mi8scOrNqEQmTPfKhGVlQT14vYTQOtHmLhaZwNkQ&oe=6B1D1371&_nc_sid=10d13b",
-    "sources": [
-      "instagram_discovery"
-    ]
-  },
-  {
-    "name": "UCSC Astronomy Club",
-    "instagram": "ucsc_astronomy",
-    "category": "tech & science",
-    "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.2885-19/428596674_2134900830206569_956993140647863463_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=101&_nc_oc=Q6cZ2gFLiX_EBY4Dqp5rdfo0zYz-kU2iAXDEAZlOO0vyuE7A0Z5fjv0JCWSxuUIsKJLuDmc&_nc_ohc=ouk9vYySno4Q7kNvwHiLj4O&_nc_gid=31Q8RjB-U5hjzy6nLpjAXA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GMLdixlpep1VrpUHAKckzegw7EcNbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQUxb_ptT2HRrGKPDCMKtoFcQfaeIDGKjlhO0eoT93T5SA&oe=6B1D1196&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.2885-19/136688247_1010067692850521_108497785766737907_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=105&_nc_oc=Q6cZ2gFnu47e2GIvIbkVe53nuGoBqjDSPqBWp6dVRjnnSkfMbbZUfBYPSaWdbb9q-WTcwq8&_nc_ohc=K3pceKfGfsgQ7kNvwFh5uFr&_nc_gid=dtx51aG8Qaii3ZCA7VM-Qw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GHeyJQhZDQi2ppYDAPP3ikspdoEBbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQXv7mI1fyetrBdh4xoxrDlwLSJBwTBnZwtH-_1cfz75AQ&oe=6B1E64F1&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -3008,21 +3164,11 @@
     ]
   },
   {
-    "name": "UCSC Balloon Art Brigade",
-    "instagram": "balloonartbrigade",
-    "category": "gaming",
-    "email": null,
-    "iconUrl": "https://scontent-sea5-2.cdninstagram.com/v/t51.2885-19/22159030_527936197547162_8415979263936692224_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4zNTkuYzIifQ&_nc_ht=scontent-sea5-2.cdninstagram.com&_nc_cat=102&_nc_oc=Q6cZ2gFoIGJZt3q7nie_5y-rkDV4zJkumYcBJXDw44kCHene8FnBouZXqlAK_GN44TIsksE&_nc_ohc=pZ-_lQG41T8Q7kNvwHFqB8L&_nc_gid=DlW525eiS9HcTs-xBPwPgg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GLYeUgGa1IS5J_ABAAAAAACNkMt0bkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQV7rsAJu0sKxSnRdlM_4kAlItjsTHn4V1dubcSaiKZhkA&oe=6B1D105E&_nc_sid=10d13b",
-    "sources": [
-      "instagram_discovery"
-    ]
-  },
-  {
     "name": "UCSC Balloon Brigade",
     "instagram": "ucsc.balloon_brigade",
     "category": "gaming",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-19/670756575_17861411262620427_8496571298467884705_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby45MzYuYzIifQ&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=103&_nc_oc=Q6cZ2gFLiX_EBY4Dqp5rdfo0zYz-kU2iAXDEAZlOO0vyuE7A0Z5fjv0JCWSxuUIsKJLuDmc&_nc_ohc=VYUqldlNnDkQ7kNvwFoi_Z9&_nc_gid=31Q8RjB-U5hjzy6nLpjAXA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GN-u_icL437h23Q-AKEu9UWU4ul1bmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQV_lQEeTdaKhKqIm0j2u1qYciacPD6pHsyT8Tm3FzWlUg&oe=6B1D0EA3&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.82787-19/670756575_17861411262620427_8496571298467884705_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby45MzYuYzIifQ&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=103&_nc_oc=Q6cZ2gGGvXLyFbFwHUMVTrxB7sL4WGxuVQ1U1OceL_Uz5gxN8Z1VOxqtg8kBF3DyfypG14M&_nc_ohc=2hcItZs7NQAQ7kNvwEOHTEH&_nc_gid=ZY_0N39qTEjBi7oBO_6P9A&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GN-u_icL437h23Q-AKEu9UWU4ul1bmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQUaSKoohdtlgc4rrkQa-t4LrvWoFmtjYUR8ToODBEfoaw&oe=6B1E6023&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -3063,7 +3209,7 @@
     "instagram": "worldsofflorafauna",
     "category": "community",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.2885-19/197477038_206828367966260_367919582503753522_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=108&_nc_oc=Q6cZ2gGxJ7GvxZxPn4zPxUm3dxdB7sdbY2ZKfLTvvI7OCfjK9L-tkLY_kci7uAOSJkr9qUk&_nc_ohc=udLQvduVSg4Q7kNvwEmdnCJ&_nc_gid=ESsbj8ekrgKsS7FIkLxa0Q&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GK5CxQs08Gb7G7wAADLXCzXpHBsFbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQXhVRv6neKF_b1iB7LVB_fYD0bt_pIRY4DzVR0Rp2l8LQ&oe=6B1D3028&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.2885-19/197477038_206828367966260_367919582503753522_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=108&_nc_oc=Q6cZ2gE_HndA3fGamjYszAybseCeInldtqk6N5zRtM4XrqPD7PL8djvFu96yweClspaQbFM&_nc_ohc=udLQvduVSg4Q7kNvwGVDE-m&_nc_gid=8Y96211HZLRparhhQ7emaQ&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GK5CxQs08Gb7G7wAADLXCzXpHBsFbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQWmh71Cc8Op9o7hbItypofRTIdU2a0Ca2ZLWHfGNr5M3A&oe=6B1E4968&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -3079,7 +3225,7 @@
     "discordFollowable": false,
     "discordMemberCount": 112,
     "discordOnlineCount": 37,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-19/640694833_17878116501494396_4443542879356815116_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=108&_nc_oc=Q6cZ2gFLiX_EBY4Dqp5rdfo0zYz-kU2iAXDEAZlOO0vyuE7A0Z5fjv0JCWSxuUIsKJLuDmc&_nc_ohc=XtjKLYrgLhEQ7kNvwGgGDTn&_nc_gid=31Q8RjB-U5hjzy6nLpjAXA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GDE6MCZ8GlNfDYQ-AAyHR7S0oqo9bmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQVNjiWsIb2v1aHG0gOvGoafwkrxGcnWpX10Cv67Y-JYJA&oe=6B1D1263&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.82787-19/640694833_17878116501494396_4443542879356815116_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=108&_nc_oc=Q6cZ2gGGvXLyFbFwHUMVTrxB7sL4WGxuVQ1U1OceL_Uz5gxN8Z1VOxqtg8kBF3DyfypG14M&_nc_ohc=Ts7P37xfEw8Q7kNvwHijOmm&_nc_gid=ZY_0N39qTEjBi7oBO_6P9A&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GDE6MCZ8GlNfDYQ-AAyHR7S0oqo9bmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQU6pQZLFFxozntsHqSFFIWziFzmg_K1EKZ-6Nv9jjV8zA&oe=6B1E63E3&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -3089,7 +3235,7 @@
     "instagram": "ucscbpc",
     "category": "gaming",
     "email": null,
-    "iconUrl": "https://scontent-sea5-2.cdninstagram.com/v/t51.2885-19/456250196_1225421945570666_3845232427584257912_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby41MDAuYzIifQ&_nc_ht=scontent-sea5-2.cdninstagram.com&_nc_cat=102&_nc_oc=Q6cZ2gFLiX_EBY4Dqp5rdfo0zYz-kU2iAXDEAZlOO0vyuE7A0Z5fjv0JCWSxuUIsKJLuDmc&_nc_ohc=awcFeDso6KEQ7kNvwFIuVW9&_nc_gid=31Q8RjB-U5hjzy6nLpjAXA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GFTTMRtqBcTHg1oEAHj-_ByFAl01bkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQV9Y1M93jyw44cT-S274UWwo9R0B-wDswqx5-nHGJ1aDg&oe=6B1D1CCA&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.2885-19/456250196_1225421945570666_3845232427584257912_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby41MDAuYzIifQ&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=102&_nc_oc=Q6cZ2gGGvXLyFbFwHUMVTrxB7sL4WGxuVQ1U1OceL_Uz5gxN8Z1VOxqtg8kBF3DyfypG14M&_nc_ohc=awcFeDso6KEQ7kNvwHyYpv3&_nc_gid=ZY_0N39qTEjBi7oBO_6P9A&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GFTTMRtqBcTHg1oEAHj-_ByFAl01bkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQVFt9z7HI-UFKPXxi5FEGzMe-E1rTPYPh0W8Y12U3HoZw&oe=6B1E360A&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -3114,21 +3260,11 @@
     ]
   },
   {
-    "name": "UCSC BP Club",
-    "instagram": "ucscbp",
-    "category": "community",
-    "email": null,
-    "iconUrl": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-19/819097504_18111014851908935_7467654651639545286_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4zMjAuYzIifQ&_nc_ht=scontent-sea5-2.cdninstagram.com&_nc_cat=111&_nc_oc=Q6cZ2gFLiX_EBY4Dqp5rdfo0zYz-kU2iAXDEAZlOO0vyuE7A0Z5fjv0JCWSxuUIsKJLuDmc&_nc_ohc=t9HyGdXiXUcQ7kNvwG3ImWc&_nc_gid=31Q8RjB-U5hjzy6nLpjAXA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GKBv0jBHFcU_31dAAMa9RCBXcKJnbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQWYwmCYl--S9i5Upqt6IndgHrbewMhyg5OQhcuxXgzo-g&oe=6B1D1129&_nc_sid=10d13b",
-    "sources": [
-      "instagram_discovery"
-    ]
-  },
-  {
     "name": "UCSC Business Society",
     "instagram": "scbusiness_society",
     "category": "pre-professional",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-19/515902263_17845619358522224_6925396119009297587_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby44NTEuYzIifQ&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=108&_nc_oc=Q6cZ2gHE8YdMGEZKLUDO3XVf-0hcmz74m69hBx3HOidrpkoELkNKTh8zFprLAIXj4pcfyRc&_nc_ohc=79aoMXqrOnkQ7kNvwEESF1Z&_nc_gid=gxoA2w3wlHMwPPxC76MRag&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GDcLwB5wW6kKf2Y-ALMEa-IT8xtgbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQVH99jZTuYFA3fhnMRWUt3USapiuleJ-xP22Bn7jw7nrA&oe=6B1D2BDA&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.82787-19/515902263_17845619358522224_6925396119009297587_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby44NTEuYzIifQ&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=108&_nc_oc=Q6cZ2gEv6xNOFtPWDf2p-KEdmWs3xIBJUYHxaAIeRRrm6IHrefAtaPbLGunTExpt5T7s0hg&_nc_ohc=befk8TCG6H8Q7kNvwGMMQ7V&_nc_gid=_1LrmiDqpeVWKl-Jm6bmkw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GDcLwB5wW6kKf2Y-ALMEa-IT8xtgbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQX8-vV_Y9OVz-18XsB9oNUoEejUTnIZm-aOCQeuPS9Qqg&oe=6B1E451A&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -3143,17 +3279,17 @@
     "discordServerName": "UCSC Chemistry Club",
     "discordFollowable": true,
     "discordOnlineCount": 0,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.2885-19/461107162_1285093412852050_5539568102966061455_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby44NTkuYzIifQ&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=110&_nc_oc=Q6cZ2gFLiX_EBY4Dqp5rdfo0zYz-kU2iAXDEAZlOO0vyuE7A0Z5fjv0JCWSxuUIsKJLuDmc&_nc_ohc=SvyTjFN_anwQ7kNvwFFfb7F&_nc_gid=31Q8RjB-U5hjzy6nLpjAXA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GNrvextSUWAgyZAEAI9pYPrWf_BMbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQX-1dAi6WXWri0rjkiarSSZA-QvacLSTVmUlRENTFvvPA&oe=6B1D2895&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.2885-19/461107162_1285093412852050_5539568102966061455_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby44NTkuYzIifQ&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=110&_nc_oc=Q6cZ2gGGvXLyFbFwHUMVTrxB7sL4WGxuVQ1U1OceL_Uz5gxN8Z1VOxqtg8kBF3DyfypG14M&_nc_ohc=SvyTjFN_anwQ7kNvwE-6QMs&_nc_gid=ZY_0N39qTEjBi7oBO_6P9A&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GNrvextSUWAgyZAEAI9pYPrWf_BMbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQXrIf7aPy7lqoexDJ65xjSTUdf29Hz-xCKp6P9mug89OQ&oe=6B1E41D5&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
   },
   {
-    "name": "UCSC Chinese Union",
-    "instagram": "cu_ucsc",
+    "name": "UCSC Chinese Student Union",
+    "instagram": "ucsc_csu",
     "category": "cultural",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.2885-19/462776229_8336875899734554_5262436633664464896_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=110&_nc_oc=Q6cZ2gFXFMStzXfbnLx3gIcdKj-dQL0t89wL1-6y58P-U2pjGbUDb1jyynl1D3Oq1woshfc&_nc_ohc=GUjuDumgBAAQ7kNvwFsH5Qf&_nc_gid=kno8bypwaJlpfRCeP7TlpQ&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GKVnlRsaSoouWJ4dAACokpo87gdJbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQW26qaxtTQqpUJIQED0kRnS0HqrRuiEK2WPqIepCIW13w&oe=6B1D148F&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.2885-19/310994360_3387843618159089_62636153393986326_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=105&_nc_oc=Q6cZ2gGM0lwaes_QT2_0D6AJy1wLMmLPUNEIgISeAA7ZleawtrxybJui4v3ktMYw5-DPddQ&_nc_ohc=8WBJaWMLAiUQ7kNvwFD7k6F&_nc_gid=9m4np1X0b5dOVr4_yxJqvA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GLhliRLxOWrPOQkMABY7Jek-h94AbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQWAg-05iW5pZq-z4zkZlneZ1uszs8vRSJvfgVmE3FUkKQ&oe=6B1E54AD&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -3163,7 +3299,7 @@
     "instagram": "ucscbeachvballclub",
     "category": "gaming",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-19/757455102_18042256514638608_127734272710904325_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4zNTAuYzIifQ&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=100&_nc_oc=Q6cZ2gFLiX_EBY4Dqp5rdfo0zYz-kU2iAXDEAZlOO0vyuE7A0Z5fjv0JCWSxuUIsKJLuDmc&_nc_ohc=ZBAjaik_U5cQ7kNvwHAuncr&_nc_gid=31Q8RjB-U5hjzy6nLpjAXA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GP7YJS0QY4AyVhlAAAWKk_6kzcUBbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQUzClv9fhupQK1pMOpuyCXimciDSltv57Nz4yYE0Cztmg&oe=6B1D2526&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.82787-19/757455102_18042256514638608_127734272710904325_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4zNTAuYzIifQ&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=100&_nc_oc=Q6cZ2gGGvXLyFbFwHUMVTrxB7sL4WGxuVQ1U1OceL_Uz5gxN8Z1VOxqtg8kBF3DyfypG14M&_nc_ohc=ZBAjaik_U5cQ7kNvwEc5Op2&_nc_gid=ZY_0N39qTEjBi7oBO_6P9A&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GP7YJS0QY4AyVhlAAAWKk_6kzcUBbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQU_kR3ohBMBz41gojqRMY4-bPkiVN4wNkG6XwPB9rF8kg&oe=6B1E3E66&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -3176,17 +3312,7 @@
     "discord": "https://discord.gg/EGrEj4uEeZ",
     "discordServerName": "UCSC Combat Robotics Discord",
     "discordOnlineCount": 0,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-19/573047288_17865350805475224_2654475505709009900_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmV4cGVyaW1lbnRhbCJ9&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=100&_nc_oc=Q6cZ2gFd8q8-lewwzl3FuuJXaZZuGXS1YGWoijwZfdJSI6e69R2Z5ewhkn5ZR0ms3Q65INM&_nc_ohc=vmRuCQiTdfkQ7kNvwH5at3H&_nc_gid=5aSSsWYkBNT5crLJNiFPuA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GPgBKCKYT4wgcXg-AOzLwo5ol9YkbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQWLI_09pRFbw2o2l462dfTHoFFaofQeRRdCMjnW5hm0Dw&oe=6B1D362B&_nc_sid=10d13b",
-    "sources": [
-      "instagram_discovery"
-    ]
-  },
-  {
-    "name": "UCSC Complementary and Alternative Medicine Club",
-    "instagram": "ucsc.camedicine",
-    "category": "pre-professional",
-    "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-19/552690560_17850465435556673_839887103146982520_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby42NTQuYzIifQ&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=105&_nc_oc=Q6cZ2gEILGcUDF4U1BKnxmefOe-81XRhHjyynn8hwN_vQRm2yt19KZIWhNK5magxcWcus6s&_nc_ohc=dmUYyOjivd4Q7kNvwH2aegR&_nc_gid=a2qaasM8Z_6NrSA_JGOpZA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GIBj8SBBm1xb52o-AHj8gdLe4KcLbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQWcaAv2wm302VROh8zodP4GTcpw52_aVop4kAGYSuXACw&oe=6B1D0158&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.82787-19/573047288_17865350805475224_2654475505709009900_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=100&_nc_oc=Q6cZ2gEW8AvQWgKF_uziLkLR7j6xCgaVmlgNkTTQxuxcz4UOuYh2gn1j_2eFXVGO9DRdYeg&_nc_ohc=vmRuCQiTdfkQ7kNvwFa-tuz&_nc_gid=-qoW6ksNfKXzi2FjOaf68w&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GPgBKCKYT4wgcXg-AOzLwo5ol9YkbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQV7LlR9N2fw_ThCd-nOizcc22aKWedCx8h2QcIIddiQOg&oe=6B1E4F6B&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -3212,11 +3338,21 @@
     ]
   },
   {
+    "name": "UCSC Coptic Club",
+    "instagram": "ucsc_coptic",
+    "category": "community",
+    "email": null,
+    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.2885-19/324230125_197418129500434_7848724922034780196_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby44OTcuYzIifQ&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=110&_nc_oc=Q6cZ2gGGvXLyFbFwHUMVTrxB7sL4WGxuVQ1U1OceL_Uz5gxN8Z1VOxqtg8kBF3DyfypG14M&_nc_ohc=U0tzPNhHgCUQ7kNvwGG1SKz&_nc_gid=ZY_0N39qTEjBi7oBO_6P9A&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GO1bUxMSKXv9jLMAACR4o3W7RexsbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQU5fFE5XZFU2__x8O577_760cCvUVCmGQWqFAHvTgYCcg&oe=6B1E5699&_nc_sid=10d13b",
+    "sources": [
+      "instagram_discovery"
+    ]
+  },
+  {
     "name": "UCSC Costco Club",
     "instagram": "ucsc.costco",
     "category": "gaming",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-19/856375412_17932801731182840_6193744056254477700_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby40OTkuYzIifQ&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=108&_nc_oc=Q6cZ2gFLiX_EBY4Dqp5rdfo0zYz-kU2iAXDEAZlOO0vyuE7A0Z5fjv0JCWSxuUIsKJLuDmc&_nc_ohc=vmeA70MZWZMQ7kNvwHet4Sz&_nc_gid=31Q8RjB-U5hjzy6nLpjAXA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GHRACzP4wAPFybU-AIQ1vD5nmfRVbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQUobrrbw1B-aTeVuoyHhCcEX7yilObGI2zmVXgL_NnAJQ&oe=6B1D02ED&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.82787-19/856375412_17932801731182840_6193744056254477700_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby40OTkuYzIifQ&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=108&_nc_oc=Q6cZ2gGGvXLyFbFwHUMVTrxB7sL4WGxuVQ1U1OceL_Uz5gxN8Z1VOxqtg8kBF3DyfypG14M&_nc_ohc=vmeA70MZWZMQ7kNvwEuHy2f&_nc_gid=ZY_0N39qTEjBi7oBO_6P9A&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GHRACzP4wAPFybU-AIQ1vD5nmfRVbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQV6cuCJP7uE7boMQVzlaXnoUavXVUv2Z7BzrLPBco_3ug&oe=6B1E546D&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -3231,7 +3367,7 @@
     "discordServerName": "✧ Popstars Only ✧",
     "discordFollowable": true,
     "discordOnlineCount": 0,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.2885-19/474135217_1127743635529020_2076568287049624418_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby41MTIuYzIifQ&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=100&_nc_oc=Q6cZ2gEILGcUDF4U1BKnxmefOe-81XRhHjyynn8hwN_vQRm2yt19KZIWhNK5magxcWcus6s&_nc_ohc=3x8FloH9-OMQ7kNvwH5442e&_nc_gid=a2qaasM8Z_6NrSA_JGOpZA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GLG6Qhw8HctGrQEEAGIrb93ac9EcbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQWxTXcTll8eOYNYOVocWBWP1nfNuCJYGtvbdBXOxAL23w&oe=6B1D071C&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.2885-19/474135217_1127743635529020_2076568287049624418_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby41MTIuYzIifQ&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=100&_nc_oc=Q6cZ2gGGvXLyFbFwHUMVTrxB7sL4WGxuVQ1U1OceL_Uz5gxN8Z1VOxqtg8kBF3DyfypG14M&_nc_ohc=3x8FloH9-OMQ7kNvwHESPus&_nc_gid=ZY_0N39qTEjBi7oBO_6P9A&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GLG6Qhw8HctGrQEEAGIrb93ac9EcbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQVVyvPfVIkxOZBUeZNxYOtlv-22rys_lXq4-spNuoIxvQ&oe=6B1E589C&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -3300,7 +3436,7 @@
     "instagram": "ucsc.t1da",
     "category": "pre-professional",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.2885-19/43011877_245382889477680_6098074285748781056_n.jpg?stp=dst-webp&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4yMzQuYzIifQ&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=100&_nc_oc=Q6cZ2gHAw62bToWBJZau3q-JW3hT5EaJuVHQYBR5jNOP0w1Yagm33WBkG5el3Qioms-KgE0&_nc_ohc=Z_BUm0aiCaQQ7kNvwFEDXEJ&_nc_gid=Pq_WaJNjF7qTbXck4U65Kg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GCVPkAIwFvanLN8AAAAAAABBtqBUbkULAAAB0w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQV7f1lkO45sTf182fiRDIZXLYJD5Sm4yzTxBAGAcQmNEQ&oe=6B1D2CD1&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.2885-19/43011877_245382889477680_6098074285748781056_n.jpg?stp=dst-webp&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4yMzQuYzIifQ&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=100&_nc_oc=Q6cZ2gFnu47e2GIvIbkVe53nuGoBqjDSPqBWp6dVRjnnSkfMbbZUfBYPSaWdbb9q-WTcwq8&_nc_ohc=Z_BUm0aiCaQQ7kNvwEYfPc3&_nc_gid=dtx51aG8Qaii3ZCA7VM-Qw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GCVPkAIwFvanLN8AAAAAAABBtqBUbkULAAAB0w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQUihxIrdO63Gqun4sZa6VBnF7805JRdwfbYOfW9IfzMMg&oe=6B1E4611&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -3322,7 +3458,7 @@
     "instagram": "ucsc.feminist.collective",
     "category": "community",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-19/831424413_18118825630864333_5514997406848308634_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDUwLmMyIn0&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=101&_nc_oc=Q6cZ2gFzzq-RbnTmThj3ZqjZJWHcv7S7s8sc-ItbmabqiUAy98toptxMx4u2-UfcYUXx8YE&_nc_ohc=F77PLJBXVdUQ7kNvwF4EEt4&_nc_gid=rtnFgO2NBkRqSBro8c95fw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GJ2HjjHNk3nV_V5AAJrVZPzrNIlMbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQWpM4-AInIRlv-sNqTLwiShxteSw-jOtrKt2i0uFU57zg&oe=6B1D0356&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.82787-19/831424413_18118825630864333_5514997406848308634_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDUwLmMyIn0&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=101&_nc_oc=Q6cZ2gEYnQ1Qpfp-q0ZPfAYR8Tpz8MW21hHNlvgzFct3-0JZVSnKYjd5IpQT5nAN6GdNlug&_nc_ohc=F77PLJBXVdUQ7kNvwE4Sx6b&_nc_gid=ZQmsbgBhYGme5x1ZsjOrpg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GJ2HjjHNk3nV_V5AAJrVZPzrNIlMbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQUFVOvQY2lYp0PAnpquI5xL3OtUJubdz9cJnmv7YYGtXA&oe=6B1E54D6&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -3340,16 +3476,6 @@
     ]
   },
   {
-    "name": "UCSC French Club",
-    "instagram": "ucsc_frenchclub",
-    "category": "community",
-    "email": null,
-    "iconUrl": "https://scontent-sea5-2.cdninstagram.com/v/t51.2885-19/491519110_1020638643372331_8534504081908516105_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby40MzEuYzIifQ&_nc_ht=scontent-sea5-2.cdninstagram.com&_nc_cat=107&_nc_oc=Q6cZ2gFLiX_EBY4Dqp5rdfo0zYz-kU2iAXDEAZlOO0vyuE7A0Z5fjv0JCWSxuUIsKJLuDmc&_nc_ohc=U4C7cdUG_iYQ7kNvwEEhITb&_nc_gid=31Q8RjB-U5hjzy6nLpjAXA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GIb8Sx0rQcjzQ6ADAAlFR6g_pnB2bkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQUbp3ZhB2fb6OFHcfLGrGcyiwTmsXnlvmyCoH9mYPRiRw&oe=6B1D268C&_nc_sid=10d13b",
-    "sources": [
-      "instagram_discovery"
-    ]
-  },
-  {
     "name": "UCSC Graduate Student Association",
     "instagram": "ucsc.gsa",
     "category": "cultural",
@@ -3361,7 +3487,7 @@
     "discordMemberCount": 1284,
     "discordOnlineCount": 106,
     "discordIconUrl": "https://cdn.discordapp.com/icons/1445915582825369631/e720a219c037140bc6729fffbba70365.png?size=128",
-    "iconUrl": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-19/675452380_17938111725229807_9031006661918783500_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4zNDEuYzIifQ&_nc_ht=scontent-sea5-2.cdninstagram.com&_nc_cat=107&_nc_oc=Q6cZ2gHAw62bToWBJZau3q-JW3hT5EaJuVHQYBR5jNOP0w1Yagm33WBkG5el3Qioms-KgE0&_nc_ohc=PXRAeBpH9AYQ7kNvwHE3fQN&_nc_gid=Pq_WaJNjF7qTbXck4U65Kg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GNyVQijv1lIZnro-AAz42u_1lFR9bmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQWO3JPAT2qGJ5HRM7YCP6YyMDeBFNHI2iRQ4MDvw7-f2g&oe=6B1D2153&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.82787-19/675452380_17938111725229807_9031006661918783500_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4zNDEuYzIifQ&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=107&_nc_oc=Q6cZ2gFnu47e2GIvIbkVe53nuGoBqjDSPqBWp6dVRjnnSkfMbbZUfBYPSaWdbb9q-WTcwq8&_nc_ohc=PXRAeBpH9AYQ7kNvwGBfRMS&_nc_gid=dtx51aG8Qaii3ZCA7VM-Qw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GNyVQijv1lIZnro-AAz42u_1lFR9bmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQUBHWjEPAG41BlnE8wixl1QuhvCoNknjx-iQq4tdFjmHQ&oe=6B1E3A93&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -3389,7 +3515,7 @@
     "instagram": "ucschsa",
     "category": "cultural",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.2885-19/43985485_214995882588484_4444295728264642560_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDIyLmMyIn0&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=104&_nc_oc=Q6cZ2gHAw62bToWBJZau3q-JW3hT5EaJuVHQYBR5jNOP0w1Yagm33WBkG5el3Qioms-KgE0&_nc_ohc=AqN80_CKI9kQ7kNvwEBzT4b&_nc_gid=Pq_WaJNjF7qTbXck4U65Kg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GE0qnwJEuTWhicMAAAAAAABrT609bkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQXqL0HalI0R47B5qEany3jZi7vKuwBH1-7X3n7TItS_vw&oe=6B1D1BEE&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.2885-19/43985485_214995882588484_4444295728264642560_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDIyLmMyIn0&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=104&_nc_oc=Q6cZ2gFnu47e2GIvIbkVe53nuGoBqjDSPqBWp6dVRjnnSkfMbbZUfBYPSaWdbb9q-WTcwq8&_nc_ohc=AqN80_CKI9kQ7kNvwHdebMn&_nc_gid=dtx51aG8Qaii3ZCA7VM-Qw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GE0qnwJEuTWhicMAAAAAAABrT609bkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQXMa0YDQElOdfo-FcWfm9X3ux2seEjKXUiSvMmPUJp-Kg&oe=6B1E352E&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -3411,7 +3537,7 @@
     "instagram": "ucscipoinvesting",
     "category": "pre-professional",
     "email": null,
-    "iconUrl": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-19/825218103_18118143421825339_8920130830111812391_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-sea5-2.cdninstagram.com&_nc_cat=107&_nc_oc=Q6cZ2gFLiX_EBY4Dqp5rdfo0zYz-kU2iAXDEAZlOO0vyuE7A0Z5fjv0JCWSxuUIsKJLuDmc&_nc_ohc=ZACiLEMe7XMQ7kNvwEDek0H&_nc_gid=31Q8RjB-U5hjzy6nLpjAXA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GDfULzE7waX_Wl5AACcr06a6q8p7bmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQWZdzROtL0WJLBZu1BfiNYfGEDIrpzm9NvhOC1uUiUKIQ&oe=6B1D0497&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.82787-19/825218103_18118143421825339_8920130830111812391_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=107&_nc_oc=Q6cZ2gGGvXLyFbFwHUMVTrxB7sL4WGxuVQ1U1OceL_Uz5gxN8Z1VOxqtg8kBF3DyfypG14M&_nc_ohc=52NqAvRqw7MQ7kNvwEooVBr&_nc_gid=ZY_0N39qTEjBi7oBO_6P9A&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GDfULzE7waX_Wl5AACcr06a6q8p7bmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQXADbEawtOVCiwBNZtVqp3ZtPQKp_vezfpD4C7FKiPTkQ&oe=6B1E5617&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -3430,11 +3556,21 @@
     ]
   },
   {
+    "name": "UCSC Kayak Club",
+    "instagram": "ucsc_kayak_club",
+    "category": "community",
+    "email": null,
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.2885-19/14482222_126103361185109_8458380366493777920_a.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby43MjIuYzIifQ&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=105&_nc_oc=Q6cZ2gGGvXLyFbFwHUMVTrxB7sL4WGxuVQ1U1OceL_Uz5gxN8Z1VOxqtg8kBF3DyfypG14M&_nc_ohc=XR6F3kNI7eYQ7kNvwHoCGnm&_nc_gid=ZY_0N39qTEjBi7oBO_6P9A&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GC773ABVZQy6sHIAAAAAAAAhNGJ1YUULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQW247TOvTVHdVX--iQX--V0S0mAH1N_X3dqkafh9nAkBg&oe=6B1E4A75&_nc_sid=10d13b",
+    "sources": [
+      "instagram_discovery"
+    ]
+  },
+  {
     "name": "UCSC Kendo Club",
     "instagram": "ucsc_kendo",
     "category": "gaming",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.2885-19/369908598_307502535590236_7969500946878714883_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby43ODguYzIifQ&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=104&_nc_oc=Q6cZ2gFLiX_EBY4Dqp5rdfo0zYz-kU2iAXDEAZlOO0vyuE7A0Z5fjv0JCWSxuUIsKJLuDmc&_nc_ohc=ejFyr-4llWoQ7kNvwGQCDCG&_nc_gid=31Q8RjB-U5hjzy6nLpjAXA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GHZbDBZcwWYDrBcBAANU2A-jWplubkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQVH-uhcnChYKVv5y_IZCg0bw39y3f2dPr2D2y8YK1V45w&oe=6B1CFF8D&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.2885-19/369908598_307502535590236_7969500946878714883_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby43ODguYzIifQ&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=104&_nc_oc=Q6cZ2gGGvXLyFbFwHUMVTrxB7sL4WGxuVQ1U1OceL_Uz5gxN8Z1VOxqtg8kBF3DyfypG14M&_nc_ohc=YuTy1vbGngsQ7kNvwGqHgxn&_nc_gid=ZY_0N39qTEjBi7oBO_6P9A&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GHZbDBZcwWYDrBcBAANU2A-jWplubkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQW0SdoH85bm-bBUUB9T8ZbiYw00PPJ4WpNb_1Vz7SEhFg&oe=6B1E510D&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -3555,17 +3691,7 @@
     "instagram": "ucscmusicians",
     "category": "performing arts",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.2885-19/107455080_938822029876953_348041357135377575_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=109&_nc_oc=Q6cZ2gEONIlswSE5oTnZRk1ES0FaWVbKXGfC1q8mVPU6zf_cRJ3FC4zv5MuBdOL-PWBAD0A&_nc_ohc=GqewJIJVjgcQ7kNvwFKUdb4&_nc_gid=4eGSrcXsSKHB1Uyv6dbjsg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GGiiZwbZHpmJ2lUDAKf0MjPFfdQEbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQVbXcJjyeRTLWdCvAoGL0QLfB4gy1cIusXm7zm1wzD4kA&oe=6B1D0EB6&_nc_sid=10d13b",
-    "sources": [
-      "instagram_discovery"
-    ]
-  },
-  {
-    "name": "UCSC Natural History Club",
-    "instagram": "ucscnaturalhistoryclub",
-    "category": "pre-professional",
-    "email": null,
-    "iconUrl": "https://scontent-sea5-2.cdninstagram.com/v/t51.2885-19/328468292_850011442739495_3530165566745249676_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-sea5-2.cdninstagram.com&_nc_cat=111&_nc_oc=Q6cZ2gFLiX_EBY4Dqp5rdfo0zYz-kU2iAXDEAZlOO0vyuE7A0Z5fjv0JCWSxuUIsKJLuDmc&_nc_ohc=oeE0zE1iMXQQ7kNvwHcWhdW&_nc_gid=31Q8RjB-U5hjzy6nLpjAXA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GEQHlBMneRm2FAUDAIyHKhzhqv0wbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQXp45n0kp3I-Fik2CiAeSNt0DUiGZ-vfnCV0yfcEUDe2Q&oe=6B1D13CC&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.2885-19/107455080_938822029876953_348041357135377575_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=109&_nc_oc=Q6cZ2gGcp3VfhqubQoebdutZq8ii2npX7rEir-C67TiKGMJJ32b4d5VHsg07Xf4almkYpv0&_nc_ohc=GqewJIJVjgcQ7kNvwEWb2bU&_nc_gid=M0Swtlc2e9-W5AGdv75o4A&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GGiiZwbZHpmJ2lUDAKf0MjPFfdQEbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQVTeF1nKwB7xcOwYc71EUbVLEXhrnS7I-ap8N0wbT4YxA&oe=6B1E6036&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -3575,17 +3701,7 @@
     "instagram": "ucscntd",
     "category": "pre-professional",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-19/801582370_18097691333154108_407070974362645952_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby43MDIuYzIifQ&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=100&_nc_oc=Q6cZ2gFLiX_EBY4Dqp5rdfo0zYz-kU2iAXDEAZlOO0vyuE7A0Z5fjv0JCWSxuUIsKJLuDmc&_nc_ohc=u58vEU1uu48Q7kNvwGpeYLA&_nc_gid=31Q8RjB-U5hjzy6nLpjAXA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GCItxy881SofwUtAAMD1QfnkNKYFbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQVLf84ps-vrEkR7SEd4qWzzGgZiQth1J3Ic0pTVshmS_g&oe=6B1D3154&_nc_sid=10d13b",
-    "sources": [
-      "instagram_discovery"
-    ]
-  },
-  {
-    "name": "UCSC Pickleball Club",
-    "instagram": "ucscpickleballclub",
-    "category": "gaming",
-    "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-19/819272249_18117329305803648_5747410601282292313_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby44MzYuYzIifQ&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=100&_nc_oc=Q6cZ2gFLiX_EBY4Dqp5rdfo0zYz-kU2iAXDEAZlOO0vyuE7A0Z5fjv0JCWSxuUIsKJLuDmc&_nc_ohc=sBz6Hny0vhYQ7kNvwGpcK67&_nc_gid=31Q8RjB-U5hjzy6nLpjAXA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GDka1TCAG41xnV1AAFnKvqN958JPbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQVQ9Ti0UWMzuKo1xVOMrgdcd-N9DbyXkc3is91Q30N_sQ&oe=6B1D07A9&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.82787-19/801582370_18097691333154108_407070974362645952_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby43MDIuYzIifQ&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=100&_nc_oc=Q6cZ2gGGvXLyFbFwHUMVTrxB7sL4WGxuVQ1U1OceL_Uz5gxN8Z1VOxqtg8kBF3DyfypG14M&_nc_ohc=_sEs1uOaE2YQ7kNvwG3eM2e&_nc_gid=ZY_0N39qTEjBi7oBO_6P9A&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GCItxy881SofwUtAAMD1QfnkNKYFbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQXbu6sYpOOfhvKC8pf850QDyV7L7lPt5tEUSJQf--jW_A&oe=6B1E4A94&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -3595,7 +3711,7 @@
     "instagram": "ucscplantsciences",
     "category": "tech & science",
     "email": null,
-    "iconUrl": "https://scontent-sea5-2.cdninstagram.com/v/t51.2885-19/431460962_1074269360544818_712014341204689239_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-sea5-2.cdninstagram.com&_nc_cat=102&_nc_oc=Q6cZ2gFLiX_EBY4Dqp5rdfo0zYz-kU2iAXDEAZlOO0vyuE7A0Z5fjv0JCWSxuUIsKJLuDmc&_nc_ohc=9w5TGShyDAoQ7kNvwFC5rAC&_nc_gid=31Q8RjB-U5hjzy6nLpjAXA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GGKStxky3KDTCtEDAFdBfVpFleEJbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQV8f2Xhcrty81Q1kuzfj70-XzuExtHQNntUas9FIYZ26g&oe=6B1CFFFC&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.2885-19/431460962_1074269360544818_712014341204689239_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=102&_nc_oc=Q6cZ2gGGvXLyFbFwHUMVTrxB7sL4WGxuVQ1U1OceL_Uz5gxN8Z1VOxqtg8kBF3DyfypG14M&_nc_ohc=9w5TGShyDAoQ7kNvwFRj4RE&_nc_gid=ZY_0N39qTEjBi7oBO_6P9A&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GGKStxky3KDTCtEDAFdBfVpFleEJbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQVVy0nSSk6RMHcPIrVYx6jPVd4fpIJUVG066PCNn87CaQ&oe=6B1E517C&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -3611,7 +3727,17 @@
     "discordFollowable": false,
     "discordMemberCount": 189,
     "discordOnlineCount": 45,
-    "iconUrl": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-19/767389982_18171756142417907_4126019614333424033_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4zNTQuYzIifQ&_nc_ht=scontent-sea5-2.cdninstagram.com&_nc_cat=111&_nc_oc=Q6cZ2gFLiX_EBY4Dqp5rdfo0zYz-kU2iAXDEAZlOO0vyuE7A0Z5fjv0JCWSxuUIsKJLuDmc&_nc_ohc=XcRL3vOYpWsQ7kNvwGvuZ1i&_nc_gid=31Q8RjB-U5hjzy6nLpjAXA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GB5xvS3zV9CtHY9AAKFRo4j6kEI5bmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQWcvTve_anHeUqAi0QU4Juu-PHmP-gqWwoMWuvXqv9UKw&oe=6B1D2584&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.82787-19/767389982_18171756142417907_4126019614333424033_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4zNTQuYzIifQ&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=111&_nc_oc=Q6cZ2gGGvXLyFbFwHUMVTrxB7sL4WGxuVQ1U1OceL_Uz5gxN8Z1VOxqtg8kBF3DyfypG14M&_nc_ohc=STYsiQX4eMQQ7kNvwF3VpVu&_nc_gid=ZY_0N39qTEjBi7oBO_6P9A&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GB5xvS3zV9CtHY9AAKFRo4j6kEI5bmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQWF3WzzLr-5Alg0oFHV689kdsiv3gE7xNjLoV9BaOwDtQ&oe=6B1E3EC4&_nc_sid=10d13b",
+    "sources": [
+      "instagram_discovery"
+    ]
+  },
+  {
+    "name": "UCSC PRAXIS CLUB",
+    "instagram": "ucscpraxis",
+    "category": "pre-professional",
+    "email": null,
+    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.2885-19/41100017_282949465650911_5738717361389699072_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby42NDcuYzIifQ&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=111&_nc_oc=Q6cZ2gGGvXLyFbFwHUMVTrxB7sL4WGxuVQ1U1OceL_Uz5gxN8Z1VOxqtg8kBF3DyfypG14M&_nc_ohc=a-FatAt2rdEQ7kNvwHfgmMK&_nc_gid=ZY_0N39qTEjBi7oBO_6P9A&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GPEicwLftmNOVwEBAAAAAAAJBaRPbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQVWsBEt69sP1eTI7bb5vtcTGU8eq_6wx_AeXwSM_uJtLQ&oe=6B1E3659&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -3621,7 +3747,7 @@
     "instagram": "ucscquidditch",
     "category": "gaming",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.2885-19/14624576_378828435792006_4071650656128073728_a.jpg?stp=dst-webp&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xNzcuYzIifQ&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=106&_nc_oc=Q6cZ2gGxJ7GvxZxPn4zPxUm3dxdB7sdbY2ZKfLTvvI7OCfjK9L-tkLY_kci7uAOSJkr9qUk&_nc_ohc=QfWWbIoBEX0Q7kNvwE7vWBf&_nc_gid=ESsbj8ekrgKsS7FIkLxa0Q&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GEAn3wCGoFjeilgBAAAAAACzaIE4YUULAAAB0w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQVUmZ9c-qzxF1yV3Qg_yUcHzaq6-Ng20mWUrmqpX21n4g&oe=6B1D1B6A&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.2885-19/14624576_378828435792006_4071650656128073728_a.jpg?stp=dst-webp&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xNzcuYzIifQ&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=106&_nc_oc=Q6cZ2gE_HndA3fGamjYszAybseCeInldtqk6N5zRtM4XrqPD7PL8djvFu96yweClspaQbFM&_nc_ohc=QfWWbIoBEX0Q7kNvwF8_Fx3&_nc_gid=8Y96211HZLRparhhQ7emaQ&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GEAn3wCGoFjeilgBAAAAAACzaIE4YUULAAAB0w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQUTIMisvWxDR_1XLf-t00VuSYmJe4INYi-vt7rOO-CElg&oe=6B1E6CEA&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -3631,7 +3757,7 @@
     "instagram": "ucscrobloxians",
     "category": "gaming",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-19/842608938_17906930541561843_5035793576840446305_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=103&_nc_oc=Q6cZ2gFLiX_EBY4Dqp5rdfo0zYz-kU2iAXDEAZlOO0vyuE7A0Z5fjv0JCWSxuUIsKJLuDmc&_nc_ohc=vOBuMZ0fURwQ7kNvwHoHyb9&_nc_gid=31Q8RjB-U5hjzy6nLpjAXA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GCoxOTLzh-IpQp4-AGHBxM2Tu_JFbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQUn4FabaS9jgdwTPGeWvU_u72ROcF1UjogFA3JFNRSsZw&oe=6B1D3745&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.82787-19/842608938_17906930541561843_5035793576840446305_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=103&_nc_oc=Q6cZ2gGGvXLyFbFwHUMVTrxB7sL4WGxuVQ1U1OceL_Uz5gxN8Z1VOxqtg8kBF3DyfypG14M&_nc_ohc=W9QQNXAhxZoQ7kNvwGy2JRJ&_nc_gid=ZY_0N39qTEjBi7oBO_6P9A&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GCoxOTLzh-IpQp4-AGHBxM2Tu_JFbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQV8-TTAHSXtAh4YhIQQ-UWp7hw9Pwj7Guys59LihrUBmQ&oe=6B1E5085&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -3654,7 +3780,7 @@
     "instagram": "runclub.sc",
     "category": "gaming",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-19/554632491_17893568022339996_2075711468704508479_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=100&_nc_oc=Q6cZ2gHvcO1vh-Dza1UCHfAET1HVHkJs5PEgyS3qMi3fMPTW-Jvl5TZ6guEIZYdFySG-rvs&_nc_ohc=TbbT2JWoPNAQ7kNvwHZnlWE&_nc_gid=-NcVizRVe_hUSIOKRGUk6A&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GCsFDyGcYbz1GpI-AD8qVkyVaM4cbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQX0xo4GKKTqvuF9u5tk-9lOCg2Ukl-EKrxRwED1Lm1MOg&oe=6B1D1A53&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.82787-19/554632491_17893568022339996_2075711468704508479_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=100&_nc_oc=Q6cZ2gF8moosBG2NKG70IRCQRh8EAU36H1DPZ4L50zUqgisuMDmBR1f9AWns9E0J7T7RovY&_nc_ohc=RidZ2wVqIHIQ7kNvwF4PF_D&_nc_gid=34s_P9EADQx9Q1jmkyy6Kg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GCsFDyGcYbz1GpI-AD8qVkyVaM4cbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQVrp523fOlXiqNtb_qnU9OtDBHJZzWEVuHQywNLHfUc0w&oe=6B1E6BD3&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -3677,7 +3803,7 @@
     "instagram": "ucscskateclub",
     "category": "gaming",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.2885-19/348352438_3144891862475766_3037986582484282610_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=106&_nc_oc=Q6cZ2gH_v4J-9NiVhp9_tDOo8Bomug-CkXYY9iVn6gGVoBj7nvaQYkqs0vrkvRw4jYd0-wA&_nc_ohc=FfD6xnR2o9kQ7kNvwGdkNRF&_nc_gid=H5hntT_qRlRicV7WDti33g&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GLZvwxT241EyQywLAPLsYGmzGCkqbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQXxoeh7INQh5zyC5xlhlwzBbRIATXIQJqXa-gcEgdcOQg&oe=6B1D324B&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.2885-19/348352438_3144891862475766_3037986582484282610_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=106&_nc_oc=Q6cZ2gHb2W2rPcYTOWjUR-QW3D_g5Aji3ZLgObA_-MP-_GIgQSxUr_WyeLvnJ7AZgL7JpxA&_nc_ohc=FfD6xnR2o9kQ7kNvwEtxe3V&_nc_gid=8iE4kzs_br6u59QsOuh8fQ&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GLZvwxT241EyQywLAPLsYGmzGCkqbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQVFPCVtqL-vKya19vrIxku4-GR_WlI858p8sp4wwLWeFA&oe=6B1E4B8B&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -3687,20 +3813,7 @@
     "instagram": "ucscskiteam",
     "category": "gaming",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-19/670805272_18081155036126164_7578014689278612955_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDA4LmMyIn0&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=104&_nc_oc=Q6cZ2gHmc2XVQX9tVd9MzaB2mK6Bgg5-3IDJfjFZh9_eS3ngW5BZzvGy2odbDlcY8-XjxZ4&_nc_ohc=4qviRF4farkQ7kNvwF9w5Xb&_nc_gid=Nx5yDplefd4u3ZWnhDwZdw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GBit_yfUmw73tjxAANvVJLk1hCppbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQVZJdZN96_Jn1FZ7J9D0_ty5JCR1gSa_8eiIambAkarJg&oe=6B1D0E36&_nc_sid=10d13b",
-    "sources": [
-      "instagram_discovery"
-    ]
-  },
-  {
-    "name": "UCSC Slug Pickleball Club",
-    "instagram": "ucscslugpickleball",
-    "category": "gaming",
-    "email": null,
-    "discord": "https://discord.gg/G7YzQD3BC",
-    "discordServerName": "UCSC Slug Pickleball Club Discord",
-    "discordOnlineCount": 0,
-    "iconUrl": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-19/670483932_18093051079897550_4208275496339797758_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-sea5-2.cdninstagram.com&_nc_cat=102&_nc_oc=Q6cZ2gFLiX_EBY4Dqp5rdfo0zYz-kU2iAXDEAZlOO0vyuE7A0Z5fjv0JCWSxuUIsKJLuDmc&_nc_ohc=x_KPbjJEbE8Q7kNvwGKVg_-&_nc_gid=31Q8RjB-U5hjzy6nLpjAXA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GNzF9ifOMYW6iEdAAP52UHxEzGY6bmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQV5nHbbQtlbAP6akXqqwe_c0KYgjPn6_nvgcMuTS_CkFA&oe=6B1D1D6F&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.82787-19/670805272_18081155036126164_7578014689278612955_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDA4LmMyIn0&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=104&_nc_oc=Q6cZ2gElosmO-IyevBPVaObCM_EZYmWfAZFz-Gpw6vzOqfpKTxVVhS2V1ekab80lH1orMaU&_nc_ohc=4qviRF4farkQ7kNvwFqn_X6&_nc_gid=Yabw2Pe9UoCcFwnUa-Ftbw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GBit_yfUmw73tjxAANvVJLk1hCppbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQXwRAgWg_4wmm52YdJ5cInCNyCkxqvVC1q8_xlMLjKauA&oe=6B1E5FB6&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -3719,7 +3832,7 @@
     "instagram": "ucsc_women_in_math",
     "category": "tech & science",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.2885-19/500890344_17845282782489075_4351445365652974739_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=103&_nc_oc=Q6cZ2gHE8YdMGEZKLUDO3XVf-0hcmz74m69hBx3HOidrpkoELkNKTh8zFprLAIXj4pcfyRc&_nc_ohc=ky7vi3IgyIsQ7kNvwHr5ig6&_nc_gid=gxoA2w3wlHMwPPxC76MRag&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GOj62h3zqSqtMGY-AJPsQ0_BcGM8bvEnAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQUc17Akw1WJe-foEN0pqgWHKRBEl3dcbBnULDxJgnoTzA&oe=6B1D0F1C&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.2885-19/500890344_17845282782489075_4351445365652974739_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=103&_nc_oc=Q6cZ2gEv6xNOFtPWDf2p-KEdmWs3xIBJUYHxaAIeRRrm6IHrefAtaPbLGunTExpt5T7s0hg&_nc_ohc=ky7vi3IgyIsQ7kNvwFwcZqu&_nc_gid=_1LrmiDqpeVWKl-Jm6bmkw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GOj62h3zqSqtMGY-AJPsQ0_BcGM8bvEnAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQUlE9T2MtgGJUlJO5J3A3_PJqAEoTgSpQbYnpLeBrRtNQ&oe=6B1E609C&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -3742,7 +3855,7 @@
     "instagram": "ucscsas",
     "category": "cultural",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.2885-19/122747749_192642579136889_5534516713716866893_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4zMjAuYzIifQ&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=105&_nc_oc=Q6cZ2gHE8YdMGEZKLUDO3XVf-0hcmz74m69hBx3HOidrpkoELkNKTh8zFprLAIXj4pcfyRc&_nc_ohc=wogbpUbU6XAQ7kNvwFSxIBy&_nc_gid=gxoA2w3wlHMwPPxC76MRag&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GGX7UAd5gX8YNa8AAE1fjsSgjc5MbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQUMTHUvqmsmYONgu_k1TJfgS9w98Hq4U228KZDjm_qr7Q&oe=6B1D298E&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.2885-19/122747749_192642579136889_5534516713716866893_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4zMjAuYzIifQ&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=105&_nc_oc=Q6cZ2gEv6xNOFtPWDf2p-KEdmWs3xIBJUYHxaAIeRRrm6IHrefAtaPbLGunTExpt5T7s0hg&_nc_ohc=bGZZsTIPcWAQ7kNvwG3Nm3u&_nc_gid=_1LrmiDqpeVWKl-Jm6bmkw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GGX7UAd5gX8YNa8AAE1fjsSgjc5MbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQUsN0_Pd8Z9k5QFHXFFeL4V7Yqjc2d9CvfTreCVHyJ5uQ&oe=6B1E42CE&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -3752,17 +3865,7 @@
     "instagram": "ucsc.sisa",
     "category": "cultural",
     "email": null,
-    "iconUrl": "https://scontent-sea5-2.cdninstagram.com/v/t51.2885-19/395019050_641634741384803_4491045431006687410_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-sea5-2.cdninstagram.com&_nc_cat=111&_nc_oc=Q6cZ2gHAw62bToWBJZau3q-JW3hT5EaJuVHQYBR5jNOP0w1Yagm33WBkG5el3Qioms-KgE0&_nc_ohc=cTmqzJiDKjMQ7kNvwEy5Q6Y&_nc_gid=Pq_WaJNjF7qTbXck4U65Kg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GCqDixdj9tU6kEcCALJwS2EGZlM_bkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQX3ddQO3WauHttBmCHCb1-Okqasf5ruHh0P-PrsKaTzPQ&oe=6B1D0D2F&_nc_sid=10d13b",
-    "sources": [
-      "instagram_discovery"
-    ]
-  },
-  {
-    "name": "UCSC Spikeball Club",
-    "instagram": "ucscspikeballclub",
-    "category": "community",
-    "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.2885-19/382845189_7059876580703492_3725043479121199860_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=108&_nc_oc=Q6cZ2gFLiX_EBY4Dqp5rdfo0zYz-kU2iAXDEAZlOO0vyuE7A0Z5fjv0JCWSxuUIsKJLuDmc&_nc_ohc=fD262UgEiYkQ7kNvwF0_iVt&_nc_gid=31Q8RjB-U5hjzy6nLpjAXA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GAXB0RYEPcCb6xQZAPSC5_FOA7IzbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQVXkJCySYsy9l-gIfxTjOkFv7_LRZdtcKuhJqGFpLJDhA&oe=6B1D2E42&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.2885-19/395019050_641634741384803_4491045431006687410_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=111&_nc_oc=Q6cZ2gFnu47e2GIvIbkVe53nuGoBqjDSPqBWp6dVRjnnSkfMbbZUfBYPSaWdbb9q-WTcwq8&_nc_ohc=cTmqzJiDKjMQ7kNvwEVBFAC&_nc_gid=dtx51aG8Qaii3ZCA7VM-Qw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GCqDixdj9tU6kEcCALJwS2EGZlM_bkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQWWLObYrTE5xfLIlbQPTApNYEHFq7uGFLilXw92GAUMRw&oe=6B1E5EAF&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -3791,7 +3894,7 @@
     "discordServerName": "UCSC Herp Club",
     "discordFollowable": false,
     "discordOnlineCount": 0,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.2885-19/439117871_7469942593100356_6074038394311344400_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby40NDYuYzIifQ&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=104&_nc_oc=Q6cZ2gFLiX_EBY4Dqp5rdfo0zYz-kU2iAXDEAZlOO0vyuE7A0Z5fjv0JCWSxuUIsKJLuDmc&_nc_ohc=Rrxh6klB5HUQ7kNvwGSHcLk&_nc_gid=31Q8RjB-U5hjzy6nLpjAXA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GC9oLBpEGsGK34kaABABA_28UUtUbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQV-UlfrSxAOVVDsd85uIytchgB5SYRTUV6FRMjW1A32LQ&oe=6B1D2E40&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.2885-19/439117871_7469942593100356_6074038394311344400_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby40NDYuYzIifQ&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=104&_nc_oc=Q6cZ2gGGvXLyFbFwHUMVTrxB7sL4WGxuVQ1U1OceL_Uz5gxN8Z1VOxqtg8kBF3DyfypG14M&_nc_ohc=Rrxh6klB5HUQ7kNvwG9SLpJ&_nc_gid=ZY_0N39qTEjBi7oBO_6P9A&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GC9oLBpEGsGK34kaABABA_28UUtUbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQXNWz84LIc_xaTNKvvUzJIdbUz76r4KZ-s9UBII3sR6VQ&oe=6B1E4780&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -3807,7 +3910,7 @@
     "discordFollowable": true,
     "discordMemberCount": 511,
     "discordOnlineCount": 41,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-19/539627434_18166389898363671_1847657010547869878_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=103&_nc_oc=Q6cZ2gFLiX_EBY4Dqp5rdfo0zYz-kU2iAXDEAZlOO0vyuE7A0Z5fjv0JCWSxuUIsKJLuDmc&_nc_ohc=87GAQsowhVEQ7kNvwH0eAIJ&_nc_gid=31Q8RjB-U5hjzy6nLpjAXA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GKoPKiAXQ75APIpAALZIdwRDMqQZbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQUoX-w5_s2exPLn7Hus5QtDSs0l_NU7GZnaQracQbOZVA&oe=6B1D0CCA&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.82787-19/539627434_18166389898363671_1847657010547869878_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=103&_nc_oc=Q6cZ2gGGvXLyFbFwHUMVTrxB7sL4WGxuVQ1U1OceL_Uz5gxN8Z1VOxqtg8kBF3DyfypG14M&_nc_ohc=HhMi6TGHvucQ7kNvwHXLwgn&_nc_gid=ZY_0N39qTEjBi7oBO_6P9A&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GKoPKiAXQ75APIpAALZIdwRDMqQZbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQUN69Nd8HoDP2JS5uvj8kiW2fd01OS2qKN_Z-4ej7IDaw&oe=6B1E5E4A&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -3822,7 +3925,7 @@
     "discordServerName": "UCSC SUA",
     "discordFollowable": false,
     "discordOnlineCount": 0,
-    "iconUrl": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-19/902949105_18378762463245791_1674877261064932987_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby45MjQuYzIifQ&_nc_ht=scontent-sea5-2.cdninstagram.com&_nc_cat=111&_nc_oc=Q6cZ2gFXFMStzXfbnLx3gIcdKj-dQL0t89wL1-6y58P-U2pjGbUDb1jyynl1D3Oq1woshfc&_nc_ohc=DbS82D_VOroQ7kNvwF_mTpG&_nc_gid=kno8bypwaJlpfRCeP7TlpQ&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GPHo0TXfdQgYY0tBAHuOJ7z_Wz4XbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQWLEa4ClWSI9BRI7thHdwVUThsCWCTOFdh4In8kvtIKmw&oe=6B1D1317&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.82787-19/902949105_18378762463245791_1674877261064932987_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby45MjQuYzIifQ&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=111&_nc_oc=Q6cZ2gGM0lwaes_QT2_0D6AJy1wLMmLPUNEIgISeAA7ZleawtrxybJui4v3ktMYw5-DPddQ&_nc_ohc=Vkp3M3jJ66AQ7kNvwFRUgWy&_nc_gid=9m4np1X0b5dOVr4_yxJqvA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GPHo0TXfdQgYY0tBAHuOJ7z_Wz4XbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQXMLbiuVGdCuN8D7Q76AFpbkWMGqjeU--Dl64fgRo7r7w&oe=6B1E6497&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -3832,7 +3935,7 @@
     "instagram": "slugworkers",
     "category": "community",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.2885-19/23668061_916469178503578_7466461612262555648_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby41MDAuYzIifQ&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=110&_nc_oc=Q6cZ2gFXFMStzXfbnLx3gIcdKj-dQL0t89wL1-6y58P-U2pjGbUDb1jyynl1D3Oq1woshfc&_nc_ohc=fYr0LG-ZDM4Q7kNvwGiFeIx&_nc_gid=kno8bypwaJlpfRCeP7TlpQ&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GF0laQGaEdUbhkEDAAAAAABHM55nbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQW7qjXuCiIOnIEQkTIbmZQheyPkTZncYqeBoPYFMAz5gQ&oe=6B1D1169&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.2885-19/23668061_916469178503578_7466461612262555648_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby41MDAuYzIifQ&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=110&_nc_oc=Q6cZ2gGM0lwaes_QT2_0D6AJy1wLMmLPUNEIgISeAA7ZleawtrxybJui4v3ktMYw5-DPddQ&_nc_ohc=fYr0LG-ZDM4Q7kNvwFtmotk&_nc_gid=9m4np1X0b5dOVr4_yxJqvA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GF0laQGaEdUbhkEDAAAAAABHM55nbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQWrujxbHUQQDhMox03i4GCx-sY8eZ_Z2UTKZcRCd3Tkqw&oe=6B1E62E9&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -3861,7 +3964,7 @@
     "discordFollowable": false,
     "discordMemberCount": 151,
     "discordOnlineCount": 17,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.2885-19/461424810_513199681423731_1153380301282584391_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4zMjAuYzIifQ&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=103&_nc_oc=Q6cZ2gFLiX_EBY4Dqp5rdfo0zYz-kU2iAXDEAZlOO0vyuE7A0Z5fjv0JCWSxuUIsKJLuDmc&_nc_ohc=ADXgLPCZPo4Q7kNvwF5t2Uz&_nc_gid=31Q8RjB-U5hjzy6nLpjAXA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GKrIgBtzybWcwNIBAEen4exFoQEQbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQUidqsqB19oCmVaHpl3VxyKGJVjDuKL2IOYqAOCXM0jWQ&oe=6B1D11A2&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.2885-19/461424810_513199681423731_1153380301282584391_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4zMjAuYzIifQ&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=103&_nc_oc=Q6cZ2gGGvXLyFbFwHUMVTrxB7sL4WGxuVQ1U1OceL_Uz5gxN8Z1VOxqtg8kBF3DyfypG14M&_nc_ohc=ADXgLPCZPo4Q7kNvwGKJXfm&_nc_gid=ZY_0N39qTEjBi7oBO_6P9A&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GKrIgBtzybWcwNIBAEen4exFoQEQbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQUqEkyzRDjPnr_bGsVk8J3KNoCcsC5g8_1jy3mWyfSv4A&oe=6B1E6322&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -3909,7 +4012,7 @@
     "instagram": "tlsa.ucsc",
     "category": "cultural",
     "email": null,
-    "iconUrl": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-19/552196299_17992219949839262_2447535328309200685_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-sea5-2.cdninstagram.com&_nc_cat=102&_nc_oc=Q6cZ2gHAw62bToWBJZau3q-JW3hT5EaJuVHQYBR5jNOP0w1Yagm33WBkG5el3Qioms-KgE0&_nc_ohc=O7YgmpEKAWIQ7kNvwFacPmR&_nc_gid=Pq_WaJNjF7qTbXck4U65Kg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GMvY6SCes9Qm1Os-AC3HFttpZPchbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQVzZ6sAEZgL-4-b_D7NVEzou3ldmE4O24i5Uo52C_fKxA&oe=6B1D10FE&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.82787-19/552196299_17992219949839262_2447535328309200685_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=102&_nc_oc=Q6cZ2gFnu47e2GIvIbkVe53nuGoBqjDSPqBWp6dVRjnnSkfMbbZUfBYPSaWdbb9q-WTcwq8&_nc_ohc=mGkNfxPleKEQ7kNvwFl0dr6&_nc_gid=dtx51aG8Qaii3ZCA7VM-Qw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GMvY6SCes9Qm1Os-AC3HFttpZPchbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQXl0LTg_Y0gpuXdPqqP1dFRwAKGo_j29AEcHpP_XNoslg&oe=6B1E627E&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -3943,7 +4046,7 @@
     "discordFollowable": true,
     "discordMemberCount": 85,
     "discordOnlineCount": 9,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-19/557423821_17891140284346590_754040756381415281_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=106&_nc_oc=Q6cZ2gHAw62bToWBJZau3q-JW3hT5EaJuVHQYBR5jNOP0w1Yagm33WBkG5el3Qioms-KgE0&_nc_ohc=USrwNJvWw6gQ7kNvwHiniJM&_nc_gid=Pq_WaJNjF7qTbXck4U65Kg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GM2cOSHecEa15Y8-AHH3R6YS5HYKbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQW5QBXg6cSdid0IEtFeAlsLXLyhm9RkoPxWmtsgVfjHOA&oe=6B1D0904&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.82787-19/557423821_17891140284346590_754040756381415281_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=106&_nc_oc=Q6cZ2gFnu47e2GIvIbkVe53nuGoBqjDSPqBWp6dVRjnnSkfMbbZUfBYPSaWdbb9q-WTcwq8&_nc_ohc=USrwNJvWw6gQ7kNvwHCkgkh&_nc_gid=dtx51aG8Qaii3ZCA7VM-Qw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GM2cOSHecEa15Y8-AHH3R6YS5HYKbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQVcpuDqlQgU8uPqQUu9VUph8mLkHOoz8mn2bizF2pGuPA&oe=6B1E5A84&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -3953,7 +4056,7 @@
     "instagram": "t1d.slugs",
     "category": "pre-professional",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-19/893498639_18138597388667629_4893578151084372991_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby45NDAuYzIifQ&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=101&_nc_oc=Q6cZ2gFLiX_EBY4Dqp5rdfo0zYz-kU2iAXDEAZlOO0vyuE7A0Z5fjv0JCWSxuUIsKJLuDmc&_nc_ohc=ZPXlx3l5BQQQ7kNvwG5t0eO&_nc_gid=31Q8RjB-U5hjzy6nLpjAXA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GA_1QTXtShNO9XBAAP8z-69me_lDbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQUVmuWKsMNVN3NCev4q-9i7jqdm8mvw4vX61KCMy7H07Q&oe=6B1D1E95&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.82787-19/893498639_18138597388667629_4893578151084372991_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby45NDAuYzIifQ&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=101&_nc_oc=Q6cZ2gGGvXLyFbFwHUMVTrxB7sL4WGxuVQ1U1OceL_Uz5gxN8Z1VOxqtg8kBF3DyfypG14M&_nc_ohc=ZPXlx3l5BQQQ7kNvwHf4X1X&_nc_gid=ZY_0N39qTEjBi7oBO_6P9A&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GA_1QTXtShNO9XBAAP8z-69me_lDbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQU_qc4OR36DUr61rmOTSCf2IgvF4iye753e-4NDDPzqdA&oe=6B1E37D5&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -3963,7 +4066,7 @@
     "instagram": "ucscvisualartclub",
     "category": "community",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.2885-19/337125580_1686190518465922_8511503763073124437_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=110&_nc_oc=Q6cZ2gFoIGJZt3q7nie_5y-rkDV4zJkumYcBJXDw44kCHene8FnBouZXqlAK_GN44TIsksE&_nc_ohc=J4a6KBiTpN4Q7kNvwEMg8EE&_nc_gid=DlW525eiS9HcTs-xBPwPgg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GMwgGBSCdeDSlP0FAFXIX56T7x52bkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQU6z3hH42PTakJhL3IQdQNABEfX8VQdf3rC4zOe5XqEjg&oe=6B1D33CF&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.2885-19/337125580_1686190518465922_8511503763073124437_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=110&_nc_oc=Q6cZ2gEopbDyw143wjw-2BI31dirc7T6BvOpUPuZa9qrOmug18uRIAt3jrXs-W60Afd4Pko&_nc_ohc=J4a6KBiTpN4Q7kNvwG_3L-E&_nc_gid=I8KfYsq-01zzhgOmNyeFLA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GMwgGBSCdeDSlP0FAFXIX56T7x52bkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQVB41feIxwDvSF5q8JEabK6yYGh8C_6Nt6jMCm7xZis_g&oe=6B1E4D0F&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -3976,7 +4079,7 @@
     "discord": "https://discord.gg/7A36k7vuF",
     "discordServerName": "UCSC Wildlife and Ocean Conservation Society Discord",
     "discordOnlineCount": 0,
-    "iconUrl": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-19/860310581_18116207474118787_1689678864321953186_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4zMjAuYzIifQ&_nc_ht=scontent-sea5-2.cdninstagram.com&_nc_cat=107&_nc_oc=Q6cZ2gHE8YdMGEZKLUDO3XVf-0hcmz74m69hBx3HOidrpkoELkNKTh8zFprLAIXj4pcfyRc&_nc_ohc=oC4Aj1BfXrcQ7kNvwFicNgM&_nc_gid=gxoA2w3wlHMwPPxC76MRag&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GDVMRzODECw-mFxAAKI9ZYz58XIXbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQXJIe2ttUfGHz6HJfrrEHLt49gRSYAuPehqeBnxOD6JIw&oe=6B1D0993&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.82787-19/860310581_18116207474118787_1689678864321953186_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4zMjAuYzIifQ&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=107&_nc_oc=Q6cZ2gEv6xNOFtPWDf2p-KEdmWs3xIBJUYHxaAIeRRrm6IHrefAtaPbLGunTExpt5T7s0hg&_nc_ohc=TynZBcGtPPgQ7kNvwEAfGNp&_nc_gid=_1LrmiDqpeVWKl-Jm6bmkw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GDVMRzODECw-mFxAAKI9ZYz58XIXbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQUknRPLUl1x_KTDued74hHydTMdL32UXHhAEMkE8sdP-w&oe=6B1E5B13&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -4062,21 +4165,11 @@
     ]
   },
   {
-    "name": "UCSC Wrestling Club",
-    "instagram": "ucsc_wrestling",
-    "category": "gaming",
-    "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-19/563414355_17844841896589621_4114985550961355531_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDI0LmMyIn0&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=101&_nc_oc=Q6cZ2gFLiX_EBY4Dqp5rdfo0zYz-kU2iAXDEAZlOO0vyuE7A0Z5fjv0JCWSxuUIsKJLuDmc&_nc_ohc=rFxSPXnf8skQ7kNvwENdlAm&_nc_gid=31Q8RjB-U5hjzy6nLpjAXA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GFMFlSE1uVEGymU-AAur6nSOXRs5bmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQX-ICsrqcjB0zbZLltZZLzKe8W4WGL-hhlwM8KrzICZlQ&oe=6B1D2675&_nc_sid=10d13b",
-    "sources": [
-      "instagram_discovery"
-    ]
-  },
-  {
     "name": "UCSC’s Student-Run Argentine Tango Club!",
     "instagram": "ucsctangoclub",
     "category": "performing arts",
     "email": null,
-    "iconUrl": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-19/539440403_18303254986217407_8997613064418728902_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby42MjguYzIifQ&_nc_ht=scontent-sea5-2.cdninstagram.com&_nc_cat=107&_nc_oc=Q6cZ2gHvcO1vh-Dza1UCHfAET1HVHkJs5PEgyS3qMi3fMPTW-Jvl5TZ6guEIZYdFySG-rvs&_nc_ohc=T3X5SAwswckQ7kNvwEbjF_x&_nc_gid=-NcVizRVe_hUSIOKRGUk6A&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GBM1JyC-16_jtgZBAMabFyNp8d18bmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQXOsMmTOQtzpz--NYehbw4hRTTyx3w5C-fD-3dNn4ciOg&oe=6B1D0688&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.82787-19/539440403_18303254986217407_8997613064418728902_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby42MjguYzIifQ&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=107&_nc_oc=Q6cZ2gF8moosBG2NKG70IRCQRh8EAU36H1DPZ4L50zUqgisuMDmBR1f9AWns9E0J7T7RovY&_nc_ohc=T3X5SAwswckQ7kNvwGXyPFK&_nc_gid=34s_P9EADQx9Q1jmkyy6Kg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GBM1JyC-16_jtgZBAMabFyNp8d18bmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQVNyDfsaA4GGeCfBrHidscADuMAC1w-U9i9JoainNSnzQ&oe=6B1E5808&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -4086,7 +4179,7 @@
     "instagram": "ucscskate",
     "category": "gaming",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.2885-19/23735493_761453227375458_1002885747063128064_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby40OTMuYzIifQ&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=106&_nc_oc=Q6cZ2gH_v4J-9NiVhp9_tDOo8Bomug-CkXYY9iVn6gGVoBj7nvaQYkqs0vrkvRw4jYd0-wA&_nc_ohc=PHrlv3QS3T4Q7kNvwFxzXqb&_nc_gid=H5hntT_qRlRicV7WDti33g&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GMUsagFieyGlibQCAAAAAABG9_oNbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQU2qi1PHD7-1c9rwnUBPBL9l_ftqswqNs1ApzzehHr-FA&oe=6B1D2BE6&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.2885-19/23735493_761453227375458_1002885747063128064_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby40OTMuYzIifQ&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=106&_nc_oc=Q6cZ2gHb2W2rPcYTOWjUR-QW3D_g5Aji3ZLgObA_-MP-_GIgQSxUr_WyeLvnJ7AZgL7JpxA&_nc_ohc=PHrlv3QS3T4Q7kNvwGZuXOG&_nc_gid=8iE4kzs_br6u59QsOuh8fQ&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GMUsagFieyGlibQCAAAAAABG9_oNbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQUP3YPO3dXFB6WISGXjkywtmumDeCItAVOnMdyH7wRtaQ&oe=6B1E4526&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -4099,7 +4192,7 @@
     "discord": "https://discord.gg/bnYmsZSnH",
     "discordServerName": "Ukrainian Association at Santa Cruz Discord",
     "discordOnlineCount": 0,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-19/696243356_18113689912672251_1179871671702463145_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDAwLmMyIn0&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=103&_nc_oc=Q6cZ2gHAw62bToWBJZau3q-JW3hT5EaJuVHQYBR5jNOP0w1Yagm33WBkG5el3Qioms-KgE0&_nc_ohc=tDyEpWiAeIAQ7kNvwEf6-Cl&_nc_gid=Pq_WaJNjF7qTbXck4U65Kg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GJzUfyn7-9AUTlpAAKkiX8AIv18QbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQXQqoXlRmszd32i-JgMxarVHdEb3qGQYV8W2E_SIUmiSg&oe=6B1D0CF3&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.82787-19/696243356_18113689912672251_1179871671702463145_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDAwLmMyIn0&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=103&_nc_oc=Q6cZ2gFnu47e2GIvIbkVe53nuGoBqjDSPqBWp6dVRjnnSkfMbbZUfBYPSaWdbb9q-WTcwq8&_nc_ohc=QWs8MgXkPsIQ7kNvwGC8pbN&_nc_gid=dtx51aG8Qaii3ZCA7VM-Qw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GJzUfyn7-9AUTlpAAKkiX8AIv18QbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQUhIgiOZ5Rqt5vF9cB9crpmSdPZZwGJFY9K4QxHFUIKow&oe=6B1E5E73&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -4147,7 +4240,7 @@
     "instagram": "ucsc_uic",
     "category": "faith",
     "email": null,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.2885-19/244427439_1057630758310025_2321743714642289767_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=105&_nc_oc=Q6cZ2gHcwPGBQWE54En3V7YUXa2KoCq2p_8XbfYB16AfACdDpu3qFWufVVURvUXchFgpgYc&_nc_ohc=IGMmuLCRfEcQ7kNvwGwHbvv&_nc_gid=VsxMssRGXHbZV_BGieQheA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GK_qkQ6JEKfZ6MEDAGfkv3qbfTggbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQXhul_zUxTPIQ3S9u36tpHXZ_10rCBmSyVej0mOlmCGUA&oe=6B1D165F&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.2885-19/244427439_1057630758310025_2321743714642289767_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=105&_nc_oc=Q6cZ2gEvP3AvW1znw3vBVm4El2j_dnH9FgI2-l1OhRFIljhKVQQx5WH3AU2xQBYB5q-g6Nc&_nc_ohc=hMuCVfIm_AQQ7kNvwF1xmEA&_nc_gid=GcL7KIpp5aVuPJEFxyVD-w&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GK_qkQ6JEKfZ6MEDAGfkv3qbfTggbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQV2e4ZAtjsrPwN5Q0HKkFvVe4dDinBsQlP_RHxblan2hw&oe=6B1E67DF&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -4202,7 +4295,7 @@
     "discordFollowable": true,
     "discordMemberCount": 1187,
     "discordOnlineCount": 0,
-    "iconUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.2885-19/96358860_532310104075328_8705009221264998400_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby45MDQuYzIifQ&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_cat=108&_nc_oc=Q6cZ2gHE8YdMGEZKLUDO3XVf-0hcmz74m69hBx3HOidrpkoELkNKTh8zFprLAIXj4pcfyRc&_nc_ohc=rSQUDyQOuCQQ7kNvwEnUezZ&_nc_gid=gxoA2w3wlHMwPPxC76MRag&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GMxRvgVA7KkaIuQBAAAAAADEZ854bkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQXWXZy7vJlmQ4a57QbnD17tD_IZ5Gphlydkf7pql5kHeQ&oe=6B1D359A&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.2885-19/96358860_532310104075328_8705009221264998400_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby45MDQuYzIifQ&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=108&_nc_oc=Q6cZ2gEv6xNOFtPWDf2p-KEdmWs3xIBJUYHxaAIeRRrm6IHrefAtaPbLGunTExpt5T7s0hg&_nc_ohc=rSQUDyQOuCQQ7kNvwHZKyoC&_nc_gid=_1LrmiDqpeVWKl-Jm6bmkw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GMxRvgVA7KkaIuQBAAAAAADEZ854bkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQWeilOTERtVq-PilI33viRV37YrCsHKY3b8BXUB4OM7mw&oe=6B1E4EDA&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
@@ -4265,7 +4358,7 @@
     "instagram": "ucsc.zebraclub",
     "category": "community",
     "email": null,
-    "iconUrl": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-19/819524131_17944833957338186_3151647414539578775_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-sea5-2.cdninstagram.com&_nc_cat=102&_nc_oc=Q6cZ2gFoIGJZt3q7nie_5y-rkDV4zJkumYcBJXDw44kCHene8FnBouZXqlAK_GN44TIsksE&_nc_ohc=Q1XSLwVH52UQ7kNvwEBYES9&_nc_gid=DlW525eiS9HcTs-xBPwPgg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GCPy2DBKnJQ9u8A-AJft6Big5rwrbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQXldt1foQAtb1Wus1YfVW0fq0iAGiSkAKtBLKqtoe4TxA&oe=6B1D10AC&_nc_sid=10d13b",
+    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.82787-19/819524131_17944833957338186_3151647414539578775_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=102&_nc_oc=Q6cZ2gEopbDyw143wjw-2BI31dirc7T6BvOpUPuZa9qrOmug18uRIAt3jrXs-W60Afd4Pko&_nc_ohc=PugJBZvVX5EQ7kNvwHbhkTh&_nc_gid=I8KfYsq-01zzhgOmNyeFLA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GCPy2DBKnJQ9u8A-AJft6Big5rwrbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQXxNAK6j-5K-EpVIyvOe2BqqJIg26XM3z2u9z8ps3Jykg&oe=6B1E622C&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
     ]
