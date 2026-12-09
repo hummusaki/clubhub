@@ -189,6 +189,16 @@
     ]
   },
   {
+    "name": "Apna Virsa",
+    "instagram": "ucsc_apnavirsa",
+    "category": "performing arts",
+    "email": "ucscapnavirsa@gmail.com",
+    "description": "Apna Virsa at UCSC is a student-led Bhangra team that celebrates Punjabi culture through dance, performances, and workshops.",
+    "sources": [
+      "someca"
+    ]
+  },
+  {
     "name": "Applied Psychology & Social Sciences",
     "instagram": "ucsc.apss",
     "category": "community",
@@ -308,7 +318,7 @@
     "category": "tech & science",
     "email": null,
     "description": "We are a student run organization that strives to create a supportive and inclusive community for people of all backgrounds and skill levels who are passionate about computer science to learn and network.",
-    "discord": "https://discord.gg/zxexESCz8N",
+    "discord": "https://discord.gg/fhzvdq8c5E",
     "discordGuildId": "893648956372971552",
     "discordServerName": "UCSC ACM",
     "discordFollowable": false,
@@ -319,16 +329,6 @@
     "iconUrl": "https://undergrad.engineering.ucsc.edu/files/2024/03/orgs-acm-3a0a55b0935b4b65.jpg",
     "sources": [
       "baskin_engineering"
-    ]
-  },
-  {
-    "name": "Association for Women in Mathematics: Applied Math at UCSC",
-    "instagram": "awm.am.ucsc",
-    "category": "tech & science",
-    "email": null,
-    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.82787-19/619595546_17847662910634627_238024448314100356_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=107&_nc_oc=Q6cZ2gFnu47e2GIvIbkVe53nuGoBqjDSPqBWp6dVRjnnSkfMbbZUfBYPSaWdbb9q-WTcwq8&_nc_ohc=ZXUB1Oj_79kQ7kNvwEDNtg3&_nc_gid=dtx51aG8Qaii3ZCA7VM-Qw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GBpH7iSD_tvXWmg-AITKnoH5oU0DbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQV1W1_8gcU9NhzaAs2WLOFisxC0DJbp-vIhEdzb-PzZuQ&oe=6B1E57B8&_nc_sid=10d13b",
-    "sources": [
-      "instagram_discovery"
     ]
   },
   {
@@ -496,6 +496,16 @@
     "sources": [
       "someca",
       "instagram_discovery"
+    ]
+  },
+  {
+    "name": "Botanical Medicine & Phytotherapy Club",
+    "instagram": "botanicalmedicineclub",
+    "category": "tech & science",
+    "email": "botanicalmedicineclub@gmail.com",
+    "description": "The Botanical Medicine & Phytotherapy Club (BMPC) explores medicinal plants through botany, phytochemistry, and scientific research. We connect traditional medicinal knowledge with modern science through discussions and botanical activities.",
+    "sources": [
+      "someca"
     ]
   },
   {
@@ -1024,6 +1034,16 @@
     "discordMemberCount": 1461,
     "discordOnlineCount": 56,
     "discordIconUrl": "https://cdn.discordapp.com/icons/1055510528518275152/7d7275db4f4057c8d522fe999a0044d3.png?size=128",
+    "sources": [
+      "someca"
+    ]
+  },
+  {
+    "name": "Fiber Arts Club",
+    "instagram": "fiberartsclub.ucsc",
+    "category": "media & arts",
+    "email": "fiberartsclubucsc@gmail.com",
+    "description": "The Fiber Arts Club's purpose is to create a fun community for crafters of all skill levels to work on projects together, share tips, and learn a new hobby, while also doing community service by donating handmade items to local community organizations.",
     "sources": [
       "someca"
     ]
@@ -2046,6 +2066,24 @@
     ]
   },
   {
+    "name": "Pokémon Club at UCSC",
+    "instagram": "pokemonclubatucsc",
+    "category": "gaming",
+    "email": "ucscpokemonclub@gmail.com",
+    "description": "A club about all things Pokémon. Whether its the video games or the Trading Card Game there is something here for everyone who enjoys Pokémon.",
+    "discord": "https://discord.gg/p4GRMVDpSB",
+    "discordGuildId": "1477908472325734520",
+    "discordServerName": "Pokémon Club at UCSC",
+    "discordFollowable": false,
+    "discordMemberCount": 189,
+    "discordOnlineCount": 45,
+    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.82787-19/767389982_18171756142417907_4126019614333424033_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4zNTQuYzIifQ&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=111&_nc_oc=Q6cZ2gGGvXLyFbFwHUMVTrxB7sL4WGxuVQ1U1OceL_Uz5gxN8Z1VOxqtg8kBF3DyfypG14M&_nc_ohc=STYsiQX4eMQQ7kNvwF3VpVu&_nc_gid=ZY_0N39qTEjBi7oBO_6P9A&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GB5xvS3zV9CtHY9AAKFRo4j6kEI5bmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQWF3WzzLr-5Alg0oFHV689kdsiv3gE7xNjLoV9BaOwDtQ&oe=6B1E3EC4&_nc_sid=10d13b",
+    "sources": [
+      "instagram_discovery",
+      "someca"
+    ]
+  },
+  {
     "name": "POPreka",
     "instagram": "poprekaucsc",
     "category": "performing arts",
@@ -2068,7 +2106,7 @@
     "category": "service & advocacy",
     "email": "portersenatechair@ucsc.edu",
     "description": "Porter Student Senate : All Porter students are welcome. Senate funds creative projects and events, and offers additional grants through the Creative & Innovative Project Grant.",
-    "discord": "https://discord.gg/xMkchjNS7M",
+    "discord": "https://discord.gg/vZYKafSQB4",
     "discordGuildId": "695571084325421137",
     "discordServerName": "Porter Activities",
     "discordFollowable": true,
@@ -2201,6 +2239,16 @@
     ]
   },
   {
+    "name": "Queer Meds",
+    "instagram": "queermeds.atucsc",
+    "category": "pre-professional",
+    "email": "queermedsucsc@gmail.com",
+    "description": "Queer Meds support queer pre-health students find a community and support them in their pre-health journey through interactive events and educational opportunities, all are welcome to join!",
+    "sources": [
+      "someca"
+    ]
+  },
+  {
     "name": "Quiz Bowl",
     "instagram": "ucsc.quizbowl",
     "category": "gaming",
@@ -2252,6 +2300,16 @@
     ]
   },
   {
+    "name": "Sabrosura Latin Dance Troupe",
+    "instagram": "sabrosuraldt",
+    "category": "performing arts",
+    "email": "sabrosuraldt@gmail.com",
+    "description": "Sabrosura LDT is a Latin Dance Troupe at UC Santa Cruz with the mission to spread the Latin American and Caribbean culture/rituals through the art of dance.",
+    "sources": [
+      "someca"
+    ]
+  },
+  {
     "name": "Sankofa Sky Farm",
     "instagram": "ucsc.sankofaskyfarm",
     "category": "service & advocacy",
@@ -2286,6 +2344,16 @@
     "category": "gaming",
     "email": "aiqle@ucsc.edu",
     "description": "We are an organization of people who play fighting games. These include Super Smash Bros, Street Fighter, Guilty Gear and more. We host tournaments and fun gaming sessions as a community.",
+    "sources": [
+      "someca"
+    ]
+  },
+  {
+    "name": "Santa Cruz Poker Club",
+    "instagram": "santacruzpokerclub",
+    "category": "community",
+    "email": "santacruzpokerclub@gmail.com",
+    "description": "The Poker Club at UCSC brings students together around poker as a game of strategy, probability, and decision-making. We want to build a social, competitive community and teach students the math and psychology behind the game.",
     "sources": [
       "someca"
     ]
@@ -2426,9 +2494,9 @@
     "category": "media & arts",
     "email": "sluganime@ucsc.edu",
     "description": "The Slug Anime and Manga Association (SAMA) is UCSC’s anime club! Our goal is to create a warm, fun space for anybody with an interest in Japanese media. We also aim to promote artists creating inspired original works and host events quarterly where artists can showcase their work!",
-    "discord": "https://discord.gg/aTeeAAH",
+    "discord": "https://discord.gg/allstar",
     "discordGuildId": "710745950380884009",
-    "discordServerName": "Slug Anime & Manga Association",
+    "discordServerName": "All Star",
     "discordFollowable": true,
     "discordMemberCount": 2256,
     "discordOnlineCount": 340,
@@ -2774,11 +2842,33 @@
     ]
   },
   {
+    "id": "noig_soluna_at_ucsc",
+    "noInstagram": true,
+    "name": "Soluna at UCSC",
+    "instagram": "",
+    "category": "service & advocacy",
+    "email": "solunaucsc@gmail.com",
+    "description": "Soluna at UCSC promotes mental health awareness and reduces stigma by connecting students with Soluna’s free, confidential resources through peer education, campus partnerships, and advocacy.",
+    "sources": [
+      "someca"
+    ]
+  },
+  {
     "name": "SOMOS Latinx en medicina",
     "instagram": "ucsc_slm",
     "category": "pre-professional",
     "email": "somos.ucsc@gmail.com",
     "description": "SOMOS Latinx en Medicina is a student-led organization at UC Santa Cruz dedicated to supporting, empowering, and uplifting Latinx students pursuing careers in healthcare. Our mission is to create accessible opportunities, build community, and increase Latinx representation.",
+    "sources": [
+      "someca"
+    ]
+  },
+  {
+    "name": "Soon Movement Global",
+    "instagram": "ucscsoon",
+    "category": "faith",
+    "email": "awang181@ucsc.edu",
+    "description": "SOON Movement Global is an interdenominational Christian campus ministry dedicated to building a welcoming community where students can explore faith, grow spiritually, and build meaningful relationships.",
     "sources": [
       "someca"
     ]
@@ -2801,6 +2891,26 @@
     "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.2885-19/357647118_258289410264157_6683462985438464061_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby40MDAuYzIifQ&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=101&_nc_oc=Q6cZ2gFnu47e2GIvIbkVe53nuGoBqjDSPqBWp6dVRjnnSkfMbbZUfBYPSaWdbb9q-WTcwq8&_nc_ohc=PpuKCU6f5K0Q7kNvwG9AFBR&_nc_gid=dtx51aG8Qaii3ZCA7VM-Qw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GA5DURVdTIyw6eoAAD0IiLwsbsBcbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQWOSDdvTkGHIqqRWY3nirqJXFxUnEYOlsTl0yjdFpMK8A&oe=6B1E4FDA&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
+    ]
+  },
+  {
+    "name": "Sprout Up",
+    "instagram": "sproutupsc",
+    "category": "tech & science",
+    "email": "dhcheah@ucsc.edu",
+    "description": "Sprout Up brings free, hands-on environmental science education to K–4 classrooms in under-resourced public schools.",
+    "sources": [
+      "someca"
+    ]
+  },
+  {
+    "name": "Starchrome",
+    "instagram": "officialstarchrome",
+    "category": "performing arts",
+    "email": "starchroma.kdance@gmail.com",
+    "description": "Starchrome is an audition-based K-pop dance cover team founded in 2022. Their team members are dedicated students from various dance backgrounds, all united together under the passions of dancing and K-pop to produce covers and dynamic performances.",
+    "sources": [
+      "someca"
     ]
   },
   {
@@ -2830,6 +2940,16 @@
     "category": "media & arts",
     "email": "studentcabletelevision@gmail.com",
     "description": "Student Cable Television (SCTV) is a leadership council that represents the broadcast organizations on campus, the Film Production Coalition (FPC) and On The Spot (OTS).",
+    "sources": [
+      "someca"
+    ]
+  },
+  {
+    "name": "Student Doctor Alliance (SDA)",
+    "instagram": "sda_ucsc",
+    "category": "tech & science",
+    "email": "bbliss@ucsc.edu",
+    "description": "Pre-health club focusing on helping pre-medicine students succeed through networking, academic support, and professional development.",
     "sources": [
       "someca"
     ]
@@ -2884,6 +3004,26 @@
     "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.2885-19/93795352_919139951861589_4127010095923986432_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=109&_nc_oc=Q6cZ2gGM0lwaes_QT2_0D6AJy1wLMmLPUNEIgISeAA7ZleawtrxybJui4v3ktMYw5-DPddQ&_nc_ohc=IE8dmT0mTfUQ7kNvwEgFblj&_nc_gid=9m4np1X0b5dOVr4_yxJqvA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GBg0lwVVX1Ty80MDAAAAAADRFUY5bkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQVIpYpg5iFzis7YcoPo_wvavO2G-M13t-ZouxrHuqzisw&oe=6B1E6318&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
+    ]
+  },
+  {
+    "name": "Students for Responsible AI",
+    "instagram": "srai.ucsc",
+    "category": "tech & science",
+    "email": "srai.ucsc@gmail.com",
+    "description": "In SRAI, students of all academic backgrounds can 1) engage in discussion and research on AI and emerging tech with an emphasis on their ethical, societal, and safety implications. 2) Advocate, via education and political engagement, for the responsible development of AI.",
+    "sources": [
+      "someca"
+    ]
+  },
+  {
+    "name": "Sustainable Architecture Club",
+    "instagram": "sustainablearchitectureucsc",
+    "category": "community",
+    "email": "ucscsustainablearchitecture@gmail.com",
+    "description": "The Sustainable Architecture Club is for students interested in sustainable design practices and tools. Students embark on environmentally conscious and innovative designs through collaborative workshops, designs, and educational activities.",
+    "sources": [
+      "someca"
     ]
   },
   {
@@ -2960,13 +3100,37 @@
     ]
   },
   {
+    "name": "TedX @UC Santa Cruz",
+    "instagram": "tedxucsantacruz",
+    "category": "community",
+    "email": "tedxatucsc@gmail.com",
+    "description": "TEDxUCSantaCruz celebrates the ideas and stories of the UCSC community. Our student team runs every part of the event, and students, faculty, and staff can apply to speak, with coaching provided.",
+    "sources": [
+      "someca"
+    ]
+  },
+  {
+    "name": "Thai Student Association (Thaisa)",
+    "instagram": "tlsa.ucsc",
+    "category": "cultural",
+    "email": "ucscthaisa@gmail.com",
+    "description": "TLSA exists to promote Thai & Lao culture and traditions among all students at UCSC and the greater Thai & Lao community",
+    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.82787-19/552196299_17992219949839262_2447535328309200685_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=102&_nc_oc=Q6cZ2gFnu47e2GIvIbkVe53nuGoBqjDSPqBWp6dVRjnnSkfMbbZUfBYPSaWdbb9q-WTcwq8&_nc_ohc=mGkNfxPleKEQ7kNvwFl0dr6&_nc_gid=dtx51aG8Qaii3ZCA7VM-Qw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GMvY6SCes9Qm1Os-AC3HFttpZPchbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQXl0LTg_Y0gpuXdPqqP1dFRwAKGo_j29AEcHpP_XNoslg&oe=6B1E627E&_nc_sid=10d13b",
+    "sources": [
+      "instagram_discovery",
+      "someca"
+    ]
+  },
+  {
     "name": "The Advocacy Collective",
     "instagram": "tac_ucsc",
     "category": "service & advocacy",
-    "email": null,
+    "email": "tacucsc@gmail.com",
+    "description": "The mission of TAC is to educate, empower, and advocate for the prevention of domestic violence through community engagement, awareness initiatives, and evidence-based education, in partnership with WAFWC.",
     "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.82787-19/925302208_18072398195716601_159415544215379655_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=105&_nc_oc=Q6cZ2gEYnQ1Qpfp-q0ZPfAYR8Tpz8MW21hHNlvgzFct3-0JZVSnKYjd5IpQT5nAN6GdNlug&_nc_ohc=racSVOEOL8EQ7kNvwFIbBrZ&_nc_gid=ZQmsbgBhYGme5x1ZsjOrpg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GMD9Jjf58bEawDRAAMceosSXWzYCbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQWavlx-W1o8JEdfwZgZMtJlcKKcvtiAyR3J-R7bQf9tVw&oe=6B1E6165&_nc_sid=10d13b",
     "sources": [
-      "instagram_discovery"
+      "instagram_discovery",
+      "someca"
     ]
   },
   {
@@ -3034,6 +3198,48 @@
     "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.2885-19/186367309_465457024519107_7154409992859875389_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby43MzkuYzIifQ&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=103&_nc_oc=Q6cZ2gEv6xNOFtPWDf2p-KEdmWs3xIBJUYHxaAIeRRrm6IHrefAtaPbLGunTExpt5T7s0hg&_nc_ohc=3eOrOiyRTfIQ7kNvwGWUrbu&_nc_gid=_1LrmiDqpeVWKl-Jm6bmkw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GE29GwvDy5qoVKcBAD346pn7kUljbkULAAAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQUNejxDm4ixsmlBQsrgxvtJZojPkb6ELfCrNLUNdz0Bhg&oe=6B1E5283&_nc_sid=10d13b",
     "sources": [
       "instagram_discovery"
+    ]
+  },
+  {
+    "name": "The Society of Cosmetic Chemists",
+    "instagram": "sccucsc",
+    "category": "tech & science",
+    "email": "sccucsc@gmail.com",
+    "description": "The Society of Cosmetic Chemists explores the chemistry behind beauty and personal care products. Members join hands-on formulation labs, hear from industry professionals, and connect through social events like beach days and picnics.",
+    "sources": [
+      "someca"
+    ]
+  },
+  {
+    "name": "The Student Chapter of the Association for Women in Mathematics: Applied Math",
+    "instagram": "awm.am.ucsc",
+    "category": "tech & science",
+    "email": "awmappliedmath@gmail.com",
+    "description": "The AWM believes that all people with an interest in mathematics should be supported and encouraged to participate in the profession.",
+    "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.82787-19/619595546_17847662910634627_238024448314100356_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=107&_nc_oc=Q6cZ2gFnu47e2GIvIbkVe53nuGoBqjDSPqBWp6dVRjnnSkfMbbZUfBYPSaWdbb9q-WTcwq8&_nc_ohc=ZXUB1Oj_79kQ7kNvwEDNtg3&_nc_gid=dtx51aG8Qaii3ZCA7VM-Qw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GBpH7iSD_tvXWmg-AITKnoH5oU0DbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQV1W1_8gcU9NhzaAs2WLOFisxC0DJbp-vIhEdzb-PzZuQ&oe=6B1E57B8&_nc_sid=10d13b",
+    "sources": [
+      "instagram_discovery",
+      "someca"
+    ]
+  },
+  {
+    "name": "The Watch Party",
+    "instagram": "thewatchparty_atucsc",
+    "category": "media & arts",
+    "email": "thewatchparty.atucsc@gmail.com",
+    "description": "The Watch Party is a weekly movie club where students can come together and enjoy the art of film. Meetings include watching a movie voted on by the club, and having a discussion on the film's themes and directional choices.",
+    "sources": [
+      "someca"
+    ]
+  },
+  {
+    "name": "Touhou Santa Cruz Club",
+    "instagram": "ucsc2hu",
+    "category": "cultural",
+    "email": "ucsctouhou@gmail.com",
+    "description": "The Touhou Santa Cruz Club (TSCC) is a club that explores Asian mythology and tradition through pop culture. Our activities are centered around the indie Japanese Touhou Project franchise.",
+    "sources": [
+      "someca"
     ]
   },
   {
@@ -3717,22 +3923,6 @@
     ]
   },
   {
-    "name": "UCSC Pokemon Club",
-    "instagram": "pokemonclubatucsc",
-    "category": "gaming",
-    "email": null,
-    "discord": "https://discord.gg/p4GRMVDpSB",
-    "discordGuildId": "1477908472325734520",
-    "discordServerName": "Pokémon Club at UCSC",
-    "discordFollowable": false,
-    "discordMemberCount": 189,
-    "discordOnlineCount": 45,
-    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.82787-19/767389982_18171756142417907_4126019614333424033_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4zNTQuYzIifQ&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=111&_nc_oc=Q6cZ2gGGvXLyFbFwHUMVTrxB7sL4WGxuVQ1U1OceL_Uz5gxN8Z1VOxqtg8kBF3DyfypG14M&_nc_ohc=STYsiQX4eMQQ7kNvwF3VpVu&_nc_gid=ZY_0N39qTEjBi7oBO_6P9A&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GB5xvS3zV9CtHY9AAKFRo4j6kEI5bmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQWF3WzzLr-5Alg0oFHV689kdsiv3gE7xNjLoV9BaOwDtQ&oe=6B1E3EC4&_nc_sid=10d13b",
-    "sources": [
-      "instagram_discovery"
-    ]
-  },
-  {
     "name": "UCSC PRAXIS CLUB",
     "instagram": "ucscpraxis",
     "category": "pre-professional",
@@ -4008,16 +4198,6 @@
     ]
   },
   {
-    "name": "UCSC Thai & Lao Student Association",
-    "instagram": "tlsa.ucsc",
-    "category": "cultural",
-    "email": null,
-    "iconUrl": "https://scontent-lga3-3.cdninstagram.com/v/t51.82787-19/552196299_17992219949839262_2447535328309200685_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=102&_nc_oc=Q6cZ2gFnu47e2GIvIbkVe53nuGoBqjDSPqBWp6dVRjnnSkfMbbZUfBYPSaWdbb9q-WTcwq8&_nc_ohc=mGkNfxPleKEQ7kNvwFl0dr6&_nc_gid=dtx51aG8Qaii3ZCA7VM-Qw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GMvY6SCes9Qm1Os-AC3HFttpZPchbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQXl0LTg_Y0gpuXdPqqP1dFRwAKGo_j29AEcHpP_XNoslg&oe=6B1E627E&_nc_sid=10d13b",
-    "sources": [
-      "instagram_discovery"
-    ]
-  },
-  {
     "name": "UCSC Triathlon Club",
     "instagram": "ucsctriathlon",
     "category": "gaming",
@@ -4188,13 +4368,15 @@
     "name": "Ukrainian Association at Santa Cruz",
     "instagram": "uasc.ucsc",
     "category": "cultural",
-    "email": null,
+    "email": "uasc.ucsc@gmail.com",
+    "description": "Welcoming and inclusive space for students who identify as Ukrainian, as well as anyone interested in Ukrainian heritage, to connect, foster community, and grow together.",
     "discord": "https://discord.gg/bnYmsZSnH",
     "discordServerName": "Ukrainian Association at Santa Cruz Discord",
     "discordOnlineCount": 0,
     "iconUrl": "https://scontent-lga3-2.cdninstagram.com/v/t51.82787-19/696243356_18113689912672251_1179871671702463145_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDAwLmMyIn0&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=103&_nc_oc=Q6cZ2gFnu47e2GIvIbkVe53nuGoBqjDSPqBWp6dVRjnnSkfMbbZUfBYPSaWdbb9q-WTcwq8&_nc_ohc=QWs8MgXkPsIQ7kNvwGC8pbN&_nc_gid=dtx51aG8Qaii3ZCA7VM-Qw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GJzUfyn7-9AUTlpAAKkiX8AIv18QbmNDAQAB2402400w-ccb7-5&_nc_ct=RQAsPBUCFQIAAAA&oh=00_AQUhIgiOZ5Rqt5vF9cB9crpmSdPZZwGJFY9K4QxHFUIKow&oe=6B1E5E73&_nc_sid=10d13b",
     "sources": [
-      "instagram_discovery"
+      "instagram_discovery",
+      "someca"
     ]
   },
   {
@@ -4339,6 +4521,16 @@
     "sources": [
       "someca",
       "instagram_discovery"
+    ]
+  },
+  {
+    "name": "Youth Health Focus",
+    "instagram": "yhf_ucsantacruz",
+    "category": "service & advocacy",
+    "email": "yhfucsc@gmail.com",
+    "description": "Student led health organization dedicated to providing health literacy, education, advocacy, and resources for the youth population of Santa Cruz. From our annual donation drive to our research symposium, there is something for everyone.",
+    "sources": [
+      "someca"
     ]
   },
   {
