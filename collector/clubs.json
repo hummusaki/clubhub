@@ -26,7 +26,7 @@
     ]
   },
   {
-    "name": "8th Rank Society: Women's Chess Club at UC Santa Cruz",
+    "name": "8th Rank Society",
     "instagram": "8thrankchess.ucsc",
     "category": "gaming",
     "email": "8thrankucsc@gmail.com",
@@ -209,7 +209,7 @@
     ]
   },
   {
-    "name": "Arab Student Union",
+    "name": "Arab Student Union (ASU)",
     "instagram": "ucsc.asu",
     "category": "service & advocacy",
     "email": "arabstudentunion.ucsc@gmail.com",
@@ -278,6 +278,25 @@
     ]
   },
   {
+    "name": "Aspiring Physician Assistant's Association",
+    "instagram": "ucsc_apaa",
+    "category": "pre-professional",
+    "email": "ucsc.apaa@gmail.com",
+    "description": "Committed to educating pre-PA students about their future health profession by organizing activities and providing mentorship support.",
+    "discord": "https://discord.gg/mz72Fdgn9f",
+    "discordGuildId": "765778907210448896",
+    "discordServerName": "Aspiring Physician Assistant Association",
+    "discordFollowable": false,
+    "discordMemberCount": 216,
+    "discordOnlineCount": 3,
+    "discordIconUrl": "https://cdn.discordapp.com/icons/765778907210448896/bf2f76d04a1f17c631cee5372e194f82.png?size=128",
+    "iconUrl": "https://scontent-iad3-2.cdninstagram.com/v/t51.2885-19/122715442_3635496619805249_7555055632297445214_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby43MzYuYzIifQ&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_cat=105&_nc_oc=Q6cZ2gFQjSS9ust9RBiLRrGjwhg-tjcM_RlRktNGgyc53NwKVXCav9UjnE5xYLv_v7cVkDg&_nc_ohc=2U_zkpCQv5UQ7kNvwFqIKxM&_nc_gid=0NyLnmBOn3vq5wRbbvslsA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GDJ9UAdBCpsEd_oMAF5HZ7UR89hobkULAAAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQXzUjrtGFyUwBhsCqQz3Ls0T12vXCaU5uXw_7j4ABTkVA&oe=6B2F69D9&_nc_sid=10d13b",
+    "sources": [
+      "someca",
+      "instagram_discovery"
+    ]
+  },
+  {
     "name": "Association for Computing Machinery – Women at UCSC (ACM-W)",
     "instagram": "acmw.ucsc",
     "category": "tech & science",
@@ -313,18 +332,6 @@
     ]
   },
   {
-    "name": "Association for Women in Mathematics: Applied Math at UCSC",
-    "instagram": "awm.am.ucsc",
-    "category": "tech & science",
-    "email": "awmappliedmath@gmail.com",
-    "description": "The AWM believes that all people with an interest in mathematics should be supported and encouraged to participate in the profession.",
-    "iconUrl": "https://scontent-iad6-1.cdninstagram.com/v/t51.82787-19/619595546_17847662910634627_238024448314100356_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_cat=107&_nc_oc=Q6cZ2gFQjSS9ust9RBiLRrGjwhg-tjcM_RlRktNGgyc53NwKVXCav9UjnE5xYLv_v7cVkDg&_nc_ohc=lzRJq1S-AIcQ7kNvwFV1iAy&_nc_gid=0NyLnmBOn3vq5wRbbvslsA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GBpH7iSD_tvXWmg-AITKnoH5oU0DbmNDAQAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQVEv_HEfp7Kz3FUKTyf8YGnbcZmKE3MnpqRebMSnOFK-w&oe=6B2F42F8&_nc_sid=10d13b",
-    "sources": [
-      "instagram_discovery",
-      "someca"
-    ]
-  },
-  {
     "name": "Association of Muslims in Politics and Law",
     "instagram": "amplucsc",
     "category": "pre-professional",
@@ -335,13 +342,13 @@
     ]
   },
   {
-    "name": "autoslug",
+    "name": "Autoslug",
     "instagram": "autoslug.ucsc",
     "category": "tech & science",
     "email": null,
     "description": "Autoslug — Baskin Engineering student organization at UC Santa Cruz.",
     "website": "https://autoslug.xyz/",
-    "iconUrl": "https://scontent-iad3-1.cdninstagram.com/v/t51.2885-19/375292588_1745921795842060_4252125875767381790_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_cat=104&_nc_oc=Q6cZ2gGH2Ec2923vqdXJM34mvTq4Trb-AEaxncP5eGg6v2abYSXXIllXrET2eMaA7R2bfew&_nc_ohc=hCm08kEPTgkQ7kNvwHXKzgP&_nc_gid=cL1RNXwuzINGiAxnTB_PXQ&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GKyCXhYMYHIY6DMGAB6PXI30lQI7bkULAAAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQU3aty9lztsyq3ey4DEB0vhj5oKHXxgnZairZ64xZ6UJQ&oe=6B2F5B6A&_nc_sid=10d13b",
+    "iconUrl": "https://undergrad.engineering.ucsc.edu/files/2024/03/orgs-autoslug-35b5c3f42d56454c.jpg",
     "sources": [
       "baskin_engineering",
       "instagram_discovery"
@@ -441,7 +448,7 @@
     ]
   },
   {
-    "name": "Bioethics Club at UCSC",
+    "name": "Bioethics Club",
     "instagram": "ucscbioethics",
     "category": "pre-professional",
     "email": "bioethics-team-group@ucsc.edu",
@@ -486,6 +493,18 @@
     "discordIconUrl": "https://cdn.discordapp.com/icons/1518003413269348433/5c1fc1799d37805a2aef2eacd6f649f5.png?size=128",
     "iconUrl": "https://scontent-iad6-1.cdninstagram.com/v/t51.82787-19/788304596_18096235727097345_334431227480543203_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_cat=109&_nc_oc=Q6cZ2gHf8iqMNdBmG5_DsgK4CZHzkMVaMzKX0dC3nXB7BnDbh-pPynOWVjS9XcDwrIawpe8&_nc_ohc=RGZRVOao8YEQ7kNvwGH7HkA&_nc_gid=m4wKnGxjRbluAWPv8Fsylg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GNSS-C4BDkk2bkpAAOOPxvNtI6QEbmNDAQAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQWXJo7fyaXDzg_n_-q6dmE0y5Tu0W_Z7Ktq719twB6Fyg&oe=6B2F6FE4&_nc_sid=10d13b",
     "sources": [
+      "instagram_discovery"
+    ]
+  },
+  {
+    "name": "Black Student Union (BSU)",
+    "instagram": "ucscbsu",
+    "category": "cultural",
+    "email": "bsu.slugs@gmail.com",
+    "description": "The Black Student Union (BSU) serves as a unifying body for all Black organizations on campus, as well as the Black student body. The BSU also welcomes all individuals who are committed to advancing, supporting, and meaningfully engaging with issues affecting the Black community.",
+    "iconUrl": "https://scontent-iad3-2.cdninstagram.com/v/t51.2885-19/381731115_661350349298105_8881948663189997938_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby43MzMuZXhwZXJpbWVudGFsIn0&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_cat=105&_nc_oc=Q6cZ2gEjzrbhgTwJX8aJ-5r66VeRxw-PV8q8gKbss331MuU35S6A1PNoHFiv86Tl2YxD3PQ&_nc_ohc=Irrw0XbX0HgQ7kNvwEioAzz&_nc_gid=s6gT_ExCL8vGW_hLDMrqxg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GCvBwBa5WaSgflkCAHIJsiZABUN7bkULAAAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQXbocH7dBMBXU4izF76MQQ0tNvGdN6U8bHZnmRMfj2w9A&oe=6B2F54C3&_nc_sid=10d13b",
+    "sources": [
+      "someca",
       "instagram_discovery"
     ]
   },
@@ -624,6 +643,25 @@
     ]
   },
   {
+    "name": "Chinese Student Association",
+    "instagram": "csa_ucsc",
+    "category": "cultural",
+    "email": "csaofucsc@gmail.com",
+    "description": "The Chinese Student Association is a student organization and resource devoted to promoting unity and empowerment among UCSC students through education and recognition of Asian and Asian American culture, emphasizing Chinese and Chinese Americans.",
+    "discord": "https://discord.gg/qtp8XFXgHa",
+    "discordGuildId": "692971099847262208",
+    "discordServerName": "CSA of UCSC",
+    "discordFollowable": true,
+    "discordMemberCount": 941,
+    "discordOnlineCount": 59,
+    "discordIconUrl": "https://cdn.discordapp.com/icons/692971099847262208/fb775fbaabf803760a2954376f94422e.png?size=128",
+    "iconUrl": "https://scontent-iad3-2.cdninstagram.com/v/t51.2885-19/461614487_517686524344715_677372816771561819_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_cat=111&_nc_oc=Q6cZ2gFQjSS9ust9RBiLRrGjwhg-tjcM_RlRktNGgyc53NwKVXCav9UjnE5xYLv_v7cVkDg&_nc_ohc=jZpd7BvZ2REQ7kNvwHpGSbT&_nc_gid=0NyLnmBOn3vq5wRbbvslsA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GJetgxuLeWNJ1dYBAFu5LOz8gmYJbkULAAAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQU3dk__ulR6Wj0HFCIuaKwwIYCeCkmkfTRFBWm3oxECtw&oe=6B2F5B74&_nc_sid=10d13b",
+    "sources": [
+      "someca",
+      "instagram_discovery"
+    ]
+  },
+  {
     "name": "Chinese Students and Scholars Association",
     "instagram": "ucsc_cssa",
     "category": "cultural",
@@ -651,7 +689,7 @@
     ]
   },
   {
-    "name": "Christian Medical & Dental Association",
+    "name": "Christian Medical and Dental Association (CMDA)",
     "instagram": "cmda_ucsc",
     "category": "pre-professional",
     "email": "cmdaucsc@gmail.com",
@@ -755,6 +793,18 @@
     ]
   },
   {
+    "name": "College Panhellenic Council",
+    "instagram": "ucscpanhellenic",
+    "category": "greek",
+    "email": "collegepanhellenic@gmail.com",
+    "description": "Council composed of members from each of the three Panhellenic sororities on campus that oversee each organization",
+    "iconUrl": "https://scontent-iad3-1.cdninstagram.com/v/t51.82787-19/892218395_18650919148049492_3810720045873669889_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby45MTAuYzIifQ&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_cat=108&_nc_oc=Q6cZ2gFQjSS9ust9RBiLRrGjwhg-tjcM_RlRktNGgyc53NwKVXCav9UjnE5xYLv_v7cVkDg&_nc_ohc=_zf4dQ8QV5wQ7kNvwHCN4qT&_nc_gid=0NyLnmBOn3vq5wRbbvslsA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GBssLjVU1I2C6UJCAAGnwhCxZeI0bmNDAQAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQXAMXYAtDSM4ChcAWTBGM38HhG_vaI5_2bGr1aOK4KT1g&oe=6B2F4A0A&_nc_sid=10d13b",
+    "sources": [
+      "someca",
+      "instagram_discovery"
+    ]
+  },
+  {
     "name": "Comedy Joust",
     "instagram": "comedyjoust",
     "category": "performing arts",
@@ -765,7 +815,7 @@
     ]
   },
   {
-    "name": "Communication Club UCSC",
+    "name": "Communication Club",
     "instagram": "slugcommunication",
     "category": "pre-professional",
     "email": "jwan855@ucsc.edu",
@@ -795,6 +845,25 @@
     "discordOnlineCount": 1,
     "discordIconUrl": "https://cdn.discordapp.com/icons/1327334964571803768/1b2ba0228f4d19ea1ec4209052a3ebf9.png?size=128",
     "sources": [
+      "someca"
+    ]
+  },
+  {
+    "name": "Cosplay Club",
+    "instagram": "cosplayclubucsc",
+    "category": "media & arts",
+    "email": "cosplayclubucsc@gmail.com",
+    "description": "The Cosplay Club is dedicated to providing community, support, and resources for students interested in all forms of cosplay! We aim to provide members with a safe space to begin the hobby without judgement and a way to meet other cosplayers through the club!",
+    "discord": "https://discord.gg/gCEYape423",
+    "discordGuildId": "1302471380754763797",
+    "discordServerName": "UCSC Cosplayers",
+    "discordFollowable": true,
+    "discordMemberCount": 395,
+    "discordOnlineCount": 55,
+    "discordIconUrl": "https://cdn.discordapp.com/icons/1302471380754763797/3b98ef19436376043e36623fa2e9088f.png?size=128",
+    "iconUrl": "https://scontent-iad3-2.cdninstagram.com/v/t51.2885-19/472733867_975712094421269_2584838070520844917_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby41MTIuYzIifQ&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_cat=105&_nc_oc=Q6cZ2gHf8iqMNdBmG5_DsgK4CZHzkMVaMzKX0dC3nXB7BnDbh-pPynOWVjS9XcDwrIawpe8&_nc_ohc=uGbxRuPdfXMQ7kNvwFpZwV0&_nc_gid=m4wKnGxjRbluAWPv8Fsylg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GKtYLRwVgcqsZ3cDAHUSTbOHMN8jbkULAAAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQXkumdEXbBzjHb8XRy49Zj89mizbPVhaKBhHFjG_B5-JA&oe=6B2F42EE&_nc_sid=10d13b",
+    "sources": [
+      "instagram_discovery",
       "someca"
     ]
   },
@@ -841,7 +910,7 @@
     ]
   },
   {
-    "name": "Crown Student Senate",
+    "name": "Crown College Student Senate",
     "instagram": "crown.senate",
     "category": "service & advocacy",
     "email": "crownsen@ucsc.edu",
@@ -879,6 +948,16 @@
     "category": "pre-professional",
     "email": "d.art.historymag@gmail.com",
     "description": "D'ART History is a student led club and creative space for students can expand on their knowlege of art history, find community, and express themselves creatively.",
+    "sources": [
+      "someca"
+    ]
+  },
+  {
+    "name": "Dance Club",
+    "instagram": "ucscdanceclub",
+    "category": "performing arts",
+    "email": "ucscdanceclub@gmail.com",
+    "description": "A club where we provide weekly dance workshops in different styles, which are open to all UCSC students",
     "sources": [
       "someca"
     ]
@@ -1054,7 +1133,7 @@
     "email": "formulaslug@gmail.com",
     "description": "Formula Slug — Baskin Engineering student organization at UC Santa Cruz.",
     "website": "https://formulaslug.com/",
-    "iconUrl": "https://scontent-iad3-1.cdninstagram.com/v/t51.2885-19/458250535_1493621327940956_5441723656796881200_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby40MDAuYzIifQ&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_cat=108&_nc_oc=Q6cZ2gGwlcWckovndNb0nB2FCgIbdHcbfoYMbtDHWB6q2rHROymDo7m_Os1h6I7WlwWJBNA&_nc_ohc=qgFFOhRBaQMQ7kNvwESJNgp&_nc_gid=PIxa9SmCNxr9F6fVYuT37g&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GCdZUBtcTa7QcE4FADDBN5nV4oRLbkULAAAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQXILywbwuwsGRyK5MdYY_82z7gVhs3RfeZ98DQ3zWfVRQ&oe=6B2F40C8&_nc_sid=10d13b",
+    "iconUrl": "https://undergrad.engineering.ucsc.edu/files/2025/07/IMG_2861-1024x682.jpg",
     "sources": [
       "baskin_engineering",
       "instagram_discovery"
@@ -1209,6 +1288,22 @@
     ]
   },
   {
+    "name": "Google Developer Student Club at UCSC",
+    "instagram": "dscucsc",
+    "category": "tech & science",
+    "email": null,
+    "description": "Check out Google Developer Groups GDG on Campus University of California Santa Cruz - Santa Cruz, United States events, learn more or contact this organizer.",
+    "discord": "https://discord.gg/6Ac3rPt",
+    "website": "https://gdg.community.dev/gdg-on-campus-university-of-california-santa-cruz-santa-cruz-united-states/",
+    "iconUrl": "https://undergrad.engineering.ucsc.edu/files/2024/03/orgs-google-devs-b38f741f3defd89d.jpg",
+    "sources": [
+      "baskin_engineering"
+    ],
+    "discordGuildId": "765439019122163733",
+    "discordServerName": "Google DGC at UCSC!",
+    "discordFollowable": false
+  },
+  {
     "name": "Grupo Folklorico Los Mejicas",
     "instagram": "losmejicas",
     "category": "performing arts",
@@ -1235,6 +1330,18 @@
     "email": "cdeng18@ucsc.edu",
     "description": "Han Chinese Traditional Clothing aims to promote the beauty of traditional Hanfu culture. Our organization strives to create a welcoming community where members can learn and experience Hanfu together.",
     "sources": [
+      "someca"
+    ]
+  },
+  {
+    "name": "Hellenic Student Association",
+    "instagram": "greek_slugs",
+    "category": "cultural",
+    "email": "santacruzgreekclub@gmail.com",
+    "description": "We want to bring students together and share Greek culture and identity, creating a community that can grow and flourish. We hope to create a group of students who can relate to one another and celebrate their heritage.",
+    "iconUrl": "https://scontent-iad3-1.cdninstagram.com/v/t51.82787-19/588873814_17842351785633484_2445757832586635063_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby40MDguYzIifQ&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_cat=104&_nc_oc=Q6cZ2gHf8iqMNdBmG5_DsgK4CZHzkMVaMzKX0dC3nXB7BnDbh-pPynOWVjS9XcDwrIawpe8&_nc_ohc=QHm-fJqAZK0Q7kNvwEV9Rn8&_nc_gid=m4wKnGxjRbluAWPv8Fsylg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GFaAGSPM5iNAhmM-ADen9GHKE-EhbmNDAQAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQW6SjvnTuGHz7mtjgocap5dxcdswi4xOpkdGWqqKWjk5A&oe=6B2F557F&_nc_sid=10d13b",
+    "sources": [
+      "instagram_discovery",
       "someca"
     ]
   },
@@ -1310,12 +1417,24 @@
     ]
   },
   {
-    "name": "Indian Student Association at UC Santa Cruz",
+    "name": "Indian Student Association (ISA)",
     "instagram": "ucsc_isa",
     "category": "cultural",
     "email": "ucsc.isa@gmail.com",
     "description": "The UCSC Indian Student Association (ISA) is a student-led organization that celebrates Indian culture and brings together students through social, cultural, and community-building events. ISA provides a welcoming space for students to connect, celebrate traditions, and feel a sense of belonging.",
     "iconUrl": "https://scontent-iad6-1.cdninstagram.com/v/t51.2885-19/484282112_1887006092127606_6909076621216174520_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby42NzMuYzIifQ&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_cat=106&_nc_oc=Q6cZ2gFQjSS9ust9RBiLRrGjwhg-tjcM_RlRktNGgyc53NwKVXCav9UjnE5xYLv_v7cVkDg&_nc_ohc=O7fsAUhKTjcQ7kNvwE4KaoI&_nc_gid=0NyLnmBOn3vq5wRbbvslsA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GACP3Rx2bc-XOLQGALjRi8WU_OFfbkULAAAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQUeg7P8UKCPE0MXAym9dhqzQKe35ODOYPY06PiLlZOZng&oe=6B2F3CAE&_nc_sid=10d13b",
+    "sources": [
+      "someca",
+      "instagram_discovery"
+    ]
+  },
+  {
+    "name": "Inter-Greek Council (IGC)",
+    "instagram": "ucscigc",
+    "category": "greek",
+    "email": "igc@ucsc.edu",
+    "description": "A governing council that is typically comprised of five elected official officers and at least one representative from each of our Greek letter Organizations.",
+    "iconUrl": "https://scontent-iad6-1.cdninstagram.com/v/t51.2885-19/23164005_568769260122258_2056468875771379712_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby45NjAuYzIifQ&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_cat=106&_nc_oc=Q6cZ2gELjCsPLQwEnNjf6p3A94o0NRqsjCW82P4hWqrf3Lz-YQbT6cypk2Dc0_lEGhIYYnw&_nc_ohc=zB-EI1pMUSAQ7kNvwE4h7OC&_nc_gid=eC6P70icxn4Uj7k6y8PVSQ&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GGV0YQGScLXpSgUCAAAAAACMC4ocbkULAAAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQWS-PwZzjHE9DYEpDEs5tnkDiMOGAElNKWTHrfjsjocjA&oe=6B2F3DB7&_nc_sid=10d13b",
     "sources": [
       "someca",
       "instagram_discovery"
@@ -1408,7 +1527,7 @@
     ]
   },
   {
-    "name": "Jewish Student Union at UC Santa Cruz",
+    "name": "Jewish Student Union",
     "instagram": "jsu_ucsc",
     "category": "faith",
     "email": "dbenisra@ucsc.edu",
@@ -1420,7 +1539,7 @@
     ]
   },
   {
-    "name": "JK Kazoku Gajok Dance Group",
+    "name": "JK Family Kazoku Gajok",
     "instagram": "ucsc_jkfamdance",
     "category": "performing arts",
     "email": "jkfamdance2@gmail.com",
@@ -1518,6 +1637,18 @@
     "email": "kasamaucsc@gmail.com",
     "description": "The Kasama Ballroom Dance Troupe was founded in 2017 as a performing aspect housed under Bayanihan at the University of California, Santa Cruz. Kasama in Tagalog roughly translates to “together”, we — as a team — promote the idea of family, community, culture.",
     "iconUrl": "https://scontent-iad3-1.cdninstagram.com/v/t51.2885-19/65492006_1293434530819364_8857076700203188224_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4zNDQuYzIifQ&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_cat=108&_nc_oc=Q6cZ2gHM1bAaSNYodRN9FwCwww0TJbw-1IGbS98aNOO-jRQrJSpb6NwByofv9tTjBrjKsBE&_nc_ohc=mzx6Q3di0R0Q7kNvwGiKgqY&_nc_gid=Ee9boImFv3suIaL6Y2o7HA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GCZU5wMk7b8xX5gEAAAAAABVqOp6bkULAAAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQXioc7Yi6sxLu_CHQIB3FPmBZl7REW6F7xprzq1po2yeg&oe=6B2F42D2&_nc_sid=10d13b",
+    "sources": [
+      "someca",
+      "instagram_discovery"
+    ]
+  },
+  {
+    "name": "Khmer Student Association",
+    "instagram": "ksa_ucsc",
+    "category": "cultural",
+    "email": "khmer.ucsc@gmail.com",
+    "description": "The Khmer Student Association aims to foster an empathetic, conscious, and welcoming community for members and Khmer students. We aim to promote academic success, cultural, awareness, and social engagement.",
+    "iconUrl": "https://scontent-iad6-1.cdninstagram.com/v/t51.2885-19/460554499_1250760266061103_1238964366393484286_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby42NTEuYzIifQ&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_cat=107&_nc_oc=Q6cZ2gFQjSS9ust9RBiLRrGjwhg-tjcM_RlRktNGgyc53NwKVXCav9UjnE5xYLv_v7cVkDg&_nc_ohc=AWCXuV44QWcQ7kNvwGMCwA6&_nc_gid=0NyLnmBOn3vq5wRbbvslsA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GAOBcxsvlVtRj3EEAP4jQOSGrzERbkULAAAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQXIUD_jX_QwAZK15q3EkmEySF3A9xL8jorYl1QgFRMdMQ&oe=6B2F3C38&_nc_sid=10d13b",
     "sources": [
       "someca",
       "instagram_discovery"
@@ -1894,7 +2025,7 @@
     ]
   },
   {
-    "name": "Pagkakaisa Dance Troupe",
+    "name": "Pagkakaisa Dance Troupe (PDT)",
     "instagram": "pdt.ucsc",
     "category": "performing arts",
     "email": "pdt.ucsc@gmail.com",
@@ -1903,6 +2034,18 @@
     "sources": [
       "someca",
       "instagram_discovery"
+    ]
+  },
+  {
+    "name": "Pakistani Student Association",
+    "instagram": "ucsc.psa",
+    "category": "cultural",
+    "email": "psa.ucsc23@gmail.com",
+    "description": "Pakistani Student Association is a cultural club, that welcomes students of Pakistani origin whether born internationally or nationally! We host events, game nights and social to connect people and create life long memories, friendships and community!",
+    "iconUrl": "https://scontent-iad3-2.cdninstagram.com/v/t51.2885-19/483246872_1543349649634439_1756524380194270975_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby40NjEuYzIifQ&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_cat=111&_nc_oc=Q6cZ2gE5xO50MXx6_bnrTTIqnGIXVna4o48FpatYzhW-ZHGevv5YbfSFY_oTKT6J_vjNhTU&_nc_ohc=lOPHpvKf2i0Q7kNvwH31QmX&_nc_gid=dqZrijEEBuEa2sw8yDmymQ&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GBjDzRyHdKEXq3sFAP-uygiebWAYbkULAAAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQWFf-cRlicf6sSeAz3AlnZzWzz1wAb6xebCDGUrRUNZ5A&oe=6B2F6D4E&_nc_sid=10d13b",
+    "sources": [
+      "instagram_discovery",
+      "someca"
     ]
   },
   {
@@ -1932,6 +2075,25 @@
     "email": "ppga.ucsc@gmail.com",
     "description": "Mobilize advocates for reproductive freedom, organize events that raise public awareness about reproductive health and rights, and educate young people about sexual health and safe sex practices.",
     "sources": [
+      "someca"
+    ]
+  },
+  {
+    "name": "Pokémon Club at UCSC",
+    "instagram": "pokemonclubatucsc",
+    "category": "gaming",
+    "email": "ucscpokemonclub@gmail.com",
+    "description": "A club about all things Pokémon. Whether its the video games or the Trading Card Game there is something here for everyone who enjoys Pokémon.",
+    "discord": "https://discord.gg/p4GRMVDpSB",
+    "discordGuildId": "1477908472325734520",
+    "discordServerName": "Pokémon Club at UCSC",
+    "discordFollowable": false,
+    "discordMemberCount": 190,
+    "discordOnlineCount": 37,
+    "discordIconUrl": "https://cdn.discordapp.com/icons/1477908472325734520/23c78ab44efb1ecd1521df8224653091.png?size=128",
+    "iconUrl": "https://scontent-iad3-2.cdninstagram.com/v/t51.82787-19/767389982_18171756142417907_4126019614333424033_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4zNTQuYzIifQ&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_cat=111&_nc_oc=Q6cZ2gHf8iqMNdBmG5_DsgK4CZHzkMVaMzKX0dC3nXB7BnDbh-pPynOWVjS9XcDwrIawpe8&_nc_ohc=zGNJyKYJjfEQ7kNvwEiYOv9&_nc_gid=m4wKnGxjRbluAWPv8Fsylg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GB5xvS3zV9CtHY9AAKFRo4j6kEI5bmNDAQAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQVVtLdalbF8vNkxmGDD52KY0ZUDTjlfxfXuJOm-a5XCPA&oe=6B2F6244&_nc_sid=10d13b",
+    "sources": [
+      "instagram_discovery",
       "someca"
     ]
   },
@@ -1971,7 +2133,7 @@
     ]
   },
   {
-    "name": "Pre-Dental Society at UCSC",
+    "name": "Pre-Dental Society",
     "instagram": "ucscpredental",
     "category": "pre-professional",
     "email": "predentalslugs@gmail.com",
@@ -2015,6 +2177,18 @@
     ]
   },
   {
+    "name": "Pre-Pharmacy Student Association",
+    "instagram": "ucsc_ppsa",
+    "category": "pre-professional",
+    "email": "idchoe@ucsc.edu",
+    "description": "The PPSA is dedicated to help prepare students for pharmacy school and help explore various career opportunities in pharmaceuticals. Students joining this organization will also gain a better insight and understanding of the pharmacy field.",
+    "iconUrl": "https://scontent-iad3-2.cdninstagram.com/v/t51.82787-19/917386589_17908663368374663_2140876379235029893_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_cat=111&_nc_oc=Q6cZ2gFQjSS9ust9RBiLRrGjwhg-tjcM_RlRktNGgyc53NwKVXCav9UjnE5xYLv_v7cVkDg&_nc_ohc=95DxeAVIvLoQ7kNvwEnhhW9&_nc_gid=0NyLnmBOn3vq5wRbbvslsA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GF01rjaHWXme1Z8-AIUTVFy567UdbmNDAQAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQVrpea9ZuvXfiLUCim_wpeXldgtmhFEefKle8_QjSd2Zg&oe=6B2F5883&_nc_sid=10d13b",
+    "sources": [
+      "instagram_discovery",
+      "someca"
+    ]
+  },
+  {
     "name": "Pre-Veterinary Club at UCSC",
     "instagram": "ucscpreveterinaryclub",
     "category": "pre-professional",
@@ -2027,7 +2201,7 @@
     ]
   },
   {
-    "name": "Project RISHI at UCSC",
+    "name": "Project Rishi",
     "instagram": "projectrishi.ucsc",
     "category": "service & advocacy",
     "email": "apramod@ucsc.edu",
@@ -2048,18 +2222,6 @@
     "discordServerName": "Project Smile Discord",
     "discordOnlineCount": 0,
     "sources": [
-      "someca"
-    ]
-  },
-  {
-    "name": "PSA at UCSC",
-    "instagram": "ucsc.psa",
-    "category": "cultural",
-    "email": "psa.ucsc23@gmail.com",
-    "description": "Pakistani Student Association is a cultural club, that welcomes students of Pakistani origin whether born internationally or nationally! We host events, game nights and social to connect people and create life long memories, friendships and community!",
-    "iconUrl": "https://scontent-iad3-2.cdninstagram.com/v/t51.2885-19/483246872_1543349649634439_1756524380194270975_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby40NjEuYzIifQ&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_cat=111&_nc_oc=Q6cZ2gE5xO50MXx6_bnrTTIqnGIXVna4o48FpatYzhW-ZHGevv5YbfSFY_oTKT6J_vjNhTU&_nc_ohc=lOPHpvKf2i0Q7kNvwH31QmX&_nc_gid=dqZrijEEBuEa2sw8yDmymQ&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GBjDzRyHdKEXq3sFAP-uygiebWAYbkULAAAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQWFf-cRlicf6sSeAz3AlnZzWzz1wAb6xebCDGUrRUNZ5A&oe=6B2F6D4E&_nc_sid=10d13b",
-    "sources": [
-      "instagram_discovery",
       "someca"
     ]
   },
@@ -2138,19 +2300,6 @@
     "email": null,
     "iconUrl": "https://scontent-iad3-1.cdninstagram.com/v/t51.2885-19/126882298_138394817639612_7572414539600346914_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby41MTIuYzIifQ&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_cat=108&_nc_oc=Q6cZ2gGO_moAPQWGuN0LMZ58aS8LPukOSAwCQDatOSBXKyGQ-bGew3F6nEMvgio1HWqvQbc&_nc_ohc=SQmG4nz_Hr4Q7kNvwFAxQH6&_nc_gid=Rh9JSGPPq4QYRG0_ffY9Ig&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GPoRkAe8tPGN3n0AACK-4UTnnhZpbkULAAAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQV1riHgRtQcq5vUTj21N8w7G9I5X8-AzApkTFQSDoqRhg&oe=6B2F62F6&_nc_sid=10d13b",
     "sources": [
-      "instagram_discovery"
-    ]
-  },
-  {
-    "name": "Rocket Team @ UCSC",
-    "instagram": "ucscrocketry",
-    "category": "tech & science",
-    "email": null,
-    "description": "The UCSC Rocket Team is the leading aerospace organization for the University of California, Santa Cruz. We design and build high-powered rockets.",
-    "website": "https://ucscrocketry.org/",
-    "iconUrl": "https://scontent-iad3-1.cdninstagram.com/v/t51.82787-19/526981224_18313420102215577_3632280725583860116_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_cat=101&_nc_oc=Q6cZ2gEMUYTsEZZ3IJWXe7kLckFWICXuZSGERsA9s1KeFUdXEiBTAnH9a3mdbdK5P5xc0Fk&_nc_ohc=HWR8_pFX8P0Q7kNvwGn9LXa&_nc_gid=fgGWh3zquc_pjgIsIuXtjw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GGgYaR_Zp9Bj9Q9BAJSR7EQTdGgybmNDAQAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQVzYNi-tbn6n5R1Xb1qA860SmWkInTl2tpke0ffDYIr1A&oe=6B2F647F&_nc_sid=10d13b",
-    "sources": [
-      "baskin_engineering",
       "instagram_discovery"
     ]
   },
@@ -2356,15 +2505,27 @@
     "category": "media & arts",
     "email": "sluganime@ucsc.edu",
     "description": "The Slug Anime and Manga Association (SAMA) is UCSC’s anime club! Our goal is to create a warm, fun space for anybody with an interest in Japanese media. We also aim to promote artists creating inspired original works and host events quarterly where artists can showcase their work!",
-    "discord": "https://discord.gg/aTeeAAH",
+    "discord": "https://discord.gg/allstar",
     "discordGuildId": "710745950380884009",
-    "discordServerName": "Slug Anime & Manga Association",
+    "discordServerName": "All Star",
     "discordFollowable": true,
     "discordMemberCount": 2256,
     "discordOnlineCount": 340,
     "discordIconUrl": "https://cdn.discordapp.com/icons/173295944765407232/b57a49c2278ad4481756dfe01993bcfa.png?size=128",
     "sources": [
       "someca"
+    ]
+  },
+  {
+    "name": "Slug Book Club",
+    "instagram": "slugbookclub",
+    "category": "media & arts",
+    "email": "slugbookclub@gmail.com",
+    "description": "Slug Book Club brings together a community of undergraduate students at UCSC who are interested in reading and thoughtful discussion. Members are challenged to engage with a variety of different genres, themes, and authors in a fun and welcoming environment.",
+    "iconUrl": "https://scontent-iad6-1.cdninstagram.com/v/t51.82787-19/847338865_18098622824647080_6776890063499456396_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_cat=100&_nc_oc=Q6cZ2gHf8iqMNdBmG5_DsgK4CZHzkMVaMzKX0dC3nXB7BnDbh-pPynOWVjS9XcDwrIawpe8&_nc_ohc=KP9s7BKAjmAQ7kNvwH2x2mZ&_nc_gid=m4wKnGxjRbluAWPv8Fsylg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GHFdgTKoCWMAmkxAAIxvwnSbWQxebmNDAQAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQXGImjM6cJuB4tX_eHhv_Uzx9Je99nLgJPbKetT0N0KvA&oe=6B2F50F8&_nc_sid=10d13b",
+    "sources": [
+      "someca",
+      "instagram_discovery"
     ]
   },
   {
@@ -2395,7 +2556,7 @@
     ]
   },
   {
-    "name": "Slug Gaming | UCSC Esports Club",
+    "name": "Slug Gaming",
     "instagram": "sluggamingucsc",
     "category": "gaming",
     "email": "ucscesportsclub@gmail.com",
@@ -2437,7 +2598,7 @@
     ]
   },
   {
-    "name": "Slug Rhythm Gaming Enthusiasts",
+    "name": "Slug Rhythm Game Enthusiasts",
     "instagram": "ucscsrge",
     "category": "gaming",
     "email": "srgeucsc@gmail.com",
@@ -2498,7 +2659,7 @@
     "discordOnlineCount": 327,
     "discordIconUrl": "https://cdn.discordapp.com/icons/400052082373165076/1ca91127ca4332c34bbd65df63476db2.png?size=128",
     "website": "https://slugbotics.com/",
-    "iconUrl": "https://scontent-iad6-1.cdninstagram.com/v/t51.82787-19/559589383_18307785154218525_3641409986096922552_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby41MTIuYzIifQ&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_cat=109&_nc_oc=Q6cZ2gF1X-nsF0aLavxiNL3MKNbeldFpbK5oILBjCGgshWgR_Z7n_mNeYR55zYA4THQdLb4&_nc_ohc=ZPaJfERo9ZEQ7kNvwFEkq7v&_nc_gid=rHWHecCcrfnXNVabnh8_uQ&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GAeoWiEdyr1m1QpBALj-3d4W44gybmNDAQAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQWTq7N5EFwTOlcg8xpCRZL7LWNHkMp0WoLp1WQwWYSrrA&oe=6B2F6293&_nc_sid=10d13b",
+    "iconUrl": "https://undergrad.engineering.ucsc.edu/files/2024/03/orgs-slugbotics-862259b4fe70fa8f.jpg",
     "sources": [
       "baskin_engineering",
       "instagram_discovery"
@@ -2576,7 +2737,7 @@
     "discordOnlineCount": 26,
     "discordIconUrl": "https://cdn.discordapp.com/icons/713234185204138065/f0c9f72498d708e3ee1f6234c0b49e6f.png?size=128",
     "website": "https://slugsatclub.engineering.ucsc.edu/",
-    "iconUrl": "https://scontent-iad6-1.cdninstagram.com/v/t51.2885-19/120302169_3289092274519190_1791706614254865381_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby42MDUuYzIifQ&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_cat=102&_nc_oc=Q6cZ2gGg7lJsYdA6SOp2otCjiN--q9fNyNVKyLiE5TL4H88ur9pOYU_KU2OrPzzZrbmpHRs&_nc_ohc=akH8kuL-RUsQ7kNvwGfiqvP&_nc_gid=06OmVqvERAfii1qlTo7H-A&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GFmqKweW-Kd4aa8LAOULYTysa90YbkULAAAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQXqKcUHYZCs2F7inO1HoOz2ASbhANqgrNK5Zx34mzdEGQ&oe=6B2F3F2F&_nc_sid=10d13b",
+    "iconUrl": "https://undergrad.engineering.ucsc.edu/files/2024/03/orgs-slug-sat-ea94040b20f6297f.jpg",
     "sources": [
       "baskin_engineering",
       "instagram_discovery"
@@ -2606,6 +2767,18 @@
     "email": null,
     "iconUrl": "https://scontent-iad3-2.cdninstagram.com/v/t51.82787-19/641750077_18054587555480711_6710277571796312701_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_cat=111&_nc_oc=Q6cZ2gGO_moAPQWGuN0LMZ58aS8LPukOSAwCQDatOSBXKyGQ-bGew3F6nEMvgio1HWqvQbc&_nc_ohc=kA6Z4Ca7RiAQ7kNvwGEf42Q&_nc_gid=Rh9JSGPPq4QYRG0_ffY9Ig&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GD1UQCaHhM89jSRAAH2iMCPmsR9dbmNDAQAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQX9A_MeQBEdIl4bcmHtQL6ICzYlIhnapkdemq9Wjt6B1w&oe=6B2F5FAA&_nc_sid=10d13b",
     "sources": [
+      "instagram_discovery"
+    ]
+  },
+  {
+    "name": "Society for the Advancement of Chicanos and Native Americans in Science (SACNAS)",
+    "instagram": "ucsc.sacnas",
+    "category": "tech & science",
+    "email": null,
+    "description": "Society for the Advancement of Chicanos and Native Americans in Science (SACNAS) — Baskin Engineering student organization at UC Santa Cruz.",
+    "iconUrl": "https://undergrad.engineering.ucsc.edu/files/2024/03/orgs-sacnas-40e6672755a81374.jpg",
+    "sources": [
+      "baskin_engineering",
       "instagram_discovery"
     ]
   },
@@ -2687,18 +2860,6 @@
     "iconUrl": "https://undergrad.engineering.ucsc.edu/files/2024/03/orgs-sweslugs-879e2785a2453324.jpg",
     "sources": [
       "baskin_engineering"
-    ]
-  },
-  {
-    "name": "SOL Council",
-    "instagram": "solatucsc",
-    "category": "service & advocacy",
-    "email": "solcouncilucsantacruz@gmail.com",
-    "description": "Empowering students through organizing & civic engagement Advocacy • Education • Student Voice",
-    "iconUrl": "https://scontent-iad3-1.cdninstagram.com/v/t51.82787-19/814400282_18102436625082416_8092916463474839131_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby45NzguYzIifQ&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_cat=108&_nc_oc=Q6cZ2gELjCsPLQwEnNjf6p3A94o0NRqsjCW82P4hWqrf3Lz-YQbT6cypk2Dc0_lEGhIYYnw&_nc_ohc=HyxfIV1ZFp4Q7kNvwHeH-0w&_nc_gid=eC6P70icxn4Uj7k6y8PVSQ&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GBrDijAwaJv4EVBAAFsOVDql0E9wbmNDAQAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQXYG7YBEMEZ5dUaT0k6zHlw6zi5lhrLr-LD5ye3Vg2uSg&oe=6B2F4B4F&_nc_sid=10d13b",
-    "sources": [
-      "someca",
-      "instagram_discovery"
     ]
   },
   {
@@ -2847,6 +3008,18 @@
     ]
   },
   {
+    "name": "Student Organization Leadership (SOL) Council",
+    "instagram": "solatucsc",
+    "category": "service & advocacy",
+    "email": "solcouncilucsantacruz@gmail.com",
+    "description": "Empowering students through organizing & civic engagement Advocacy • Education • Student Voice",
+    "iconUrl": "https://scontent-iad3-1.cdninstagram.com/v/t51.82787-19/814400282_18102436625082416_8092916463474839131_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby45NzguYzIifQ&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_cat=108&_nc_oc=Q6cZ2gELjCsPLQwEnNjf6p3A94o0NRqsjCW82P4hWqrf3Lz-YQbT6cypk2Dc0_lEGhIYYnw&_nc_ohc=HyxfIV1ZFp4Q7kNvwHeH-0w&_nc_gid=eC6P70icxn4Uj7k6y8PVSQ&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GBrDijAwaJv4EVBAAFsOVDql0E9wbmNDAQAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQXYG7YBEMEZ5dUaT0k6zHlw6zi5lhrLr-LD5ye3Vg2uSg&oe=6B2F4B4F&_nc_sid=10d13b",
+    "sources": [
+      "someca",
+      "instagram_discovery"
+    ]
+  },
+  {
     "name": "Student Run Camp Club",
     "instagram": "ucsc_camping_society",
     "category": "community",
@@ -2973,6 +3146,18 @@
     ]
   },
   {
+    "name": "Thai Student Association (Thaisa)",
+    "instagram": "tlsa.ucsc",
+    "category": "cultural",
+    "email": "ucscthaisa@gmail.com",
+    "description": "TLSA exists to promote Thai & Lao culture and traditions among all students at UCSC and the greater Thai & Lao community",
+    "iconUrl": "https://scontent-iad6-1.cdninstagram.com/v/t51.82787-19/552196299_17992219949839262_2447535328309200685_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_cat=102&_nc_oc=Q6cZ2gFQjSS9ust9RBiLRrGjwhg-tjcM_RlRktNGgyc53NwKVXCav9UjnE5xYLv_v7cVkDg&_nc_ohc=k6kYQtt9y_oQ7kNvwFQXp9v&_nc_gid=0NyLnmBOn3vq5wRbbvslsA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GMvY6SCes9Qm1Os-AC3HFttpZPchbmNDAQAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQXanIWpgD3DKsK5Xyr6PJ9y4bD8ZAeNvX6_3pKLwLaN0Q&oe=6B2F4DBE&_nc_sid=10d13b",
+    "sources": [
+      "instagram_discovery",
+      "someca"
+    ]
+  },
+  {
     "name": "The Advocacy Collective",
     "instagram": "tac_ucsc",
     "category": "service & advocacy",
@@ -3020,6 +3205,18 @@
     ]
   },
   {
+    "name": "The Historical Society at UC Santa Cruz",
+    "instagram": "historicalsociety_ucsc",
+    "category": "pre-professional",
+    "email": "ucschistoricalsociety@gmail.com",
+    "description": "The Historical Society at UCSC is a place for students interested in history to come together socially and academically. All majors welcome.",
+    "iconUrl": "https://scontent-iad6-1.cdninstagram.com/v/t51.82787-19/567932972_17849109507579789_243486878593212600_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4zMzYuYzIifQ&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_cat=109&_nc_oc=Q6cZ2gGO_moAPQWGuN0LMZ58aS8LPukOSAwCQDatOSBXKyGQ-bGew3F6nEMvgio1HWqvQbc&_nc_ohc=RfdzWqcWLF8Q7kNvwGANqY8&_nc_gid=Rh9JSGPPq4QYRG0_ffY9Ig&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GCz42SGNn8Gnq2k-ALhgBKoGCmEDbmNDAQAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQXLOaeC-mvDmSm9UhruoTYshfC6kLd8TzDZOyUYV5yrjA&oe=6B2F4669&_nc_sid=10d13b",
+    "sources": [
+      "someca",
+      "instagram_discovery"
+    ]
+  },
+  {
     "name": "The Slug Collective",
     "instagram": "slugcollective",
     "category": "media & arts",
@@ -3036,6 +3233,18 @@
     "email": "sccucsc@gmail.com",
     "description": "The Society of Cosmetic Chemists explores the chemistry behind beauty and personal care products. Members join hands-on formulation labs, hear from industry professionals, and connect through social events like beach days and picnics.",
     "sources": [
+      "someca"
+    ]
+  },
+  {
+    "name": "The Student Chapter of the Association for Women in Mathematics: Applied Math",
+    "instagram": "awm.am.ucsc",
+    "category": "tech & science",
+    "email": "awmappliedmath@gmail.com",
+    "description": "The AWM believes that all people with an interest in mathematics should be supported and encouraged to participate in the profession.",
+    "iconUrl": "https://scontent-iad6-1.cdninstagram.com/v/t51.82787-19/619595546_17847662910634627_238024448314100356_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_cat=107&_nc_oc=Q6cZ2gFQjSS9ust9RBiLRrGjwhg-tjcM_RlRktNGgyc53NwKVXCav9UjnE5xYLv_v7cVkDg&_nc_ohc=lzRJq1S-AIcQ7kNvwFV1iAy&_nc_gid=0NyLnmBOn3vq5wRbbvslsA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GBpH7iSD_tvXWmg-AITKnoH5oU0DbmNDAQAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQVEv_HEfp7Kz3FUKTyf8YGnbcZmKE3MnpqRebMSnOFK-w&oe=6B2F42F8&_nc_sid=10d13b",
+    "sources": [
+      "instagram_discovery",
       "someca"
     ]
   },
@@ -3066,7 +3275,7 @@
     ]
   },
   {
-    "name": "Trans Student Union of UCSC",
+    "name": "Transgender Student Union",
     "instagram": "tsu.ucsc",
     "category": "service & advocacy",
     "email": "tsu.ucsc@gmail.com",
@@ -3122,18 +3331,6 @@
     ]
   },
   {
-    "name": "UC Santa Cruz Historical Society",
-    "instagram": "historicalsociety_ucsc",
-    "category": "pre-professional",
-    "email": "ucschistoricalsociety@gmail.com",
-    "description": "The Historical Society at UCSC is a place for students interested in history to come together socially and academically. All majors welcome.",
-    "iconUrl": "https://scontent-iad6-1.cdninstagram.com/v/t51.82787-19/567932972_17849109507579789_243486878593212600_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4zMzYuYzIifQ&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_cat=109&_nc_oc=Q6cZ2gGO_moAPQWGuN0LMZ58aS8LPukOSAwCQDatOSBXKyGQ-bGew3F6nEMvgio1HWqvQbc&_nc_ohc=RfdzWqcWLF8Q7kNvwGANqY8&_nc_gid=Rh9JSGPPq4QYRG0_ffY9Ig&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GCz42SGNn8Gnq2k-ALhgBKoGCmEDbmNDAQAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQXLOaeC-mvDmSm9UhruoTYshfC6kLd8TzDZOyUYV5yrjA&oe=6B2F4669&_nc_sid=10d13b",
-    "sources": [
-      "someca",
-      "instagram_discovery"
-    ]
-  },
-  {
     "name": "UC Santa Cruz ROTC Association",
     "instagram": "ucsc.rotc",
     "category": "service & advocacy",
@@ -3165,7 +3362,7 @@
     "discordFollowable": false,
     "discordOnlineCount": 0,
     "website": "https://amateurradioclub.engineering.ucsc.edu/",
-    "iconUrl": "https://scontent-iad6-1.cdninstagram.com/v/t51.82787-19/657601921_18067358180370398_1528974441137146126_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_cat=102&_nc_oc=Q6cZ2gHf8iqMNdBmG5_DsgK4CZHzkMVaMzKX0dC3nXB7BnDbh-pPynOWVjS9XcDwrIawpe8&_nc_ohc=E61LrEXAZOwQ7kNvwG-58HS&_nc_gid=m4wKnGxjRbluAWPv8Fsylg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GIE1Mife516iKjBAAA6JoUInAjgVbmNDAQAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQVHUiG8alTlNoogBdF1VXmWh7n4yKzEQQS3O4Y_OEeYOA&oe=6B2F4309&_nc_sid=10d13b",
+    "iconUrl": "https://undergrad.engineering.ucsc.edu/files/2024/08/Amateur-Radio-Club-group-photo.jpeg",
     "sources": [
       "instagram_discovery",
       "baskin_engineering"
@@ -3188,25 +3385,6 @@
     "email": null,
     "iconUrl": "https://scontent-iad3-2.cdninstagram.com/v/t51.2885-19/136688247_1010067692850521_108497785766737907_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_cat=105&_nc_oc=Q6cZ2gFQjSS9ust9RBiLRrGjwhg-tjcM_RlRktNGgyc53NwKVXCav9UjnE5xYLv_v7cVkDg&_nc_ohc=A89uphSXGTIQ7kNvwH3jX5R&_nc_gid=0NyLnmBOn3vq5wRbbvslsA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GHeyJQhZDQi2ppYDAPP3ikspdoEBbkULAAAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQWEm8VdVupYC06gW-h5L5U65nBkFyDmvKxbEjNZAQXSMA&oe=6B2F5031&_nc_sid=10d13b",
     "sources": [
-      "instagram_discovery"
-    ]
-  },
-  {
-    "name": "UCSC Aspiring PA Association",
-    "instagram": "ucsc_apaa",
-    "category": "pre-professional",
-    "email": "ucsc.apaa@gmail.com",
-    "description": "Committed to educating pre-PA students about their future health profession by organizing activities and providing mentorship support.",
-    "discord": "https://discord.gg/mz72Fdgn9f",
-    "discordGuildId": "765778907210448896",
-    "discordServerName": "Aspiring Physician Assistant Association",
-    "discordFollowable": false,
-    "discordMemberCount": 216,
-    "discordOnlineCount": 3,
-    "discordIconUrl": "https://cdn.discordapp.com/icons/765778907210448896/bf2f76d04a1f17c631cee5372e194f82.png?size=128",
-    "iconUrl": "https://scontent-iad3-2.cdninstagram.com/v/t51.2885-19/122715442_3635496619805249_7555055632297445214_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby43MzYuYzIifQ&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_cat=105&_nc_oc=Q6cZ2gFQjSS9ust9RBiLRrGjwhg-tjcM_RlRktNGgyc53NwKVXCav9UjnE5xYLv_v7cVkDg&_nc_ohc=2U_zkpCQv5UQ7kNvwFqIKxM&_nc_gid=0NyLnmBOn3vq5wRbbvslsA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GDJ9UAdBCpsEd_oMAF5HZ7UR89hobkULAAAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQXzUjrtGFyUwBhsCqQz3Ls0T12vXCaU5uXw_7j4ABTkVA&oe=6B2F69D9&_nc_sid=10d13b",
-    "sources": [
-      "someca",
       "instagram_discovery"
     ]
   },
@@ -3321,18 +3499,6 @@
     ]
   },
   {
-    "name": "UCSC Black Student Union",
-    "instagram": "ucscbsu",
-    "category": "cultural",
-    "email": "bsu.slugs@gmail.com",
-    "description": "The Black Student Union (BSU) serves as a unifying body for all Black organizations on campus, as well as the Black student body. The BSU also welcomes all individuals who are committed to advancing, supporting, and meaningfully engaging with issues affecting the Black community.",
-    "iconUrl": "https://scontent-iad3-2.cdninstagram.com/v/t51.2885-19/381731115_661350349298105_8881948663189997938_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby43MzMuZXhwZXJpbWVudGFsIn0&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_cat=105&_nc_oc=Q6cZ2gEjzrbhgTwJX8aJ-5r66VeRxw-PV8q8gKbss331MuU35S6A1PNoHFiv86Tl2YxD3PQ&_nc_ohc=Irrw0XbX0HgQ7kNvwEioAzz&_nc_gid=s6gT_ExCL8vGW_hLDMrqxg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GCvBwBa5WaSgflkCAHIJsiZABUN7bkULAAAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQXbocH7dBMBXU4izF76MQQ0tNvGdN6U8bHZnmRMfj2w9A&oe=6B2F54C3&_nc_sid=10d13b",
-    "sources": [
-      "someca",
-      "instagram_discovery"
-    ]
-  },
-  {
     "name": "UCSC Blueprint",
     "instagram": "ucscblueprint",
     "category": "tech & science",
@@ -3345,7 +3511,7 @@
     "discordMemberCount": 357,
     "discordOnlineCount": 0,
     "website": "https://ucscblueprint.org/",
-    "iconUrl": "https://scontent-iad3-1.cdninstagram.com/v/t51.2885-19/461434769_1074502760738521_705105743259218241_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4zMDAuYzIifQ&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_cat=101&_nc_oc=Q6cZ2gHaWPKl0RF4gmuC56wPy_EuhPK9grMK8wr6VFnoA1LiBKKZFi4L7ZzoFsxtRyECYTU&_nc_ohc=8QtbIOoR-EQQ7kNvwEIujzB&_nc_gid=bSO_tjCj5YmFQ4_9DjaHkQ&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GJHvgBvZLl0rQdEDAEGxDQzwCckJbkULAAAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQV2apNOWh3S1pT2DA4cAwrH26KPysQjuA4w_UAY1opMQQ&oe=6B2F6395&_nc_sid=10d13b",
+    "iconUrl": "https://undergrad.engineering.ucsc.edu/files/2024/12/10-29-24-Giving-Day-Blueprint-Club-CL-015-1.jpg",
     "sources": [
       "baskin_engineering",
       "instagram_discovery"
@@ -3373,25 +3539,6 @@
     "discordOnlineCount": 0,
     "iconUrl": "https://scontent-iad3-1.cdninstagram.com/v/t51.2885-19/461107162_1285093412852050_5539568102966061455_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby44NTkuYzIifQ&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_cat=110&_nc_oc=Q6cZ2gHf8iqMNdBmG5_DsgK4CZHzkMVaMzKX0dC3nXB7BnDbh-pPynOWVjS9XcDwrIawpe8&_nc_ohc=1M9cdkDHMZkQ7kNvwGhV1RA&_nc_gid=m4wKnGxjRbluAWPv8Fsylg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GNrvextSUWAgyZAEAI9pYPrWf_BMbkULAAAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQXxgJktLQjAXEdvc2Rj7c3TZw3YN6BEgCXpbFfWv1w7kg&oe=6B2F6555&_nc_sid=10d13b",
     "sources": [
-      "instagram_discovery"
-    ]
-  },
-  {
-    "name": "UCSC Chinese Student Association",
-    "instagram": "csa_ucsc",
-    "category": "cultural",
-    "email": "csaofucsc@gmail.com",
-    "description": "The Chinese Student Association is a student organization and resource devoted to promoting unity and empowerment among UCSC students through education and recognition of Asian and Asian American culture, emphasizing Chinese and Chinese Americans.",
-    "discord": "https://discord.gg/qtp8XFXgHa",
-    "discordGuildId": "692971099847262208",
-    "discordServerName": "CSA of UCSC",
-    "discordFollowable": true,
-    "discordMemberCount": 941,
-    "discordOnlineCount": 59,
-    "discordIconUrl": "https://cdn.discordapp.com/icons/692971099847262208/fb775fbaabf803760a2954376f94422e.png?size=128",
-    "iconUrl": "https://scontent-iad3-2.cdninstagram.com/v/t51.2885-19/461614487_517686524344715_677372816771561819_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_cat=111&_nc_oc=Q6cZ2gFQjSS9ust9RBiLRrGjwhg-tjcM_RlRktNGgyc53NwKVXCav9UjnE5xYLv_v7cVkDg&_nc_ohc=jZpd7BvZ2REQ7kNvwHpGSbT&_nc_gid=0NyLnmBOn3vq5wRbbvslsA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GJetgxuLeWNJ1dYBAFu5LOz8gmYJbkULAAAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQU3dk__ulR6Wj0HFCIuaKwwIYCeCkmkfTRFBWm3oxECtw&oe=6B2F5B74&_nc_sid=10d13b",
-    "sources": [
-      "someca",
       "instagram_discovery"
     ]
   },
@@ -3439,7 +3586,7 @@
     ]
   },
   {
-    "name": "UCSC Computer Networking Student Association",
+    "name": "UCSC Computer Networking Student Association (CNSA)",
     "instagram": "ucsc.cnsa",
     "category": "tech & science",
     "email": null,
@@ -3452,29 +3599,10 @@
     "discordOnlineCount": 104,
     "discordIconUrl": "https://cdn.discordapp.com/icons/1134607285499465789/7d788784dbb2ee684401e6e682c785a7.png?size=128",
     "website": "https://cnsaclub.engineering.ucsc.edu/",
-    "iconUrl": "https://scontent-iad3-1.cdninstagram.com/v/t51.2885-19/472768591_623097020154556_929549496408240817_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby45MTQuYzIifQ&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_cat=104&_nc_oc=Q6cZ2gFQjSS9ust9RBiLRrGjwhg-tjcM_RlRktNGgyc53NwKVXCav9UjnE5xYLv_v7cVkDg&_nc_ohc=SIpHHHt-NKIQ7kNvwEshBWB&_nc_gid=0NyLnmBOn3vq5wRbbvslsA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GE-gLRy8AowUtDYCALFyjo5XbOYMbkULAAAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQXOSkYBZCrZr5L_594bPwojDK83_86UN1VxfA1YnvdmIQ&oe=6B2F6B79&_nc_sid=10d13b",
+    "iconUrl": "https://undergrad.engineering.ucsc.edu/files/2024/03/orgs-cnsa-5c70022f3ff101da.jpg",
     "sources": [
       "baskin_engineering",
       "instagram_discovery"
-    ]
-  },
-  {
-    "name": "UCSC Cosplay Club",
-    "instagram": "cosplayclubucsc",
-    "category": "media & arts",
-    "email": "cosplayclubucsc@gmail.com",
-    "description": "The Cosplay Club is dedicated to providing community, support, and resources for students interested in all forms of cosplay! We aim to provide members with a safe space to begin the hobby without judgement and a way to meet other cosplayers through the club!",
-    "discord": "https://discord.gg/gCEYape423",
-    "discordGuildId": "1302471380754763797",
-    "discordServerName": "UCSC Cosplayers",
-    "discordFollowable": true,
-    "discordMemberCount": 395,
-    "discordOnlineCount": 55,
-    "discordIconUrl": "https://cdn.discordapp.com/icons/1302471380754763797/3b98ef19436376043e36623fa2e9088f.png?size=128",
-    "iconUrl": "https://scontent-iad3-2.cdninstagram.com/v/t51.2885-19/472733867_975712094421269_2584838070520844917_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby41MTIuYzIifQ&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_cat=105&_nc_oc=Q6cZ2gHf8iqMNdBmG5_DsgK4CZHzkMVaMzKX0dC3nXB7BnDbh-pPynOWVjS9XcDwrIawpe8&_nc_ohc=uGbxRuPdfXMQ7kNvwFpZwV0&_nc_gid=m4wKnGxjRbluAWPv8Fsylg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GKtYLRwVgcqsZ3cDAHUSTbOHMN8jbkULAAAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQXkumdEXbBzjHb8XRy49Zj89mizbPVhaKBhHFjG_B5-JA&oe=6B2F42EE&_nc_sid=10d13b",
-    "sources": [
-      "instagram_discovery",
-      "someca"
     ]
   },
   {
@@ -3636,18 +3764,6 @@
     ]
   },
   {
-    "name": "UCSC Greek Club",
-    "instagram": "greek_slugs",
-    "category": "cultural",
-    "email": "santacruzgreekclub@gmail.com",
-    "description": "We want to bring students together and share Greek culture and identity, creating a community that can grow and flourish. We hope to create a group of students who can relate to one another and celebrate their heritage.",
-    "iconUrl": "https://scontent-iad3-1.cdninstagram.com/v/t51.82787-19/588873814_17842351785633484_2445757832586635063_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby40MDguYzIifQ&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_cat=104&_nc_oc=Q6cZ2gHf8iqMNdBmG5_DsgK4CZHzkMVaMzKX0dC3nXB7BnDbh-pPynOWVjS9XcDwrIawpe8&_nc_ohc=QHm-fJqAZK0Q7kNvwEV9Rn8&_nc_gid=m4wKnGxjRbluAWPv8Fsylg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GFaAGSPM5iNAhmM-ADen9GHKE-EhbmNDAQAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQW6SjvnTuGHz7mtjgocap5dxcdswi4xOpkdGWqqKWjk5A&oe=6B2F557F&_nc_sid=10d13b",
-    "sources": [
-      "instagram_discovery",
-      "someca"
-    ]
-  },
-  {
     "name": "UCSC Hindu Student Association",
     "instagram": "ucschsa",
     "category": "cultural",
@@ -3667,18 +3783,6 @@
     "iconUrl": "https://storage.googleapis.com/dse_reccenter2_ucsc_public/image/H2/H22RoGQGcGaaklT3yoECphvx5TKOYjM0uTn97Hj9.jpg",
     "sources": [
       "sport_clubs"
-    ]
-  },
-  {
-    "name": "UCSC Inter-Greek Council",
-    "instagram": "ucscigc",
-    "category": "greek",
-    "email": "igc@ucsc.edu",
-    "description": "A governing council that is typically comprised of five elected official officers and at least one representative from each of our Greek letter Organizations.",
-    "iconUrl": "https://scontent-iad6-1.cdninstagram.com/v/t51.2885-19/23164005_568769260122258_2056468875771379712_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby45NjAuYzIifQ&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_cat=106&_nc_oc=Q6cZ2gELjCsPLQwEnNjf6p3A94o0NRqsjCW82P4hWqrf3Lz-YQbT6cypk2Dc0_lEGhIYYnw&_nc_ohc=zB-EI1pMUSAQ7kNvwE4h7OC&_nc_gid=eC6P70icxn4Uj7k6y8PVSQ&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GGV0YQGScLXpSgUCAAAAAACMC4ocbkULAAAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQWS-PwZzjHE9DYEpDEs5tnkDiMOGAElNKWTHrfjsjocjA&oe=6B2F3DB7&_nc_sid=10d13b",
-    "sources": [
-      "someca",
-      "instagram_discovery"
     ]
   },
   {
@@ -3711,18 +3815,6 @@
     "email": null,
     "iconUrl": "https://scontent-iad3-1.cdninstagram.com/v/t51.2885-19/369908598_307502535590236_7969500946878714883_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby43ODguYzIifQ&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_cat=104&_nc_oc=Q6cZ2gHf8iqMNdBmG5_DsgK4CZHzkMVaMzKX0dC3nXB7BnDbh-pPynOWVjS9XcDwrIawpe8&_nc_ohc=On60itk4A0UQ7kNvwHrMsZ1&_nc_gid=m4wKnGxjRbluAWPv8Fsylg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GHZbDBZcwWYDrBcBAANU2A-jWplubkULAAAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQX4ocedyYMQC8BjlQG_iq2Y4bdQi8LFR3fQ0ygECP7t7Q&oe=6B2F3C4D&_nc_sid=10d13b",
     "sources": [
-      "instagram_discovery"
-    ]
-  },
-  {
-    "name": "UCSC Khmer Student Association",
-    "instagram": "ksa_ucsc",
-    "category": "cultural",
-    "email": "khmer.ucsc@gmail.com",
-    "description": "The Khmer Student Association aims to foster an empathetic, conscious, and welcoming community for members and Khmer students. We aim to promote academic success, cultural, awareness, and social engagement.",
-    "iconUrl": "https://scontent-iad6-1.cdninstagram.com/v/t51.2885-19/460554499_1250760266061103_1238964366393484286_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby42NTEuYzIifQ&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_cat=107&_nc_oc=Q6cZ2gFQjSS9ust9RBiLRrGjwhg-tjcM_RlRktNGgyc53NwKVXCav9UjnE5xYLv_v7cVkDg&_nc_ohc=AWCXuV44QWcQ7kNvwGMCwA6&_nc_gid=0NyLnmBOn3vq5wRbbvslsA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GAOBcxsvlVtRj3EEAP4jQOSGrzERbkULAAAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQXIUD_jX_QwAZK15q3EkmEySF3A9xL8jorYl1QgFRMdMQ&oe=6B2F3C38&_nc_sid=10d13b",
-    "sources": [
-      "someca",
       "instagram_discovery"
     ]
   },
@@ -3868,36 +3960,6 @@
     ]
   },
   {
-    "name": "UCSC Neuroscience Club",
-    "instagram": "ucsc.neuroclub",
-    "category": "tech & science",
-    "email": "ucscneuroscienceclub@gmail.com",
-    "description": "An educational club motivated to foster an environment of like-minded individuals interested in the field of neuroscience, healthcare, and research. We continue to serve as an established community capable of supporting and inspiring students.",
-    "discord": "https://discord.gg/GFV5bn69gd",
-    "discordGuildId": "1166886826078912602",
-    "discordServerName": "UCSC Undergraduate Neuroscience Club",
-    "discordFollowable": false,
-    "discordMemberCount": 200,
-    "discordOnlineCount": 22,
-    "iconUrl": "https://scontent-iad3-1.cdninstagram.com/v/t51.2885-19/347452995_647855133824632_2563642947634613445_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_cat=104&_nc_oc=Q6cZ2gHf8iqMNdBmG5_DsgK4CZHzkMVaMzKX0dC3nXB7BnDbh-pPynOWVjS9XcDwrIawpe8&_nc_ohc=Gd9sBkvPr8YQ7kNvwH4Ua1n&_nc_gid=m4wKnGxjRbluAWPv8Fsylg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GEO2tRR4Fh6HOE0CAMVMspit45MjbkULAAAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQXKXJEZDMsOjjCNhUwtRTdcgCm58POUju_CeDasLwIYhg&oe=6B2F49B1&_nc_sid=10d13b",
-    "sources": [
-      "someca",
-      "instagram_discovery"
-    ]
-  },
-  {
-    "name": "UCSC PANHELLENIC ASSOCIATION",
-    "instagram": "ucscpanhellenic",
-    "category": "greek",
-    "email": "collegepanhellenic@gmail.com",
-    "description": "Council composed of members from each of the three Panhellenic sororities on campus that oversee each organization",
-    "iconUrl": "https://scontent-iad3-1.cdninstagram.com/v/t51.82787-19/892218395_18650919148049492_3810720045873669889_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby45MTAuYzIifQ&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_cat=108&_nc_oc=Q6cZ2gFQjSS9ust9RBiLRrGjwhg-tjcM_RlRktNGgyc53NwKVXCav9UjnE5xYLv_v7cVkDg&_nc_ohc=_zf4dQ8QV5wQ7kNvwHCN4qT&_nc_gid=0NyLnmBOn3vq5wRbbvslsA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GBssLjVU1I2C6UJCAAGnwhCxZeI0bmNDAQAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQXAMXYAtDSM4ChcAWTBGM38HhG_vaI5_2bGr1aOK4KT1g&oe=6B2F4A0A&_nc_sid=10d13b",
-    "sources": [
-      "someca",
-      "instagram_discovery"
-    ]
-  },
-  {
     "name": "UCSC Pickleball Club",
     "instagram": "ucscpickleballclub",
     "category": "gaming",
@@ -3918,37 +3980,6 @@
     ]
   },
   {
-    "name": "UCSC Pokemon Club",
-    "instagram": "pokemonclubatucsc",
-    "category": "gaming",
-    "email": "ucscpokemonclub@gmail.com",
-    "description": "A club about all things Pokémon. Whether its the video games or the Trading Card Game there is something here for everyone who enjoys Pokémon.",
-    "discord": "https://discord.gg/p4GRMVDpSB",
-    "discordGuildId": "1477908472325734520",
-    "discordServerName": "Pokémon Club at UCSC",
-    "discordFollowable": false,
-    "discordMemberCount": 190,
-    "discordOnlineCount": 37,
-    "discordIconUrl": "https://cdn.discordapp.com/icons/1477908472325734520/23c78ab44efb1ecd1521df8224653091.png?size=128",
-    "iconUrl": "https://scontent-iad3-2.cdninstagram.com/v/t51.82787-19/767389982_18171756142417907_4126019614333424033_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4zNTQuYzIifQ&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_cat=111&_nc_oc=Q6cZ2gHf8iqMNdBmG5_DsgK4CZHzkMVaMzKX0dC3nXB7BnDbh-pPynOWVjS9XcDwrIawpe8&_nc_ohc=zGNJyKYJjfEQ7kNvwEiYOv9&_nc_gid=m4wKnGxjRbluAWPv8Fsylg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GB5xvS3zV9CtHY9AAKFRo4j6kEI5bmNDAQAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQVVtLdalbF8vNkxmGDD52KY0ZUDTjlfxfXuJOm-a5XCPA&oe=6B2F6244&_nc_sid=10d13b",
-    "sources": [
-      "instagram_discovery",
-      "someca"
-    ]
-  },
-  {
-    "name": "UCSC Pre-Pharmacy Student Association",
-    "instagram": "ucsc_ppsa",
-    "category": "pre-professional",
-    "email": "idchoe@ucsc.edu",
-    "description": "The PPSA is dedicated to help prepare students for pharmacy school and help explore various career opportunities in pharmaceuticals. Students joining this organization will also gain a better insight and understanding of the pharmacy field.",
-    "iconUrl": "https://scontent-iad3-2.cdninstagram.com/v/t51.82787-19/917386589_17908663368374663_2140876379235029893_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_cat=111&_nc_oc=Q6cZ2gFQjSS9ust9RBiLRrGjwhg-tjcM_RlRktNGgyc53NwKVXCav9UjnE5xYLv_v7cVkDg&_nc_ohc=95DxeAVIvLoQ7kNvwEnhhW9&_nc_gid=0NyLnmBOn3vq5wRbbvslsA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GF01rjaHWXme1Z8-AIUTVFy567UdbmNDAQAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQVrpea9ZuvXfiLUCim_wpeXldgtmhFEefKle8_QjSd2Zg&oe=6B2F5883&_nc_sid=10d13b",
-    "sources": [
-      "instagram_discovery",
-      "someca"
-    ]
-  },
-  {
     "name": "UCSC Quidditch Team",
     "instagram": "ucscquidditch",
     "category": "gaming",
@@ -3959,24 +3990,25 @@
     ]
   },
   {
+    "name": "UCSC Rocket Team",
+    "instagram": "ucscrocketry",
+    "category": "tech & science",
+    "email": null,
+    "description": "The UCSC Rocket Team is the leading aerospace organization for the University of California, Santa Cruz. We design and build high-powered rockets.",
+    "website": "https://ucscrocketry.org/",
+    "iconUrl": "https://undergrad.engineering.ucsc.edu/files/2025/07/UCSC-Rocket-Team-1024x672.png",
+    "sources": [
+      "baskin_engineering",
+      "instagram_discovery"
+    ]
+  },
+  {
     "name": "UCSC Run Club",
     "instagram": "runclub.sc",
     "category": "gaming",
     "email": null,
     "iconUrl": "https://scontent-iad6-1.cdninstagram.com/v/t51.82787-19/554632491_17893568022339996_2075711468704508479_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmNhbmFyeSJ9&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_cat=100&_nc_oc=Q6cZ2gEWdY85ZAoQkPjLZqzh6qC4_FjNkMwP-QLsgrtZWo-5hgXPY3woaM3QiGWK2cT6FWw&_nc_ohc=Nz_XNcSD574Q7kNvwGNtDsi&_nc_gid=XYEaiZI47hyHt3GFhfBemw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GCsFDyGcYbz1GpI-AD8qVkyVaM4cbmNDAQAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQVDZ1Ij_rqFj2kDmNwzcRKqWU1JKJuO1QDEOsec55Um7g&oe=6B2F5713&_nc_sid=10d13b",
     "sources": [
-      "instagram_discovery"
-    ]
-  },
-  {
-    "name": "UCSC SACNAS",
-    "instagram": "ucsc.sacnas",
-    "category": "tech & science",
-    "email": null,
-    "description": "Society for the Advancement of Chicanos and Native Americans in Science (SACNAS) — Baskin Engineering student organization at UC Santa Cruz.",
-    "iconUrl": "https://scontent-iad3-2.cdninstagram.com/v/t51.82787-19/669867881_18114231352737323_6436286547948647695_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_cat=111&_nc_oc=Q6cZ2gFz_SxPxKXIP3ukwEY5cRERIyz5IfIw_k6vZ-CIxYvaYTWyDroB1_oaa4Ua9m4D9bw&_nc_ohc=2yP9s3Lf-BsQ7kNvwHABipm&_nc_gid=nwMIkWJwccx2k_zK9No4UQ&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GGlf7ScrviglzFpAAA_1GrODSFJZbmNDAQAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQVLtbhn_MEkraloe-kHeVz3aCjf84lto7ZRnIk-kb-Hyg&oe=6B2F4DCF&_nc_sid=10d13b",
-    "sources": [
-      "baskin_engineering",
       "instagram_discovery"
     ]
   },
@@ -4010,18 +4042,6 @@
     "email": null,
     "iconUrl": "https://scontent-iad3-1.cdninstagram.com/v/t51.82787-19/670805272_18081155036126164_7578014689278612955_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDA4LmMyIn0&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_cat=104&_nc_oc=Q6cZ2gFUwAq0Gvz67srVQBqEXC9aLbxAdgmITJVmf6rcGUKiCjAE4uj7qpohg3cb6-uekKc&_nc_ohc=AOjTSl_TXkEQ7kNvwEfB0WV&_nc_gid=jU7ckPISaoshjWlZPK_ppw&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GBit_yfUmw73tjxAANvVJLk1hCppbmNDAQAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQVxJNf_iFZLgPfOYIK1s_ugWOmXoN3-DJpCcIH_JRM39g&oe=6B2F4AF6&_nc_sid=10d13b",
     "sources": [
-      "instagram_discovery"
-    ]
-  },
-  {
-    "name": "ucsc slug book club",
-    "instagram": "slugbookclub",
-    "category": "media & arts",
-    "email": "slugbookclub@gmail.com",
-    "description": "Slug Book Club brings together a community of undergraduate students at UCSC who are interested in reading and thoughtful discussion. Members are challenged to engage with a variety of different genres, themes, and authors in a fun and welcoming environment.",
-    "iconUrl": "https://scontent-iad6-1.cdninstagram.com/v/t51.82787-19/847338865_18098622824647080_6776890063499456396_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_cat=100&_nc_oc=Q6cZ2gHf8iqMNdBmG5_DsgK4CZHzkMVaMzKX0dC3nXB7BnDbh-pPynOWVjS9XcDwrIawpe8&_nc_ohc=KP9s7BKAjmAQ7kNvwH2x2mZ&_nc_gid=m4wKnGxjRbluAWPv8Fsylg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GHFdgTKoCWMAmkxAAIxvwnSbWQxebmNDAQAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQXGImjM6cJuB4tX_eHhv_Uzx9Je99nLgJPbKetT0N0KvA&oe=6B2F50F8&_nc_sid=10d13b",
-    "sources": [
-      "someca",
       "instagram_discovery"
     ]
   },
@@ -4238,18 +4258,6 @@
     ]
   },
   {
-    "name": "UCSC Thai & Lao Student Association",
-    "instagram": "tlsa.ucsc",
-    "category": "cultural",
-    "email": "ucscthaisa@gmail.com",
-    "description": "TLSA exists to promote Thai & Lao culture and traditions among all students at UCSC and the greater Thai & Lao community",
-    "iconUrl": "https://scontent-iad6-1.cdninstagram.com/v/t51.82787-19/552196299_17992219949839262_2447535328309200685_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_cat=102&_nc_oc=Q6cZ2gFQjSS9ust9RBiLRrGjwhg-tjcM_RlRktNGgyc53NwKVXCav9UjnE5xYLv_v7cVkDg&_nc_ohc=k6kYQtt9y_oQ7kNvwFQXp9v&_nc_gid=0NyLnmBOn3vq5wRbbvslsA&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GMvY6SCes9Qm1Os-AC3HFttpZPchbmNDAQAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQXanIWpgD3DKsK5Xyr6PJ9y4bD8ZAeNvX6_3pKLwLaN0Q&oe=6B2F4DBE&_nc_sid=10d13b",
-    "sources": [
-      "instagram_discovery",
-      "someca"
-    ]
-  },
-  {
     "name": "UCSC Triathlon Club",
     "instagram": "ucsctriathlon",
     "category": "gaming",
@@ -4452,6 +4460,24 @@
     ]
   },
   {
+    "name": "Undergraduate Neuroscience Club",
+    "instagram": "ucsc.neuroclub",
+    "category": "tech & science",
+    "email": "ucscneuroscienceclub@gmail.com",
+    "description": "An educational club motivated to foster an environment of like-minded individuals interested in the field of neuroscience, healthcare, and research. We continue to serve as an established community capable of supporting and inspiring students.",
+    "discord": "https://discord.gg/GFV5bn69gd",
+    "discordGuildId": "1166886826078912602",
+    "discordServerName": "UCSC Undergraduate Neuroscience Club",
+    "discordFollowable": false,
+    "discordMemberCount": 200,
+    "discordOnlineCount": 22,
+    "iconUrl": "https://scontent-iad3-1.cdninstagram.com/v/t51.2885-19/347452995_647855133824632_2563642947634613445_n.jpg?stp=dst-webp_s240x240&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_cat=104&_nc_oc=Q6cZ2gHf8iqMNdBmG5_DsgK4CZHzkMVaMzKX0dC3nXB7BnDbh-pPynOWVjS9XcDwrIawpe8&_nc_ohc=Gd9sBkvPr8YQ7kNvwH4Ua1n&_nc_gid=m4wKnGxjRbluAWPv8Fsylg&edm=APs17CUBAAAA&ccb=7-5&ig_cache_key=GEO2tRR4Fh6HOE0CAMVMspit45MjbkULAAAB2402400w-ccb7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQXKXJEZDMsOjjCNhUwtRTdcgCm58POUju_CeDasLwIYhg&oe=6B2F49B1&_nc_sid=10d13b",
+    "sources": [
+      "someca",
+      "instagram_discovery"
+    ]
+  },
+  {
     "name": "Universities Allied for Essential Medicines at UCSC (UAEM at UCSC)",
     "instagram": "uaem_ucsc",
     "category": "pre-professional",
@@ -4528,7 +4554,7 @@
     ]
   },
   {
-    "name": "Women's Wellness Club UCSC",
+    "name": "Women's Wellness Club",
     "instagram": "wwc.ucsc",
     "category": "service & advocacy",
     "email": "wwc.ucsc@gmail.com",
