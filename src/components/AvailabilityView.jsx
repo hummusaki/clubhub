@@ -1537,10 +1537,10 @@ export default function AvailabilityView({
   const newPollButton = (
     <Button size="sm" variant={showNewPollForm ? 'outlined-neutral' : 'filled'}
       icon={showNewPollForm ? <X size={14} /> : <Plus size={14} />}
-      reserveLabels={['New poll', 'Close poll form']}
+      reserveLabels={['New poll', 'Close form']}
       aria-expanded={showNewPollForm} aria-controls="create-availability-poll"
       onClick={() => setShowNewPollForm(prev => !prev)}>
-      {showNewPollForm ? 'Close poll form' : 'New poll'}
+      {showNewPollForm ? 'Close form' : 'New poll'}
     </Button>
   )
 
@@ -1554,7 +1554,7 @@ export default function AvailabilityView({
       )}
 
       <div className="min-w-0 space-y-2">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-2 sm:justify-between">
           <SegmentedControl size="sm" ariaLabel="Poll status" value={pollFilter}
             options={[{ value: 'active', label: 'Active' }, { value: 'archived', label: 'Archived' }]}
             onChange={value => {
@@ -1779,7 +1779,7 @@ export default function AvailabilityView({
       >
         {/* LEFT: 7-Day Availability Schedule */}
         <Card className="section-pad select-none min-w-0" delay={1}>
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div className="mb-2 flex flex-wrap items-center justify-center gap-2 sm:justify-between">
             <div className="flex flex-wrap items-center gap-0.5">
               <IconButton size="sm" ariaLabel="Previous week" onClick={() => setWeekAnchorDate(prev => addDaysToYmd(prev, -7))}>
                 <ChevronLeft size={16} />
@@ -1796,7 +1796,7 @@ export default function AvailabilityView({
               </Button>
             )}
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-between">
             <SegmentedControl
               ariaLabel="Availability view"
               className="availability-mode max-w-full"
@@ -1810,7 +1810,7 @@ export default function AvailabilityView({
             />
 
             {gridMode === 'mine' && hasActivePoll && isAuthenticated && !isActivePollArchived && (
-              <ActionDisclosure label="Fill week" className="ml-auto" panelClassName="availability-fill-menu">
+              <ActionDisclosure label="Fill week" className="sm:ml-auto" panelClassName="availability-fill-menu">
                 {close => (
                   <>
                     <ActionItem onClick={() => {
@@ -1877,7 +1877,7 @@ export default function AvailabilityView({
 
           {/* ── MOBILE VIEW (< md): 7-Day Selector + Chronological Time Slots ── */}
           <div className="poll-day-grid space-y-2">
-            <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-between">
               <Select
                 aria-label="Availability day"
                 value={mobileDay}
@@ -1892,7 +1892,7 @@ export default function AvailabilityView({
                 })}
               />
               {gridMode === 'mine' && hasActivePoll && isAuthenticated && !isActivePollArchived && (
-                <div className="flex flex-wrap items-center gap-1">
+                <div className="flex flex-wrap items-center justify-center gap-1 sm:justify-start">
                   {mobileDayFreeCount < timeRows.length && (
                     <Button variant="text" size="sm" className="!px-2" onClick={() => handleToggleMobileDay(true)}>
                       Select all day

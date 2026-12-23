@@ -234,9 +234,6 @@ export default function ClubPage({
           {selectedNotice && <SearchDestination key={selectedNoticeId} heading={cleanText(selectedNotice.title)} onDismiss={onDismissNotice}>
             <p className="whitespace-pre-wrap break-words text-sm">{cleanMultilineText(selectedNotice.body || selectedNotice.summary || '')}</p>
           </SearchDestination>}
-          {club.joined && !inFlight && <ClubSubscriptions value={subscription} ready={subscriptionReady}
-            loadError={subscriptionLoadError} browserOnly={subscriptionBrowserOnly} onReload={onReloadSubscriptions}
-            onSave={(channel, mode) => onSaveSubscription(club.id, channel, mode)} />}
           {showEventForm && canPublishEvent && club.joined && <ClubEventModal clubId={club.id}
             onClose={() => setShowEventForm(false)} onPublished={onRefreshAnnouncements} />}
           <Card className="section-pad space-y-3">
@@ -288,6 +285,9 @@ export default function ClubPage({
             </Card>
           )}
 
+          {club.joined && !inFlight && <ClubSubscriptions value={subscription} ready={subscriptionReady}
+            loadError={subscriptionLoadError} browserOnly={subscriptionBrowserOnly} onReload={onReloadSubscriptions}
+            onSave={(channel, mode) => onSaveSubscription(club.id, channel, mode)} />}
           <Card className="section-pad space-y-3">
             <h2 className="font-display text-lg">Recent updates</h2>
             {recentPosts.length ? <ul className="divide-y divide-[var(--border)]">

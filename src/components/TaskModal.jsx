@@ -15,7 +15,8 @@ import {
 } from 'lucide-react'
 import { Avatar, ModalDialog, cleanText, Button, FilterChip } from './ui'
 import LeadershipShortcutBar, { resolveDeduplicatedTargets } from './LeadershipShortcutBar'
-import { DateInputField, TimePickerSelect } from './TimePickerSelect'
+import { TimePickerSelect } from './TimePickerSelect'
+import TaskDatePicker from './TaskDatePicker'
 import {
   getLocalYmd,
   addDaysYmd,
@@ -661,7 +662,7 @@ export default function TaskModal({
                 <label className="block text-[11px] font-semibold text-[var(--text-muted)] mb-1">
                   Date
                 </label>
-                <DateInputField
+                <TaskDatePicker
                   value={dueDate}
                   onChange={nextDate => applyDueDateAndTime(nextDate, dueTime)}
                   ariaLabel="Due date"

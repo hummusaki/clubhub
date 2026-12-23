@@ -37,7 +37,7 @@ export default function DashboardEditor({ sections, onSave, onClose }) {
       <Button variant="text" onClick={() => setDraft(DEFAULT_DASHBOARD_LAYOUT.sections)}>Restore default</Button>
       <div className="ml-auto flex gap-2">
         <Button variant="text-neutral" onClick={onClose}>Cancel</Button>
-        <Button onClick={() => onSave(normalizeDashboardLayout({ version: 1, sections: draft }))}>Save</Button>
+        <Button onClick={() => onSave(normalizeDashboardLayout({ ...DEFAULT_DASHBOARD_LAYOUT, sections: draft }))}>Save</Button>
       </div>
     </div>}>
       <div ref={controls} className="space-y-4">

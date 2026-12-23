@@ -493,6 +493,14 @@ export function resolveSchedulePostLink(item) {
     }
   }
 
+  if (/^https?:\/\/calendar\.google\.com(?:\/|$)/i.test(finalUrl)) {
+    return {
+      url: finalUrl,
+      label: /[?&]cid=/i.test(finalUrl) ? 'Club calendar' : 'Google Calendar',
+      tooltip: 'Open original club calendar source',
+    }
+  }
+
   if (
     /instagram\.com/i.test(finalUrl) ||
     item.source === 'instagram' ||
@@ -509,13 +517,6 @@ export function resolveSchedulePostLink(item) {
       url: finalUrl,
       label: 'Original Post',
       tooltip: 'View original Discord post or event',
-    }
-  }
-  if (/calendar\.google\.com/i.test(finalUrl) || item.source === 'google_calendar') {
-    return {
-      url: finalUrl,
-      label: 'Original Post',
-      tooltip: 'Open original club calendar source',
     }
   }
   return {
