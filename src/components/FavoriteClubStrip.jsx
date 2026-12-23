@@ -173,8 +173,8 @@ export default function FavoriteClubStrip({ clubs, selectedId, onSelect, onReord
     const name = cleanText(club.name)
     const shortName = cleanText(club.shortName || name.match(/\bACM[-– ]W\b/i)?.[0] || name)
     return <>
-      {canReorder && <span className="favorite-drag-grip" aria-hidden="true"><GripVertical size={iconsOnly ? 12 : 14} /></span>}
-      <ClubAvatar club={club} size={26} />
+      {canReorder && <span className="favorite-drag-grip" aria-hidden="true"><GripVertical size={14} /></span>}
+      <ClubAvatar club={club} size={iconsOnly ? 40 : 26} />
       {!iconsOnly && <span className="truncate">{shortName}</span>}
     </>
   }

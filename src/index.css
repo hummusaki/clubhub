@@ -1671,6 +1671,10 @@ button[data-accent]:focus-visible {
 }
 
 .task-favorite-controls:has(.horizontal-switcher-scrollbar) > button { align-self: start; margin-block-start: .375rem; }
+.task-favorite-controls:has([data-icons-only]):has(.horizontal-switcher-scrollbar) > button {
+  align-self: center;
+  margin-block: 0 1.125rem;
+}
 
 .switcher-chip {
   display: inline-flex;
@@ -1697,13 +1701,19 @@ button[data-accent]:focus-visible {
 .switcher-chip[data-icons-only] {
   justify-content: center;
   gap: .25rem;
-  min-inline-size: 2.75rem;
-  min-block-size: 2.75rem;
-  padding-inline: .375rem;
+  min-inline-size: 3.5rem;
+  min-block-size: 3.5rem;
+  padding: .4375rem;
 }
 
-.switcher-chip[data-icons-only]:has(.favorite-drag-grip) { padding-inline: .125rem .25rem; }
-.switcher-chip[data-icons-only] .favorite-drag-grip { flex-basis: .875rem; }
+.switcher-chip[data-icons-only]:has(.favorite-drag-grip) { padding-inline-start: .1875rem; }
+
+@media (hover: hover) {
+  .task-favorite-chip[data-icons-only][aria-pressed="false"]:hover {
+    border-color: var(--purple-ink);
+    background: color-mix(in srgb, var(--purple-light) 50%, var(--bg-card));
+  }
+}
 
 @media (pointer: coarse), (max-width: 639px) {
   .horizontal-switcher-arrows { display: none; }
