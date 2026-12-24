@@ -1010,7 +1010,6 @@ export function getAllCollectorData({ clubId } = {}) {
       discordUrl: c.discordUrl || c.discord || dLink?.url || null,
       discordServerName: c.discordServerName || dSource?.serverName || dLink?.serverName || null,
       discordIconUrl,
-      profilePictureUrl: discordIconUrl || c.profilePictureUrl || null,
     };
   });
 

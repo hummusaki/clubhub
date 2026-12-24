@@ -1,6 +1,8 @@
 import { useState, useEffect, useId, useRef } from 'react'
 import { X, Check, Search, ChevronDown, MoreHorizontal, LoaderCircle, Users } from 'lucide-react'
 import { useMenuHitTarget } from './useMenuHitTarget'
+import clubIcons from '../data/clubIcons.json'
+import { clubImageCandidates } from '../utils/clubIcons'
 import { getClubCategoryMeta } from '../utils/clubCategories'
 
 /**
@@ -660,23 +662,22 @@ export function ClubAvatar({ club, size = 40, className = '' }) {
   const category = getClubCategoryMeta(club?.category || club)
   const words = cleanText(club?.name || '').split(/\s+/).filter(Boolean)
   const initials = words.slice(0, 2).map(word => Array.from(word)[0]).join('').toLocaleUpperCase()
-  const rawUrl =
-    club?.discordIconUrl ||
-    club?.logoUrl ||
-    club?.profilePictureUrl ||
-    ''
-  const [imgStage, setImgStage] = useState(0)
+  const sources = clubImageCandidates(club, clubIcons, import.meta.env.BASE_URL)
+  return (
+    <ClubAvatarImage
+      key={JSON.stringify(sources)}
+      sources={sources}
+      initials={initials}
+      category={category}
+      size={size}
+      className={className}
+    />
+  )
+}
 
-  useEffect(() => {
-    setImgStage(0)
-  }, [rawUrl])
-
-  const effectiveSrc =
-    rawUrl && imgStage === 0
-      ? rawUrl
-      : rawUrl && imgStage === 1
-        ? `https://images.weserv.nl/?url=${encodeURIComponent(rawUrl)}&w=128&h=128&fit=cover`
-        : ''
+function ClubAvatarImage({ sources, initials, category, size, className }) {
+  const [index, setIndex] = useState(0)
+  const effectiveSrc = sources[index]
 
   return (
     <div
@@ -691,8 +692,8 @@ export function ClubAvatar({ club, size = 40, className = '' }) {
           alt=""
           referrerPolicy="no-referrer"
           loading="lazy"
-          onError={() => setImgStage(prev => prev + 1)}
-          className="w-full h-full object-cover rounded-[inherit]"
+          onError={() => setIndex(index + 1)}
+          className="w-full h-full object-contain rounded-[inherit]"
         />
       ) : (
         initials || <Users size={Math.round(size * 0.5)} />

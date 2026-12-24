@@ -54,7 +54,8 @@ All recurring background syncs, daily roster checks, Discord server discovery, d
 - **`.github/workflows/daily-roster-sync.yml` (Once Daily at `30 10 * * *` UTC)**:
   1. Checks Meta Instagram Graph API token health & remaining 60-day lifetime (`npm run ig:check-token`).
   2. Syncs the official UCSC SOMeCA student organization directory (`getinvolved.ucsc.edu`) into `collector/clubs.json`.
-  3. Crawls per-club officer/member rosters and live Discord/website stats alongside every club (`npm run sync:rosters`) into `public/clubhub-data.json`, commits any changes, and redeploys GitHub Pages.
+  3. Crawls per-club officer/member rosters and live Discord/website stats alongside every club (`npm run sync:rosters`) into `public/clubhub-data.json`.
+  4. Fills missing club icons and refreshes a weekly rotation of existing profiles, then commits the snapshot and icons and redeploys GitHub Pages. Offline runs skip icon downloads.
 - **`.github/workflows/discord-server-discovery.yml` (Weekly + Manual Dispatch)**: Discovers public UCSC club Discord invite links and live member/online counts (`npm run sync:discord-invites`).
 
 1. In your GitHub repository, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**.
@@ -92,7 +93,14 @@ When `dist/index.html` exists, `server/index.js` serves both `/api/*` and the co
 | `npm test` | Run multi-user RBAC, roster-claiming, poll, task board & zero-PII test suites |
 | `npm run sync:static` | Sync Instagram/Discord feeds and export sanitized `public/clubhub-data.json` |
 | `npm run sync:rosters` | Sync official UCSC club directory + per-club rosters into SQLite & `public/clubhub-data.json` |
+| `npm run sync:icons` | Download missing club icons. Add `-- --refresh` to recheck all clubs or `-- --daily` for the scheduled rotation. |
 | `npm run sync:discord-invites` | Discover public UCSC club Discord invite links & member counts |
 | `npm run ig:check-token` | Verify Meta Instagram Graph API token health & remaining lifetime |
 | `npm run build` | Build production SPA bundle into `dist/` |
 | `npm run preview` | Locally preview the production `dist/` bundle |
+
+### Club icons
+
+The sync checks the club's Instagram profile, its Linktree avatar, matching Discord server and UCSC Recreation image in that order. It retains a previously downloaded profile picture if a refresh fails. Clubs without a reliable image show initials.
+
+Keep `public/club-icons/` and `src/data/clubIcons.json` together. The manifest maps club IDs to the image source and a content hash so the browser can cache thumbnails without depending on expiring social media links.

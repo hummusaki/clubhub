@@ -75,22 +75,23 @@ jobs:
             npm run sync:rosters
           fi
 
+      - name: Refresh club icons
+        if: inputs.offline_only != true
+        run: npm run sync:icons -- --daily
+
       - name: Persist updated club catalog & roster snapshot
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add collector/clubs.json public/clubhub-data.json
+          git add collector/clubs.json public/clubhub-data.json public/club-icons src/data/clubIcons.json
           if ! git diff --cached --quiet; then
-            cp collector/clubs.json /tmp/clubs.synced.json
-            cp public/clubhub-data.json /tmp/clubhub-data.synced.json
             git commit -m "chore: daily club directory and roster sync [skip ci]"
+            synced_commit=$(git rev-parse HEAD)
             if ! git pull --rebase origin main; then
               git rebase --abort || true
               git fetch origin main
               git reset --hard origin/main
-              cp /tmp/clubs.synced.json collector/clubs.json
-              cp /tmp/clubhub-data.synced.json public/clubhub-data.json
-              git add collector/clubs.json public/clubhub-data.json
+              git restore --source="$synced_commit" --staged --worktree -- collector/clubs.json public/clubhub-data.json public/club-icons src/data/clubIcons.json
               git commit -m "chore: daily club directory and roster sync [skip ci]" || true
             fi
             git push origin HEAD:main || true
